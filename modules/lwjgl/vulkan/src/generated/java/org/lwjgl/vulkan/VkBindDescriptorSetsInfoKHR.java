@@ -70,9 +70,6 @@ public class VkBindDescriptorSetsInfoKHR extends VkBindDescriptorSetsInfo {
     /** Sets the address of the specified {@link LongBuffer} to the {@code pDescriptorSets} field. */
     @Override
     public VkBindDescriptorSetsInfoKHR pDescriptorSets(@NativeType("VkDescriptorSet const *") LongBuffer value) { npDescriptorSets(address(), value); return this; }
-    /** Sets the specified value to the {@code dynamicOffsetCount} field. */
-    @Override
-    public VkBindDescriptorSetsInfoKHR dynamicOffsetCount(@NativeType("uint32_t") int value) { ndynamicOffsetCount(address(), value); return this; }
     /** Sets the address of the specified {@link IntBuffer} to the {@code pDynamicOffsets} field. */
     @Override
     public VkBindDescriptorSetsInfoKHR pDynamicOffsets(@Nullable @NativeType("uint32_t const *") IntBuffer value) { npDynamicOffsets(address(), value); return this; }
@@ -86,7 +83,6 @@ public class VkBindDescriptorSetsInfoKHR extends VkBindDescriptorSetsInfo {
         long layout,
         int firstSet,
         LongBuffer pDescriptorSets,
-        int dynamicOffsetCount,
         @Nullable IntBuffer pDynamicOffsets
     ) {
         sType(sType);
@@ -95,7 +91,6 @@ public class VkBindDescriptorSetsInfoKHR extends VkBindDescriptorSetsInfo {
         layout(layout);
         firstSet(firstSet);
         pDescriptorSets(pDescriptorSets);
-        dynamicOffsetCount(dynamicOffsetCount);
         pDynamicOffsets(pDynamicOffsets);
         return this;
     }
@@ -285,9 +280,6 @@ public class VkBindDescriptorSetsInfoKHR extends VkBindDescriptorSetsInfo {
         /** Sets the address of the specified {@link LongBuffer} to the {@code pDescriptorSets} field. */
         @Override
         public VkBindDescriptorSetsInfoKHR.Buffer pDescriptorSets(@NativeType("VkDescriptorSet const *") LongBuffer value) { VkBindDescriptorSetsInfoKHR.npDescriptorSets(address(), value); return this; }
-        /** Sets the specified value to the {@code dynamicOffsetCount} field. */
-        @Override
-        public VkBindDescriptorSetsInfoKHR.Buffer dynamicOffsetCount(@NativeType("uint32_t") int value) { VkBindDescriptorSetsInfoKHR.ndynamicOffsetCount(address(), value); return this; }
         /** Sets the address of the specified {@link IntBuffer} to the {@code pDynamicOffsets} field. */
         @Override
         public VkBindDescriptorSetsInfoKHR.Buffer pDynamicOffsets(@Nullable @NativeType("uint32_t const *") IntBuffer value) { VkBindDescriptorSetsInfoKHR.npDynamicOffsets(address(), value); return this; }

@@ -22,34 +22,7 @@ import static org.lwjgl.system.MemoryUtil.*;
  *     VkBool32 pipelineLibraryGroupHandles;
  * }}</pre>
  */
-public class VkPhysicalDevicePipelineLibraryGroupHandlesFeaturesEXT extends Struct<VkPhysicalDevicePipelineLibraryGroupHandlesFeaturesEXT> implements NativeResource {
-
-    /** The struct size in bytes. */
-    public static final int SIZEOF;
-
-    /** The struct alignment in bytes. */
-    public static final int ALIGNOF;
-
-    /** The struct member offsets. */
-    public static final int
-        STYPE,
-        PNEXT,
-        PIPELINELIBRARYGROUPHANDLES;
-
-    static {
-        var layout = __struct(
-            __member(4),
-            __member(POINTER_SIZE),
-            __member(4)
-        );
-
-        SIZEOF = layout.getSize();
-        ALIGNOF = layout.getAlignment();
-
-        STYPE = layout.offsetof(0);
-        PNEXT = layout.offsetof(1);
-        PIPELINELIBRARYGROUPHANDLES = layout.offsetof(2);
-    }
+public class VkPhysicalDevicePipelineLibraryGroupHandlesFeaturesEXT extends VkPhysicalDevicePipelineLibraryGroupHandlesFeaturesKHR {
 
     protected VkPhysicalDevicePipelineLibraryGroupHandlesFeaturesEXT(long address, @Nullable ByteBuffer container) {
         super(address, container);
@@ -67,30 +40,24 @@ public class VkPhysicalDevicePipelineLibraryGroupHandlesFeaturesEXT extends Stru
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDevicePipelineLibraryGroupHandlesFeaturesEXT(ByteBuffer container) {
-        __checkContainer(container, SIZEOF);
-        super(memAddress(container), container);
+        super(container);
     }
 
-    @Override
-    public int sizeof() { return SIZEOF; }
-
-    /** @return the value of the {@code sType} field. */
-    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
-    /** @return the value of the {@code pNext} field. */
-    public @NativeType("void *") long pNext() { return npNext(address()); }
-    /** @return the value of the {@code pipelineLibraryGroupHandles} field. */
-    public @NativeType("VkBool32") boolean pipelineLibraryGroupHandles() { return npipelineLibraryGroupHandles(address()) != 0; }
-
     /** Sets the specified value to the {@code sType} field. */
+    @Override
     public VkPhysicalDevicePipelineLibraryGroupHandlesFeaturesEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
-    /** Sets the {@link EXTPipelineLibraryGroupHandles#VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PIPELINE_LIBRARY_GROUP_HANDLES_FEATURES_EXT STRUCTURE_TYPE_PHYSICAL_DEVICE_PIPELINE_LIBRARY_GROUP_HANDLES_FEATURES_EXT} value to the {@code sType} field. */
-    public VkPhysicalDevicePipelineLibraryGroupHandlesFeaturesEXT sType$Default() { return sType(EXTPipelineLibraryGroupHandles.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PIPELINE_LIBRARY_GROUP_HANDLES_FEATURES_EXT); }
+    /** Sets the {@link KHRPipelineLibraryGroupHandles#VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PIPELINE_LIBRARY_GROUP_HANDLES_FEATURES_KHR STRUCTURE_TYPE_PHYSICAL_DEVICE_PIPELINE_LIBRARY_GROUP_HANDLES_FEATURES_KHR} value to the {@code sType} field. */
+    @Override
+    public VkPhysicalDevicePipelineLibraryGroupHandlesFeaturesEXT sType$Default() { return sType(KHRPipelineLibraryGroupHandles.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PIPELINE_LIBRARY_GROUP_HANDLES_FEATURES_KHR); }
     /** Sets the specified value to the {@code pNext} field. */
+    @Override
     public VkPhysicalDevicePipelineLibraryGroupHandlesFeaturesEXT pNext(@NativeType("void *") long value) { npNext(address(), value); return this; }
     /** Sets the specified value to the {@code pipelineLibraryGroupHandles} field. */
+    @Override
     public VkPhysicalDevicePipelineLibraryGroupHandlesFeaturesEXT pipelineLibraryGroupHandles(@NativeType("VkBool32") boolean value) { npipelineLibraryGroupHandles(address(), value ? 1 : 0); return this; }
 
     /** Initializes this struct with the specified values. */
+    @Override
     public VkPhysicalDevicePipelineLibraryGroupHandlesFeaturesEXT set(
         int sType,
         long pNext,
@@ -225,24 +192,8 @@ public class VkPhysicalDevicePipelineLibraryGroupHandlesFeaturesEXT extends Stru
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType() sType}. */
-    public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDevicePipelineLibraryGroupHandlesFeaturesEXT.STYPE); }
-    /** Unsafe version of {@link #pNext() pNext}. */
-    public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDevicePipelineLibraryGroupHandlesFeaturesEXT.PNEXT); }
-    /** Unsafe version of {@link #pipelineLibraryGroupHandles() pipelineLibraryGroupHandles}. */
-    public static int npipelineLibraryGroupHandles(long struct) { return memGetInt(struct + VkPhysicalDevicePipelineLibraryGroupHandlesFeaturesEXT.PIPELINELIBRARYGROUPHANDLES); }
-
-    /** Unsafe version of {@link #sType(int) sType}. */
-    public static void nsType(long struct, int value) { memPutInt(struct + VkPhysicalDevicePipelineLibraryGroupHandlesFeaturesEXT.STYPE, value); }
-    /** Unsafe version of {@link #pNext(long) pNext}. */
-    public static void npNext(long struct, long value) { memPutAddress(struct + VkPhysicalDevicePipelineLibraryGroupHandlesFeaturesEXT.PNEXT, value); }
-    /** Unsafe version of {@link #pipelineLibraryGroupHandles(boolean) pipelineLibraryGroupHandles}. */
-    public static void npipelineLibraryGroupHandles(long struct, int value) { memPutInt(struct + VkPhysicalDevicePipelineLibraryGroupHandlesFeaturesEXT.PIPELINELIBRARYGROUPHANDLES, value); }
-
-    // -----------------------------------
-
     /** An array of {@link VkPhysicalDevicePipelineLibraryGroupHandlesFeaturesEXT} structs. */
-    public static class Buffer extends StructBuffer<VkPhysicalDevicePipelineLibraryGroupHandlesFeaturesEXT, Buffer> implements NativeResource {
+    public static class Buffer extends VkPhysicalDevicePipelineLibraryGroupHandlesFeaturesKHR.Buffer {
 
         private static final VkPhysicalDevicePipelineLibraryGroupHandlesFeaturesEXT ELEMENT_FACTORY = VkPhysicalDevicePipelineLibraryGroupHandlesFeaturesEXT.create(-1L);
 
@@ -256,7 +207,7 @@ public class VkPhysicalDevicePipelineLibraryGroupHandlesFeaturesEXT extends Stru
          * <p>The created buffer instance holds a strong reference to the container object.</p>
          */
         public Buffer(ByteBuffer container) {
-            super(container, container.remaining() / SIZEOF);
+            super(container);
         }
 
         public Buffer(long address, int cap) {
@@ -282,20 +233,17 @@ public class VkPhysicalDevicePipelineLibraryGroupHandlesFeaturesEXT extends Stru
             return ELEMENT_FACTORY;
         }
 
-        /** @return the value of the {@code sType} field. */
-        public @NativeType("VkStructureType") int sType() { return VkPhysicalDevicePipelineLibraryGroupHandlesFeaturesEXT.nsType(address()); }
-        /** @return the value of the {@code pNext} field. */
-        public @NativeType("void *") long pNext() { return VkPhysicalDevicePipelineLibraryGroupHandlesFeaturesEXT.npNext(address()); }
-        /** @return the value of the {@code pipelineLibraryGroupHandles} field. */
-        public @NativeType("VkBool32") boolean pipelineLibraryGroupHandles() { return VkPhysicalDevicePipelineLibraryGroupHandlesFeaturesEXT.npipelineLibraryGroupHandles(address()) != 0; }
-
         /** Sets the specified value to the {@code sType} field. */
+        @Override
         public VkPhysicalDevicePipelineLibraryGroupHandlesFeaturesEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDevicePipelineLibraryGroupHandlesFeaturesEXT.nsType(address(), value); return this; }
-        /** Sets the {@link EXTPipelineLibraryGroupHandles#VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PIPELINE_LIBRARY_GROUP_HANDLES_FEATURES_EXT STRUCTURE_TYPE_PHYSICAL_DEVICE_PIPELINE_LIBRARY_GROUP_HANDLES_FEATURES_EXT} value to the {@code sType} field. */
-        public VkPhysicalDevicePipelineLibraryGroupHandlesFeaturesEXT.Buffer sType$Default() { return sType(EXTPipelineLibraryGroupHandles.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PIPELINE_LIBRARY_GROUP_HANDLES_FEATURES_EXT); }
+        /** Sets the {@link KHRPipelineLibraryGroupHandles#VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PIPELINE_LIBRARY_GROUP_HANDLES_FEATURES_KHR STRUCTURE_TYPE_PHYSICAL_DEVICE_PIPELINE_LIBRARY_GROUP_HANDLES_FEATURES_KHR} value to the {@code sType} field. */
+        @Override
+        public VkPhysicalDevicePipelineLibraryGroupHandlesFeaturesEXT.Buffer sType$Default() { return sType(KHRPipelineLibraryGroupHandles.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PIPELINE_LIBRARY_GROUP_HANDLES_FEATURES_KHR); }
         /** Sets the specified value to the {@code pNext} field. */
+        @Override
         public VkPhysicalDevicePipelineLibraryGroupHandlesFeaturesEXT.Buffer pNext(@NativeType("void *") long value) { VkPhysicalDevicePipelineLibraryGroupHandlesFeaturesEXT.npNext(address(), value); return this; }
         /** Sets the specified value to the {@code pipelineLibraryGroupHandles} field. */
+        @Override
         public VkPhysicalDevicePipelineLibraryGroupHandlesFeaturesEXT.Buffer pipelineLibraryGroupHandles(@NativeType("VkBool32") boolean value) { VkPhysicalDevicePipelineLibraryGroupHandlesFeaturesEXT.npipelineLibraryGroupHandles(address(), value ? 1 : 0); return this; }
 
     }

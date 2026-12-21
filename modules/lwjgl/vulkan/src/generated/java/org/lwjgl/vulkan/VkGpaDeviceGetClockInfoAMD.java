@@ -105,30 +105,14 @@ public class VkGpaDeviceGetClockInfoAMD extends Struct<VkGpaDeviceGetClockInfoAM
     public VkGpaDeviceGetClockInfoAMD sType$Default() { return sType(AMDGpaInterface.VK_STRUCTURE_TYPE_GPA_DEVICE_GET_CLOCK_INFO_AMD); }
     /** Sets the specified value to the {@code pNext} field. */
     public VkGpaDeviceGetClockInfoAMD pNext(@NativeType("void *") long value) { npNext(address(), value); return this; }
-    /** Sets the specified value to the {@code memoryClockRatioToPeak} field. */
-    public VkGpaDeviceGetClockInfoAMD memoryClockRatioToPeak(float value) { nmemoryClockRatioToPeak(address(), value); return this; }
-    /** Sets the specified value to the {@code engineClockRatioToPeak} field. */
-    public VkGpaDeviceGetClockInfoAMD engineClockRatioToPeak(float value) { nengineClockRatioToPeak(address(), value); return this; }
-    /** Sets the specified value to the {@code memoryClockFrequency} field. */
-    public VkGpaDeviceGetClockInfoAMD memoryClockFrequency(@NativeType("uint32_t") int value) { nmemoryClockFrequency(address(), value); return this; }
-    /** Sets the specified value to the {@code engineClockFrequency} field. */
-    public VkGpaDeviceGetClockInfoAMD engineClockFrequency(@NativeType("uint32_t") int value) { nengineClockFrequency(address(), value); return this; }
 
     /** Initializes this struct with the specified values. */
     public VkGpaDeviceGetClockInfoAMD set(
         int sType,
-        long pNext,
-        float memoryClockRatioToPeak,
-        float engineClockRatioToPeak,
-        int memoryClockFrequency,
-        int engineClockFrequency
+        long pNext
     ) {
         sType(sType);
         pNext(pNext);
-        memoryClockRatioToPeak(memoryClockRatioToPeak);
-        engineClockRatioToPeak(engineClockRatioToPeak);
-        memoryClockFrequency(memoryClockFrequency);
-        engineClockFrequency(engineClockFrequency);
         return this;
     }
 
@@ -272,14 +256,6 @@ public class VkGpaDeviceGetClockInfoAMD extends Struct<VkGpaDeviceGetClockInfoAM
     public static void nsType(long struct, int value) { memPutInt(struct + VkGpaDeviceGetClockInfoAMD.STYPE, value); }
     /** Unsafe version of {@link #pNext(long) pNext}. */
     public static void npNext(long struct, long value) { memPutAddress(struct + VkGpaDeviceGetClockInfoAMD.PNEXT, value); }
-    /** Unsafe version of {@link #memoryClockRatioToPeak(float) memoryClockRatioToPeak}. */
-    public static void nmemoryClockRatioToPeak(long struct, float value) { memPutFloat(struct + VkGpaDeviceGetClockInfoAMD.MEMORYCLOCKRATIOTOPEAK, value); }
-    /** Unsafe version of {@link #engineClockRatioToPeak(float) engineClockRatioToPeak}. */
-    public static void nengineClockRatioToPeak(long struct, float value) { memPutFloat(struct + VkGpaDeviceGetClockInfoAMD.ENGINECLOCKRATIOTOPEAK, value); }
-    /** Unsafe version of {@link #memoryClockFrequency(int) memoryClockFrequency}. */
-    public static void nmemoryClockFrequency(long struct, int value) { memPutInt(struct + VkGpaDeviceGetClockInfoAMD.MEMORYCLOCKFREQUENCY, value); }
-    /** Unsafe version of {@link #engineClockFrequency(int) engineClockFrequency}. */
-    public static void nengineClockFrequency(long struct, int value) { memPutInt(struct + VkGpaDeviceGetClockInfoAMD.ENGINECLOCKFREQUENCY, value); }
 
     // -----------------------------------
 
@@ -343,14 +319,6 @@ public class VkGpaDeviceGetClockInfoAMD extends Struct<VkGpaDeviceGetClockInfoAM
         public VkGpaDeviceGetClockInfoAMD.Buffer sType$Default() { return sType(AMDGpaInterface.VK_STRUCTURE_TYPE_GPA_DEVICE_GET_CLOCK_INFO_AMD); }
         /** Sets the specified value to the {@code pNext} field. */
         public VkGpaDeviceGetClockInfoAMD.Buffer pNext(@NativeType("void *") long value) { VkGpaDeviceGetClockInfoAMD.npNext(address(), value); return this; }
-        /** Sets the specified value to the {@code memoryClockRatioToPeak} field. */
-        public VkGpaDeviceGetClockInfoAMD.Buffer memoryClockRatioToPeak(float value) { VkGpaDeviceGetClockInfoAMD.nmemoryClockRatioToPeak(address(), value); return this; }
-        /** Sets the specified value to the {@code engineClockRatioToPeak} field. */
-        public VkGpaDeviceGetClockInfoAMD.Buffer engineClockRatioToPeak(float value) { VkGpaDeviceGetClockInfoAMD.nengineClockRatioToPeak(address(), value); return this; }
-        /** Sets the specified value to the {@code memoryClockFrequency} field. */
-        public VkGpaDeviceGetClockInfoAMD.Buffer memoryClockFrequency(@NativeType("uint32_t") int value) { VkGpaDeviceGetClockInfoAMD.nmemoryClockFrequency(address(), value); return this; }
-        /** Sets the specified value to the {@code engineClockFrequency} field. */
-        public VkGpaDeviceGetClockInfoAMD.Buffer engineClockFrequency(@NativeType("uint32_t") int value) { VkGpaDeviceGetClockInfoAMD.nengineClockFrequency(address(), value); return this; }
 
     }
 

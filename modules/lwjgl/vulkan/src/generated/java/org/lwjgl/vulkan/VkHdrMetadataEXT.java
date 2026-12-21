@@ -131,6 +131,8 @@ public class VkHdrMetadataEXT extends Struct<VkHdrMetadataEXT> implements Native
     public VkHdrMetadataEXT sType$Default() { return sType(EXTHdrMetadata.VK_STRUCTURE_TYPE_HDR_METADATA_EXT); }
     /** Sets the specified value to the {@code pNext} field. */
     public VkHdrMetadataEXT pNext(@NativeType("void const *") long value) { npNext(address(), value); return this; }
+    /** Prepends the specified {@link VkHdrSmpteSt209450GOOGLE} value to the {@code pNext} chain. */
+    public VkHdrMetadataEXT pNext(VkHdrSmpteSt209450GOOGLE value) { return this.pNext(value.pNext(this.pNext()).address()); }
     /** Prepends the specified {@link VkHdrVividDynamicMetadataHUAWEI} value to the {@code pNext} chain. */
     public VkHdrMetadataEXT pNext(VkHdrVividDynamicMetadataHUAWEI value) { return this.pNext(value.pNext(this.pNext()).address()); }
     /** Copies the specified {@link VkXYColorEXT} to the {@code displayPrimaryRed} field. */
@@ -419,6 +421,8 @@ public class VkHdrMetadataEXT extends Struct<VkHdrMetadataEXT> implements Native
         public VkHdrMetadataEXT.Buffer sType$Default() { return sType(EXTHdrMetadata.VK_STRUCTURE_TYPE_HDR_METADATA_EXT); }
         /** Sets the specified value to the {@code pNext} field. */
         public VkHdrMetadataEXT.Buffer pNext(@NativeType("void const *") long value) { VkHdrMetadataEXT.npNext(address(), value); return this; }
+        /** Prepends the specified {@link VkHdrSmpteSt209450GOOGLE} value to the {@code pNext} chain. */
+        public VkHdrMetadataEXT.Buffer pNext(VkHdrSmpteSt209450GOOGLE value) { return this.pNext(value.pNext(this.pNext()).address()); }
         /** Prepends the specified {@link VkHdrVividDynamicMetadataHUAWEI} value to the {@code pNext} chain. */
         public VkHdrMetadataEXT.Buffer pNext(VkHdrVividDynamicMetadataHUAWEI value) { return this.pNext(value.pNext(this.pNext()).address()); }
         /** Copies the specified {@link VkXYColorEXT} to the {@code displayPrimaryRed} field. */

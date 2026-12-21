@@ -111,6 +111,8 @@ public class VkImageFormatProperties2 extends Struct<VkImageFormatProperties2> i
     public VkImageFormatProperties2 pNext(VkSubsampledImageFormatPropertiesEXT value) { return this.pNext(value.pNext(this.pNext()).address()); }
     /** Prepends the specified {@link VkTextureLODGatherFormatPropertiesAMD} value to the {@code pNext} chain. */
     public VkImageFormatProperties2 pNext(VkTextureLODGatherFormatPropertiesAMD value) { return this.pNext(value.pNext(this.pNext()).address()); }
+    /** Prepends the specified {@link VkYcbcrImageMipmapsImageFormatPropertiesNV} value to the {@code pNext} chain. */
+    public VkImageFormatProperties2 pNext(VkYcbcrImageMipmapsImageFormatPropertiesNV value) { return this.pNext(value.pNext(this.pNext()).address()); }
 
     /** Initializes this struct with the specified values. */
     public VkImageFormatProperties2 set(
@@ -335,6 +337,8 @@ public class VkImageFormatProperties2 extends Struct<VkImageFormatProperties2> i
         public VkImageFormatProperties2.Buffer pNext(VkSubsampledImageFormatPropertiesEXT value) { return this.pNext(value.pNext(this.pNext()).address()); }
         /** Prepends the specified {@link VkTextureLODGatherFormatPropertiesAMD} value to the {@code pNext} chain. */
         public VkImageFormatProperties2.Buffer pNext(VkTextureLODGatherFormatPropertiesAMD value) { return this.pNext(value.pNext(this.pNext()).address()); }
+        /** Prepends the specified {@link VkYcbcrImageMipmapsImageFormatPropertiesNV} value to the {@code pNext} chain. */
+        public VkImageFormatProperties2.Buffer pNext(VkYcbcrImageMipmapsImageFormatPropertiesNV value) { return this.pNext(value.pNext(this.pNext()).address()); }
 
     }
 

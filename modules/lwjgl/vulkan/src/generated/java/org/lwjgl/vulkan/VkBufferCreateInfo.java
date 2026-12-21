@@ -117,6 +117,8 @@ public class VkBufferCreateInfo extends Struct<VkBufferCreateInfo> implements Na
     public VkBufferCreateInfo sType$Default() { return sType(VK10.VK_STRUCTURE_TYPE_BUFFER_CREATE_INFO); }
     /** Sets the specified value to the {@code pNext} field. */
     public VkBufferCreateInfo pNext(@NativeType("void const *") long value) { npNext(address(), value); return this; }
+    /** Prepends the specified {@link VkBufferDeviceAddressAlignmentAllocateInfoVALVE} value to the {@code pNext} chain. */
+    public VkBufferCreateInfo pNext(VkBufferDeviceAddressAlignmentAllocateInfoVALVE value) { return this.pNext(value.pNext(this.pNext()).address()); }
     /** Prepends the specified {@link VkBufferDeviceAddressCreateInfoEXT} value to the {@code pNext} chain. */
     public VkBufferCreateInfo pNext(VkBufferDeviceAddressCreateInfoEXT value) { return this.pNext(value.pNext(this.pNext()).address()); }
     /** Prepends the specified {@link VkBufferOpaqueCaptureAddressCreateInfo} value to the {@code pNext} chain. */
@@ -400,6 +402,8 @@ public class VkBufferCreateInfo extends Struct<VkBufferCreateInfo> implements Na
         public VkBufferCreateInfo.Buffer sType$Default() { return sType(VK10.VK_STRUCTURE_TYPE_BUFFER_CREATE_INFO); }
         /** Sets the specified value to the {@code pNext} field. */
         public VkBufferCreateInfo.Buffer pNext(@NativeType("void const *") long value) { VkBufferCreateInfo.npNext(address(), value); return this; }
+        /** Prepends the specified {@link VkBufferDeviceAddressAlignmentAllocateInfoVALVE} value to the {@code pNext} chain. */
+        public VkBufferCreateInfo.Buffer pNext(VkBufferDeviceAddressAlignmentAllocateInfoVALVE value) { return this.pNext(value.pNext(this.pNext()).address()); }
         /** Prepends the specified {@link VkBufferDeviceAddressCreateInfoEXT} value to the {@code pNext} chain. */
         public VkBufferCreateInfo.Buffer pNext(VkBufferDeviceAddressCreateInfoEXT value) { return this.pNext(value.pNext(this.pNext()).address()); }
         /** Prepends the specified {@link VkBufferOpaqueCaptureAddressCreateInfo} value to the {@code pNext} chain. */

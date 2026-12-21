@@ -184,8 +184,6 @@ public class VkShaderCreateInfoEXT extends Struct<VkShaderCreateInfoEXT> impleme
     public VkShaderCreateInfoEXT setLayoutCount(@NativeType("uint32_t") int value) { nsetLayoutCount(address(), value); return this; }
     /** Sets the address of the specified {@link LongBuffer} to the {@code pSetLayouts} field. */
     public VkShaderCreateInfoEXT pSetLayouts(@Nullable @NativeType("VkDescriptorSetLayout const *") LongBuffer value) { npSetLayouts(address(), value); return this; }
-    /** Sets the specified value to the {@code pushConstantRangeCount} field. */
-    public VkShaderCreateInfoEXT pushConstantRangeCount(@NativeType("uint32_t") int value) { npushConstantRangeCount(address(), value); return this; }
     /** Sets the address of the specified {@link VkPushConstantRange.Buffer} to the {@code pPushConstantRanges} field. */
     public VkShaderCreateInfoEXT pPushConstantRanges(@NativeType("VkPushConstantRange const *") VkPushConstantRange.@Nullable Buffer value) { npPushConstantRanges(address(), value); return this; }
     /** Sets the address of the specified {@link VkSpecializationInfo} to the {@code pSpecializationInfo} field. */
@@ -203,7 +201,6 @@ public class VkShaderCreateInfoEXT extends Struct<VkShaderCreateInfoEXT> impleme
         @Nullable ByteBuffer pName,
         int setLayoutCount,
         @Nullable LongBuffer pSetLayouts,
-        int pushConstantRangeCount,
         VkPushConstantRange.@Nullable Buffer pPushConstantRanges,
         @Nullable VkSpecializationInfo pSpecializationInfo
     ) {
@@ -217,7 +214,6 @@ public class VkShaderCreateInfoEXT extends Struct<VkShaderCreateInfoEXT> impleme
         pName(pName);
         setLayoutCount(setLayoutCount);
         pSetLayouts(pSetLayouts);
-        pushConstantRangeCount(pushConstantRangeCount);
         pPushConstantRanges(pPushConstantRanges);
         pSpecializationInfo(pSpecializationInfo);
         return this;
@@ -417,9 +413,7 @@ public class VkShaderCreateInfoEXT extends Struct<VkShaderCreateInfoEXT> impleme
     /** Unsafe version of {@link #pPushConstantRanges(VkPushConstantRange.Buffer) pPushConstantRanges}. */
     public static void npPushConstantRanges(long struct, VkPushConstantRange.@Nullable Buffer value) {
         memPutAddress(struct + VkShaderCreateInfoEXT.PPUSHCONSTANTRANGES, memAddressSafe(value));
-        if (value != null) {
-            npushConstantRangeCount(struct, value.remaining());
-        }
+        npushConstantRangeCount(struct, value == null ? 0 : value.remaining());
     }
     /** Unsafe version of {@link #pSpecializationInfo(VkSpecializationInfo) pSpecializationInfo}. */
     public static void npSpecializationInfo(long struct, @Nullable VkSpecializationInfo value) { memPutAddress(struct + VkShaderCreateInfoEXT.PSPECIALIZATIONINFO, memAddressSafe(value)); }
@@ -431,6 +425,9 @@ public class VkShaderCreateInfoEXT extends Struct<VkShaderCreateInfoEXT> impleme
      */
     public static void validate(long struct) {
         check(memGetAddress(struct + VkShaderCreateInfoEXT.PCODE));
+        if (npushConstantRangeCount(struct) != 0) {
+            check(memGetAddress(struct + VkShaderCreateInfoEXT.PPUSHCONSTANTRANGES));
+        }
         var pSpecializationInfo = memGetAddress(struct + VkShaderCreateInfoEXT.PSPECIALIZATIONINFO);
         if (pSpecializationInfo != NULL) {
             VkSpecializationInfo.validate(pSpecializationInfo);
@@ -545,8 +542,6 @@ public class VkShaderCreateInfoEXT extends Struct<VkShaderCreateInfoEXT> impleme
         public VkShaderCreateInfoEXT.Buffer setLayoutCount(@NativeType("uint32_t") int value) { VkShaderCreateInfoEXT.nsetLayoutCount(address(), value); return this; }
         /** Sets the address of the specified {@link LongBuffer} to the {@code pSetLayouts} field. */
         public VkShaderCreateInfoEXT.Buffer pSetLayouts(@Nullable @NativeType("VkDescriptorSetLayout const *") LongBuffer value) { VkShaderCreateInfoEXT.npSetLayouts(address(), value); return this; }
-        /** Sets the specified value to the {@code pushConstantRangeCount} field. */
-        public VkShaderCreateInfoEXT.Buffer pushConstantRangeCount(@NativeType("uint32_t") int value) { VkShaderCreateInfoEXT.npushConstantRangeCount(address(), value); return this; }
         /** Sets the address of the specified {@link VkPushConstantRange.Buffer} to the {@code pPushConstantRanges} field. */
         public VkShaderCreateInfoEXT.Buffer pPushConstantRanges(@NativeType("VkPushConstantRange const *") VkPushConstantRange.@Nullable Buffer value) { VkShaderCreateInfoEXT.npPushConstantRanges(address(), value); return this; }
         /** Sets the address of the specified {@link VkSpecializationInfo} to the {@code pSpecializationInfo} field. */

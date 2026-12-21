@@ -58,14 +58,14 @@ val NV_cooperative_vector = "NVCooperativeVector".nativeClassVK("NV_cooperative_
 
         VkPhysicalDevice("physicalDevice"),
         AutoSize("pProperties")..Check(1)..uint32_t.p("pPropertyCount"),
-        nullable..VkCooperativeVectorPropertiesNV.p("pProperties")
+        nullable..VkCooperativeVectorPropertiesEXT.p("pProperties")
     )
 
     VkResult(
         "ConvertCooperativeVectorMatrixNV",
 
         VkDevice("device"),
-        VkConvertCooperativeVectorMatrixInfoNV.const.p("pInfo")
+        VkConvertCooperativeVectorMatrixInfoEXT.const.p("pInfo")
     )
 
     void(
@@ -73,6 +73,6 @@ val NV_cooperative_vector = "NVCooperativeVector".nativeClassVK("NV_cooperative_
 
         VkCommandBuffer("commandBuffer"),
         AutoSize("pInfos")..uint32_t("infoCount"),
-        VkConvertCooperativeVectorMatrixInfoNV.const.p("pInfos")
+        VkConvertCooperativeVectorMatrixInfoEXT.const.p("pInfos")
     )
 }

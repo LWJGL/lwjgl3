@@ -70,14 +70,14 @@ public class NVCooperativeVector {
 
     // --- [ vkGetPhysicalDeviceCooperativeVectorPropertiesNV ] ---
 
-    /** {@code VkResult vkGetPhysicalDeviceCooperativeVectorPropertiesNV(VkPhysicalDevice physicalDevice, uint32_t * pPropertyCount, VkCooperativeVectorPropertiesNV * pProperties)} */
+    /** {@code VkResult vkGetPhysicalDeviceCooperativeVectorPropertiesNV(VkPhysicalDevice physicalDevice, uint32_t * pPropertyCount, VkCooperativeVectorPropertiesEXT * pProperties)} */
     public static int nvkGetPhysicalDeviceCooperativeVectorPropertiesNV(VkPhysicalDevice physicalDevice, long pPropertyCount, long pProperties) {
         var __functionAddress = physicalDevice.capabilities().vkGetPhysicalDeviceCooperativeVectorPropertiesNV;
         return $.GetPhysicalDeviceCooperativeVectorPropertiesNV(__functionAddress, physicalDevice.address(), pPropertyCount, pProperties);
     }
 
-    /** {@code VkResult vkGetPhysicalDeviceCooperativeVectorPropertiesNV(VkPhysicalDevice physicalDevice, uint32_t * pPropertyCount, VkCooperativeVectorPropertiesNV * pProperties)} */
-    public static @NativeType("VkResult") int vkGetPhysicalDeviceCooperativeVectorPropertiesNV(VkPhysicalDevice physicalDevice, @NativeType("uint32_t *") IntBuffer pPropertyCount, @NativeType("VkCooperativeVectorPropertiesNV *") VkCooperativeVectorPropertiesNV.@Nullable Buffer pProperties) {
+    /** {@code VkResult vkGetPhysicalDeviceCooperativeVectorPropertiesNV(VkPhysicalDevice physicalDevice, uint32_t * pPropertyCount, VkCooperativeVectorPropertiesEXT * pProperties)} */
+    public static @NativeType("VkResult") int vkGetPhysicalDeviceCooperativeVectorPropertiesNV(VkPhysicalDevice physicalDevice, @NativeType("uint32_t *") IntBuffer pPropertyCount, @NativeType("VkCooperativeVectorPropertiesEXT *") VkCooperativeVectorPropertiesEXT.@Nullable Buffer pProperties) {
         if (CHECKS) {
             check(pPropertyCount, 1);
             checkSafe(pProperties, pPropertyCount.get(pPropertyCount.position()));
@@ -87,27 +87,27 @@ public class NVCooperativeVector {
 
     // --- [ vkConvertCooperativeVectorMatrixNV ] ---
 
-    /** {@code VkResult vkConvertCooperativeVectorMatrixNV(VkDevice device, VkConvertCooperativeVectorMatrixInfoNV const * pInfo)} */
+    /** {@code VkResult vkConvertCooperativeVectorMatrixNV(VkDevice device, VkConvertCooperativeVectorMatrixInfoEXT const * pInfo)} */
     public static int nvkConvertCooperativeVectorMatrixNV(VkDevice device, long pInfo) {
         var __functionAddress = device.capabilities().vkConvertCooperativeVectorMatrixNV;
         return $.ConvertCooperativeVectorMatrixNV(__functionAddress, device.address(), pInfo);
     }
 
-    /** {@code VkResult vkConvertCooperativeVectorMatrixNV(VkDevice device, VkConvertCooperativeVectorMatrixInfoNV const * pInfo)} */
-    public static @NativeType("VkResult") int vkConvertCooperativeVectorMatrixNV(VkDevice device, @NativeType("VkConvertCooperativeVectorMatrixInfoNV const *") VkConvertCooperativeVectorMatrixInfoNV pInfo) {
+    /** {@code VkResult vkConvertCooperativeVectorMatrixNV(VkDevice device, VkConvertCooperativeVectorMatrixInfoEXT const * pInfo)} */
+    public static @NativeType("VkResult") int vkConvertCooperativeVectorMatrixNV(VkDevice device, @NativeType("VkConvertCooperativeVectorMatrixInfoEXT const *") VkConvertCooperativeVectorMatrixInfoEXT pInfo) {
         return nvkConvertCooperativeVectorMatrixNV(device, pInfo.address());
     }
 
     // --- [ vkCmdConvertCooperativeVectorMatrixNV ] ---
 
-    /** {@code void vkCmdConvertCooperativeVectorMatrixNV(VkCommandBuffer commandBuffer, uint32_t infoCount, VkConvertCooperativeVectorMatrixInfoNV const * pInfos)} */
+    /** {@code void vkCmdConvertCooperativeVectorMatrixNV(VkCommandBuffer commandBuffer, uint32_t infoCount, VkConvertCooperativeVectorMatrixInfoEXT const * pInfos)} */
     public static void nvkCmdConvertCooperativeVectorMatrixNV(VkCommandBuffer commandBuffer, int infoCount, long pInfos) {
         var __functionAddress = commandBuffer.capabilities().vkCmdConvertCooperativeVectorMatrixNV;
         $.CmdConvertCooperativeVectorMatrixNV(__functionAddress, commandBuffer.address(), infoCount, pInfos);
     }
 
-    /** {@code void vkCmdConvertCooperativeVectorMatrixNV(VkCommandBuffer commandBuffer, uint32_t infoCount, VkConvertCooperativeVectorMatrixInfoNV const * pInfos)} */
-    public static void vkCmdConvertCooperativeVectorMatrixNV(VkCommandBuffer commandBuffer, @NativeType("VkConvertCooperativeVectorMatrixInfoNV const *") VkConvertCooperativeVectorMatrixInfoNV.Buffer pInfos) {
+    /** {@code void vkCmdConvertCooperativeVectorMatrixNV(VkCommandBuffer commandBuffer, uint32_t infoCount, VkConvertCooperativeVectorMatrixInfoEXT const * pInfos)} */
+    public static void vkCmdConvertCooperativeVectorMatrixNV(VkCommandBuffer commandBuffer, @NativeType("VkConvertCooperativeVectorMatrixInfoEXT const *") VkConvertCooperativeVectorMatrixInfoEXT.Buffer pInfos) {
         nvkCmdConvertCooperativeVectorMatrixNV(commandBuffer, pInfos.remaining(), pInfos.address());
     }
 

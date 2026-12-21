@@ -134,8 +134,6 @@ public class VkBindDescriptorSetsInfo extends Struct<VkBindDescriptorSetsInfo> i
     public VkBindDescriptorSetsInfo firstSet(@NativeType("uint32_t") int value) { nfirstSet(address(), value); return this; }
     /** Sets the address of the specified {@link LongBuffer} to the {@code pDescriptorSets} field. */
     public VkBindDescriptorSetsInfo pDescriptorSets(@NativeType("VkDescriptorSet const *") LongBuffer value) { npDescriptorSets(address(), value); return this; }
-    /** Sets the specified value to the {@code dynamicOffsetCount} field. */
-    public VkBindDescriptorSetsInfo dynamicOffsetCount(@NativeType("uint32_t") int value) { ndynamicOffsetCount(address(), value); return this; }
     /** Sets the address of the specified {@link IntBuffer} to the {@code pDynamicOffsets} field. */
     public VkBindDescriptorSetsInfo pDynamicOffsets(@Nullable @NativeType("uint32_t const *") IntBuffer value) { npDynamicOffsets(address(), value); return this; }
 
@@ -147,7 +145,6 @@ public class VkBindDescriptorSetsInfo extends Struct<VkBindDescriptorSetsInfo> i
         long layout,
         int firstSet,
         LongBuffer pDescriptorSets,
-        int dynamicOffsetCount,
         @Nullable IntBuffer pDynamicOffsets
     ) {
         sType(sType);
@@ -156,7 +153,6 @@ public class VkBindDescriptorSetsInfo extends Struct<VkBindDescriptorSetsInfo> i
         layout(layout);
         firstSet(firstSet);
         pDescriptorSets(pDescriptorSets);
-        dynamicOffsetCount(dynamicOffsetCount);
         pDynamicOffsets(pDynamicOffsets);
         return this;
     }
@@ -325,9 +321,7 @@ public class VkBindDescriptorSetsInfo extends Struct<VkBindDescriptorSetsInfo> i
     /** Unsafe version of {@link #pDynamicOffsets(IntBuffer) pDynamicOffsets}. */
     public static void npDynamicOffsets(long struct, @Nullable IntBuffer value) {
         memPutAddress(struct + VkBindDescriptorSetsInfo.PDYNAMICOFFSETS, memAddressSafe(value));
-        if (value != null) {
-            ndynamicOffsetCount(struct, value.remaining());
-        }
+        ndynamicOffsetCount(struct, value == null ? 0 : value.remaining());
     }
 
     /**
@@ -337,6 +331,9 @@ public class VkBindDescriptorSetsInfo extends Struct<VkBindDescriptorSetsInfo> i
      */
     public static void validate(long struct) {
         check(memGetAddress(struct + VkBindDescriptorSetsInfo.PDESCRIPTORSETS));
+        if (ndynamicOffsetCount(struct) != 0) {
+            check(memGetAddress(struct + VkBindDescriptorSetsInfo.PDYNAMICOFFSETS));
+        }
     }
 
     // -----------------------------------
@@ -417,8 +414,6 @@ public class VkBindDescriptorSetsInfo extends Struct<VkBindDescriptorSetsInfo> i
         public VkBindDescriptorSetsInfo.Buffer firstSet(@NativeType("uint32_t") int value) { VkBindDescriptorSetsInfo.nfirstSet(address(), value); return this; }
         /** Sets the address of the specified {@link LongBuffer} to the {@code pDescriptorSets} field. */
         public VkBindDescriptorSetsInfo.Buffer pDescriptorSets(@NativeType("VkDescriptorSet const *") LongBuffer value) { VkBindDescriptorSetsInfo.npDescriptorSets(address(), value); return this; }
-        /** Sets the specified value to the {@code dynamicOffsetCount} field. */
-        public VkBindDescriptorSetsInfo.Buffer dynamicOffsetCount(@NativeType("uint32_t") int value) { VkBindDescriptorSetsInfo.ndynamicOffsetCount(address(), value); return this; }
         /** Sets the address of the specified {@link IntBuffer} to the {@code pDynamicOffsets} field. */
         public VkBindDescriptorSetsInfo.Buffer pDynamicOffsets(@Nullable @NativeType("uint32_t const *") IntBuffer value) { VkBindDescriptorSetsInfo.npDynamicOffsets(address(), value); return this; }
 

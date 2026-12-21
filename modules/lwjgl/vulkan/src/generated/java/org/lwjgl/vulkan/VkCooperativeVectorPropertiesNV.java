@@ -27,49 +27,7 @@ import static org.lwjgl.system.MemoryUtil.*;
  *     VkBool32 transpose;
  * }}</pre>
  */
-public class VkCooperativeVectorPropertiesNV extends Struct<VkCooperativeVectorPropertiesNV> implements NativeResource {
-
-    /** The struct size in bytes. */
-    public static final int SIZEOF;
-
-    /** The struct alignment in bytes. */
-    public static final int ALIGNOF;
-
-    /** The struct member offsets. */
-    public static final int
-        STYPE,
-        PNEXT,
-        INPUTTYPE,
-        INPUTINTERPRETATION,
-        MATRIXINTERPRETATION,
-        BIASINTERPRETATION,
-        RESULTTYPE,
-        TRANSPOSE;
-
-    static {
-        var layout = __struct(
-            __member(4),
-            __member(POINTER_SIZE),
-            __member(4),
-            __member(4),
-            __member(4),
-            __member(4),
-            __member(4),
-            __member(4)
-        );
-
-        SIZEOF = layout.getSize();
-        ALIGNOF = layout.getAlignment();
-
-        STYPE = layout.offsetof(0);
-        PNEXT = layout.offsetof(1);
-        INPUTTYPE = layout.offsetof(2);
-        INPUTINTERPRETATION = layout.offsetof(3);
-        MATRIXINTERPRETATION = layout.offsetof(4);
-        BIASINTERPRETATION = layout.offsetof(5);
-        RESULTTYPE = layout.offsetof(6);
-        TRANSPOSE = layout.offsetof(7);
-    }
+public class VkCooperativeVectorPropertiesNV extends VkCooperativeVectorPropertiesEXT {
 
     protected VkCooperativeVectorPropertiesNV(long address, @Nullable ByteBuffer container) {
         super(address, container);
@@ -87,50 +45,39 @@ public class VkCooperativeVectorPropertiesNV extends Struct<VkCooperativeVectorP
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkCooperativeVectorPropertiesNV(ByteBuffer container) {
-        __checkContainer(container, SIZEOF);
-        super(memAddress(container), container);
+        super(container);
     }
 
-    @Override
-    public int sizeof() { return SIZEOF; }
-
-    /** @return the value of the {@code sType} field. */
-    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
-    /** @return the value of the {@code pNext} field. */
-    public @NativeType("void *") long pNext() { return npNext(address()); }
-    /** @return the value of the {@code inputType} field. */
-    public @NativeType("VkComponentTypeKHR") int inputType() { return ninputType(address()); }
-    /** @return the value of the {@code inputInterpretation} field. */
-    public @NativeType("VkComponentTypeKHR") int inputInterpretation() { return ninputInterpretation(address()); }
-    /** @return the value of the {@code matrixInterpretation} field. */
-    public @NativeType("VkComponentTypeKHR") int matrixInterpretation() { return nmatrixInterpretation(address()); }
-    /** @return the value of the {@code biasInterpretation} field. */
-    public @NativeType("VkComponentTypeKHR") int biasInterpretation() { return nbiasInterpretation(address()); }
-    /** @return the value of the {@code resultType} field. */
-    public @NativeType("VkComponentTypeKHR") int resultType() { return nresultType(address()); }
-    /** @return the value of the {@code transpose} field. */
-    public @NativeType("VkBool32") boolean transpose() { return ntranspose(address()) != 0; }
-
     /** Sets the specified value to the {@code sType} field. */
+    @Override
     public VkCooperativeVectorPropertiesNV sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
-    /** Sets the {@link NVCooperativeVector#VK_STRUCTURE_TYPE_COOPERATIVE_VECTOR_PROPERTIES_NV STRUCTURE_TYPE_COOPERATIVE_VECTOR_PROPERTIES_NV} value to the {@code sType} field. */
-    public VkCooperativeVectorPropertiesNV sType$Default() { return sType(NVCooperativeVector.VK_STRUCTURE_TYPE_COOPERATIVE_VECTOR_PROPERTIES_NV); }
+    /** Sets the {@link EXTCooperativeVector#VK_STRUCTURE_TYPE_COOPERATIVE_VECTOR_PROPERTIES_EXT STRUCTURE_TYPE_COOPERATIVE_VECTOR_PROPERTIES_EXT} value to the {@code sType} field. */
+    @Override
+    public VkCooperativeVectorPropertiesNV sType$Default() { return sType(EXTCooperativeVector.VK_STRUCTURE_TYPE_COOPERATIVE_VECTOR_PROPERTIES_EXT); }
     /** Sets the specified value to the {@code pNext} field. */
+    @Override
     public VkCooperativeVectorPropertiesNV pNext(@NativeType("void *") long value) { npNext(address(), value); return this; }
     /** Sets the specified value to the {@code inputType} field. */
+    @Override
     public VkCooperativeVectorPropertiesNV inputType(@NativeType("VkComponentTypeKHR") int value) { ninputType(address(), value); return this; }
     /** Sets the specified value to the {@code inputInterpretation} field. */
+    @Override
     public VkCooperativeVectorPropertiesNV inputInterpretation(@NativeType("VkComponentTypeKHR") int value) { ninputInterpretation(address(), value); return this; }
     /** Sets the specified value to the {@code matrixInterpretation} field. */
+    @Override
     public VkCooperativeVectorPropertiesNV matrixInterpretation(@NativeType("VkComponentTypeKHR") int value) { nmatrixInterpretation(address(), value); return this; }
     /** Sets the specified value to the {@code biasInterpretation} field. */
+    @Override
     public VkCooperativeVectorPropertiesNV biasInterpretation(@NativeType("VkComponentTypeKHR") int value) { nbiasInterpretation(address(), value); return this; }
     /** Sets the specified value to the {@code resultType} field. */
+    @Override
     public VkCooperativeVectorPropertiesNV resultType(@NativeType("VkComponentTypeKHR") int value) { nresultType(address(), value); return this; }
     /** Sets the specified value to the {@code transpose} field. */
+    @Override
     public VkCooperativeVectorPropertiesNV transpose(@NativeType("VkBool32") boolean value) { ntranspose(address(), value ? 1 : 0); return this; }
 
     /** Initializes this struct with the specified values. */
+    @Override
     public VkCooperativeVectorPropertiesNV set(
         int sType,
         long pNext,
@@ -275,44 +222,8 @@ public class VkCooperativeVectorPropertiesNV extends Struct<VkCooperativeVectorP
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType() sType}. */
-    public static int nsType(long struct) { return memGetInt(struct + VkCooperativeVectorPropertiesNV.STYPE); }
-    /** Unsafe version of {@link #pNext() pNext}. */
-    public static long npNext(long struct) { return memGetAddress(struct + VkCooperativeVectorPropertiesNV.PNEXT); }
-    /** Unsafe version of {@link #inputType() inputType}. */
-    public static int ninputType(long struct) { return memGetInt(struct + VkCooperativeVectorPropertiesNV.INPUTTYPE); }
-    /** Unsafe version of {@link #inputInterpretation() inputInterpretation}. */
-    public static int ninputInterpretation(long struct) { return memGetInt(struct + VkCooperativeVectorPropertiesNV.INPUTINTERPRETATION); }
-    /** Unsafe version of {@link #matrixInterpretation() matrixInterpretation}. */
-    public static int nmatrixInterpretation(long struct) { return memGetInt(struct + VkCooperativeVectorPropertiesNV.MATRIXINTERPRETATION); }
-    /** Unsafe version of {@link #biasInterpretation() biasInterpretation}. */
-    public static int nbiasInterpretation(long struct) { return memGetInt(struct + VkCooperativeVectorPropertiesNV.BIASINTERPRETATION); }
-    /** Unsafe version of {@link #resultType() resultType}. */
-    public static int nresultType(long struct) { return memGetInt(struct + VkCooperativeVectorPropertiesNV.RESULTTYPE); }
-    /** Unsafe version of {@link #transpose() transpose}. */
-    public static int ntranspose(long struct) { return memGetInt(struct + VkCooperativeVectorPropertiesNV.TRANSPOSE); }
-
-    /** Unsafe version of {@link #sType(int) sType}. */
-    public static void nsType(long struct, int value) { memPutInt(struct + VkCooperativeVectorPropertiesNV.STYPE, value); }
-    /** Unsafe version of {@link #pNext(long) pNext}. */
-    public static void npNext(long struct, long value) { memPutAddress(struct + VkCooperativeVectorPropertiesNV.PNEXT, value); }
-    /** Unsafe version of {@link #inputType(int) inputType}. */
-    public static void ninputType(long struct, int value) { memPutInt(struct + VkCooperativeVectorPropertiesNV.INPUTTYPE, value); }
-    /** Unsafe version of {@link #inputInterpretation(int) inputInterpretation}. */
-    public static void ninputInterpretation(long struct, int value) { memPutInt(struct + VkCooperativeVectorPropertiesNV.INPUTINTERPRETATION, value); }
-    /** Unsafe version of {@link #matrixInterpretation(int) matrixInterpretation}. */
-    public static void nmatrixInterpretation(long struct, int value) { memPutInt(struct + VkCooperativeVectorPropertiesNV.MATRIXINTERPRETATION, value); }
-    /** Unsafe version of {@link #biasInterpretation(int) biasInterpretation}. */
-    public static void nbiasInterpretation(long struct, int value) { memPutInt(struct + VkCooperativeVectorPropertiesNV.BIASINTERPRETATION, value); }
-    /** Unsafe version of {@link #resultType(int) resultType}. */
-    public static void nresultType(long struct, int value) { memPutInt(struct + VkCooperativeVectorPropertiesNV.RESULTTYPE, value); }
-    /** Unsafe version of {@link #transpose(boolean) transpose}. */
-    public static void ntranspose(long struct, int value) { memPutInt(struct + VkCooperativeVectorPropertiesNV.TRANSPOSE, value); }
-
-    // -----------------------------------
-
     /** An array of {@link VkCooperativeVectorPropertiesNV} structs. */
-    public static class Buffer extends StructBuffer<VkCooperativeVectorPropertiesNV, Buffer> implements NativeResource {
+    public static class Buffer extends VkCooperativeVectorPropertiesEXT.Buffer {
 
         private static final VkCooperativeVectorPropertiesNV ELEMENT_FACTORY = VkCooperativeVectorPropertiesNV.create(-1L);
 
@@ -326,7 +237,7 @@ public class VkCooperativeVectorPropertiesNV extends Struct<VkCooperativeVectorP
          * <p>The created buffer instance holds a strong reference to the container object.</p>
          */
         public Buffer(ByteBuffer container) {
-            super(container, container.remaining() / SIZEOF);
+            super(container);
         }
 
         public Buffer(long address, int cap) {
@@ -352,40 +263,32 @@ public class VkCooperativeVectorPropertiesNV extends Struct<VkCooperativeVectorP
             return ELEMENT_FACTORY;
         }
 
-        /** @return the value of the {@code sType} field. */
-        public @NativeType("VkStructureType") int sType() { return VkCooperativeVectorPropertiesNV.nsType(address()); }
-        /** @return the value of the {@code pNext} field. */
-        public @NativeType("void *") long pNext() { return VkCooperativeVectorPropertiesNV.npNext(address()); }
-        /** @return the value of the {@code inputType} field. */
-        public @NativeType("VkComponentTypeKHR") int inputType() { return VkCooperativeVectorPropertiesNV.ninputType(address()); }
-        /** @return the value of the {@code inputInterpretation} field. */
-        public @NativeType("VkComponentTypeKHR") int inputInterpretation() { return VkCooperativeVectorPropertiesNV.ninputInterpretation(address()); }
-        /** @return the value of the {@code matrixInterpretation} field. */
-        public @NativeType("VkComponentTypeKHR") int matrixInterpretation() { return VkCooperativeVectorPropertiesNV.nmatrixInterpretation(address()); }
-        /** @return the value of the {@code biasInterpretation} field. */
-        public @NativeType("VkComponentTypeKHR") int biasInterpretation() { return VkCooperativeVectorPropertiesNV.nbiasInterpretation(address()); }
-        /** @return the value of the {@code resultType} field. */
-        public @NativeType("VkComponentTypeKHR") int resultType() { return VkCooperativeVectorPropertiesNV.nresultType(address()); }
-        /** @return the value of the {@code transpose} field. */
-        public @NativeType("VkBool32") boolean transpose() { return VkCooperativeVectorPropertiesNV.ntranspose(address()) != 0; }
-
         /** Sets the specified value to the {@code sType} field. */
+        @Override
         public VkCooperativeVectorPropertiesNV.Buffer sType(@NativeType("VkStructureType") int value) { VkCooperativeVectorPropertiesNV.nsType(address(), value); return this; }
-        /** Sets the {@link NVCooperativeVector#VK_STRUCTURE_TYPE_COOPERATIVE_VECTOR_PROPERTIES_NV STRUCTURE_TYPE_COOPERATIVE_VECTOR_PROPERTIES_NV} value to the {@code sType} field. */
-        public VkCooperativeVectorPropertiesNV.Buffer sType$Default() { return sType(NVCooperativeVector.VK_STRUCTURE_TYPE_COOPERATIVE_VECTOR_PROPERTIES_NV); }
+        /** Sets the {@link EXTCooperativeVector#VK_STRUCTURE_TYPE_COOPERATIVE_VECTOR_PROPERTIES_EXT STRUCTURE_TYPE_COOPERATIVE_VECTOR_PROPERTIES_EXT} value to the {@code sType} field. */
+        @Override
+        public VkCooperativeVectorPropertiesNV.Buffer sType$Default() { return sType(EXTCooperativeVector.VK_STRUCTURE_TYPE_COOPERATIVE_VECTOR_PROPERTIES_EXT); }
         /** Sets the specified value to the {@code pNext} field. */
+        @Override
         public VkCooperativeVectorPropertiesNV.Buffer pNext(@NativeType("void *") long value) { VkCooperativeVectorPropertiesNV.npNext(address(), value); return this; }
         /** Sets the specified value to the {@code inputType} field. */
+        @Override
         public VkCooperativeVectorPropertiesNV.Buffer inputType(@NativeType("VkComponentTypeKHR") int value) { VkCooperativeVectorPropertiesNV.ninputType(address(), value); return this; }
         /** Sets the specified value to the {@code inputInterpretation} field. */
+        @Override
         public VkCooperativeVectorPropertiesNV.Buffer inputInterpretation(@NativeType("VkComponentTypeKHR") int value) { VkCooperativeVectorPropertiesNV.ninputInterpretation(address(), value); return this; }
         /** Sets the specified value to the {@code matrixInterpretation} field. */
+        @Override
         public VkCooperativeVectorPropertiesNV.Buffer matrixInterpretation(@NativeType("VkComponentTypeKHR") int value) { VkCooperativeVectorPropertiesNV.nmatrixInterpretation(address(), value); return this; }
         /** Sets the specified value to the {@code biasInterpretation} field. */
+        @Override
         public VkCooperativeVectorPropertiesNV.Buffer biasInterpretation(@NativeType("VkComponentTypeKHR") int value) { VkCooperativeVectorPropertiesNV.nbiasInterpretation(address(), value); return this; }
         /** Sets the specified value to the {@code resultType} field. */
+        @Override
         public VkCooperativeVectorPropertiesNV.Buffer resultType(@NativeType("VkComponentTypeKHR") int value) { VkCooperativeVectorPropertiesNV.nresultType(address(), value); return this; }
         /** Sets the specified value to the {@code transpose} field. */
+        @Override
         public VkCooperativeVectorPropertiesNV.Buffer transpose(@NativeType("VkBool32") boolean value) { VkCooperativeVectorPropertiesNV.ntranspose(address(), value ? 1 : 0); return this; }
 
     }

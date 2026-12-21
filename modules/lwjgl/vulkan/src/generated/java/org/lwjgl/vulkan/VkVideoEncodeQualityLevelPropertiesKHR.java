@@ -99,6 +99,8 @@ public class VkVideoEncodeQualityLevelPropertiesKHR extends Struct<VkVideoEncode
     public VkVideoEncodeQualityLevelPropertiesKHR pNext(VkVideoEncodeH264QualityLevelPropertiesKHR value) { return this.pNext(value.pNext(this.pNext()).address()); }
     /** Prepends the specified {@link VkVideoEncodeH265QualityLevelPropertiesKHR} value to the {@code pNext} chain. */
     public VkVideoEncodeQualityLevelPropertiesKHR pNext(VkVideoEncodeH265QualityLevelPropertiesKHR value) { return this.pNext(value.pNext(this.pNext()).address()); }
+    /** Prepends the specified {@link VkVideoEncodeQualityLevelDownsampledPicturesPropertiesNV} value to the {@code pNext} chain. */
+    public VkVideoEncodeQualityLevelPropertiesKHR pNext(VkVideoEncodeQualityLevelDownsampledPicturesPropertiesNV value) { return this.pNext(value.pNext(this.pNext()).address()); }
 
     /** Initializes this struct with the specified values. */
     public VkVideoEncodeQualityLevelPropertiesKHR set(
@@ -311,6 +313,8 @@ public class VkVideoEncodeQualityLevelPropertiesKHR extends Struct<VkVideoEncode
         public VkVideoEncodeQualityLevelPropertiesKHR.Buffer pNext(VkVideoEncodeH264QualityLevelPropertiesKHR value) { return this.pNext(value.pNext(this.pNext()).address()); }
         /** Prepends the specified {@link VkVideoEncodeH265QualityLevelPropertiesKHR} value to the {@code pNext} chain. */
         public VkVideoEncodeQualityLevelPropertiesKHR.Buffer pNext(VkVideoEncodeH265QualityLevelPropertiesKHR value) { return this.pNext(value.pNext(this.pNext()).address()); }
+        /** Prepends the specified {@link VkVideoEncodeQualityLevelDownsampledPicturesPropertiesNV} value to the {@code pNext} chain. */
+        public VkVideoEncodeQualityLevelPropertiesKHR.Buffer pNext(VkVideoEncodeQualityLevelDownsampledPicturesPropertiesNV value) { return this.pNext(value.pNext(this.pNext()).address()); }
 
     }
 

@@ -96,6 +96,10 @@ public final class VKCapabilitiesInstance {
     public final MemorySegment
         vkGetPhysicalDeviceCooperativeMatrixProperties2EXT;
 
+    /** Function pointers for EXT_cooperative_vector */
+    public final MemorySegment
+        vkGetPhysicalDeviceCooperativeVectorPropertiesEXT;
+
     /** Function pointers for EXT_debug_report */
     public final MemorySegment
         vkCreateDebugReportCallbackEXT,
@@ -272,6 +276,11 @@ public final class VKCapabilitiesInstance {
         vkAcquireWinrtDisplayNV,
         vkGetWinrtDisplayNV;
 
+    /** Function pointers for NV_application_driver_state */
+    public final MemorySegment
+        vkGetApplicationDriverStateDataNV,
+        vkRestoreApplicationDriverStateNV;
+
     /** Function pointers for NV_cooperative_matrix */
     public final MemorySegment
         vkGetPhysicalDeviceCooperativeMatrixPropertiesNV;
@@ -292,6 +301,10 @@ public final class VKCapabilitiesInstance {
     public final MemorySegment
         vkGetPhysicalDeviceExternalImageFormatPropertiesNV;
 
+    /** Function pointers for NV_internal_handle */
+    public final MemorySegment
+        vkGetPhysicalDeviceInternalHandleNV;
+
     /** Function pointers for NV_optical_flow */
     public final MemorySegment
         vkGetPhysicalDeviceOpticalFlowImageFormatsNV;
@@ -308,7 +321,7 @@ public final class VKCapabilitiesInstance {
     VKCapabilitiesInstance(FunctionProvider provider, int apiVersion, Set<String> ext, Set<String> deviceExt) {
         this.apiVersion = apiVersion;
 
-        var caps = new MemorySegment[119];
+        var caps = new MemorySegment[123];
         Arrays.fill(caps, MemorySegment.NULL);
 
         check_VK10(provider, caps, ext);
@@ -324,6 +337,7 @@ public final class VKCapabilitiesInstance {
         check_EXT_acquire_xlib_display(provider, caps, ext);
         check_EXT_calibrated_timestamps(provider, caps, deviceExt);
         check_EXT_cooperative_matrix_maintenance1(provider, caps, deviceExt);
+        check_EXT_cooperative_vector(provider, caps, deviceExt);
         check_EXT_debug_report(provider, caps, ext);
         check_EXT_debug_utils(provider, caps, ext);
         check_EXT_descriptor_heap(provider, caps, deviceExt);
@@ -359,11 +373,13 @@ public final class VKCapabilitiesInstance {
         check_KHR_xlib_surface(provider, caps, ext);
         check_MVK_macos_surface(provider, caps, ext);
         check_NV_acquire_winrt_display(provider, caps, deviceExt);
+        check_NV_application_driver_state(provider, caps, ext);
         check_NV_cooperative_matrix(provider, caps, deviceExt);
         check_NV_cooperative_matrix2(provider, caps, deviceExt);
         check_NV_cooperative_vector(provider, caps, deviceExt);
         check_NV_coverage_reduction_mode(provider, caps, deviceExt);
         check_NV_external_memory_capabilities(provider, caps, ext);
+        check_NV_internal_handle(provider, caps, deviceExt);
         check_NV_optical_flow(provider, caps, deviceExt);
         check_SEC_ubm_surface(provider, caps, ext);
 
@@ -404,88 +420,92 @@ public final class VKCapabilitiesInstance {
         vkGetRandROutputDisplayEXT = caps[34];
         vkGetPhysicalDeviceCalibrateableTimeDomainsEXT = caps[35];
         vkGetPhysicalDeviceCooperativeMatrixProperties2EXT = caps[36];
-        vkCreateDebugReportCallbackEXT = caps[37];
-        vkDestroyDebugReportCallbackEXT = caps[38];
-        vkDebugReportMessageEXT = caps[39];
-        vkSetDebugUtilsObjectNameEXT = caps[40];
-        vkSetDebugUtilsObjectTagEXT = caps[41];
-        vkQueueBeginDebugUtilsLabelEXT = caps[42];
-        vkQueueEndDebugUtilsLabelEXT = caps[43];
-        vkQueueInsertDebugUtilsLabelEXT = caps[44];
-        vkCmdBeginDebugUtilsLabelEXT = caps[45];
-        vkCmdEndDebugUtilsLabelEXT = caps[46];
-        vkCmdInsertDebugUtilsLabelEXT = caps[47];
-        vkCreateDebugUtilsMessengerEXT = caps[48];
-        vkDestroyDebugUtilsMessengerEXT = caps[49];
-        vkSubmitDebugUtilsMessageEXT = caps[50];
-        vkGetPhysicalDeviceDescriptorSizeEXT = caps[51];
-        vkReleaseDisplayEXT = caps[52];
-        vkCreateDirectFBSurfaceEXT = caps[53];
-        vkGetPhysicalDeviceDirectFBPresentationSupportEXT = caps[54];
-        vkGetPhysicalDeviceSurfaceCapabilities2EXT = caps[55];
-        vkGetPhysicalDeviceSurfacePresentModes2EXT = caps[56];
-        vkCreateHeadlessSurfaceEXT = caps[57];
-        vkCreateMetalSurfaceEXT = caps[58];
-        vkGetPhysicalDeviceMultisamplePropertiesEXT = caps[59];
-        vkGetPhysicalDeviceToolPropertiesEXT = caps[60];
-        vkCreateAndroidSurfaceKHR = caps[61];
-        vkGetPhysicalDeviceCalibrateableTimeDomainsKHR = caps[62];
-        vkGetPhysicalDeviceCooperativeMatrixPropertiesKHR = caps[63];
-        vkGetPhysicalDevicePresentRectanglesKHR = caps[64];
-        vkEnumeratePhysicalDeviceGroupsKHR = caps[65];
-        vkGetPhysicalDeviceDisplayPropertiesKHR = caps[66];
-        vkGetPhysicalDeviceDisplayPlanePropertiesKHR = caps[67];
-        vkGetDisplayPlaneSupportedDisplaysKHR = caps[68];
-        vkGetDisplayModePropertiesKHR = caps[69];
-        vkCreateDisplayModeKHR = caps[70];
-        vkGetDisplayPlaneCapabilitiesKHR = caps[71];
-        vkCreateDisplayPlaneSurfaceKHR = caps[72];
-        vkGetPhysicalDeviceExternalFencePropertiesKHR = caps[73];
-        vkGetPhysicalDeviceExternalBufferPropertiesKHR = caps[74];
-        vkGetPhysicalDeviceExternalSemaphorePropertiesKHR = caps[75];
-        vkGetPhysicalDeviceFragmentShadingRatesKHR = caps[76];
-        vkGetPhysicalDeviceDisplayProperties2KHR = caps[77];
-        vkGetPhysicalDeviceDisplayPlaneProperties2KHR = caps[78];
-        vkGetDisplayModeProperties2KHR = caps[79];
-        vkGetDisplayPlaneCapabilities2KHR = caps[80];
-        vkGetPhysicalDeviceFeatures2KHR = caps[81];
-        vkGetPhysicalDeviceProperties2KHR = caps[82];
-        vkGetPhysicalDeviceFormatProperties2KHR = caps[83];
-        vkGetPhysicalDeviceImageFormatProperties2KHR = caps[84];
-        vkGetPhysicalDeviceQueueFamilyProperties2KHR = caps[85];
-        vkGetPhysicalDeviceMemoryProperties2KHR = caps[86];
-        vkGetPhysicalDeviceSparseImageFormatProperties2KHR = caps[87];
-        vkGetPhysicalDeviceSurfaceCapabilities2KHR = caps[88];
-        vkGetPhysicalDeviceSurfaceFormats2KHR = caps[89];
-        vkEnumeratePhysicalDeviceQueueFamilyPerformanceQueryCountersKHR = caps[90];
-        vkGetPhysicalDeviceQueueFamilyPerformanceQueryPassesKHR = caps[91];
-        vkDestroySurfaceKHR = caps[92];
-        vkGetPhysicalDeviceSurfaceSupportKHR = caps[93];
-        vkGetPhysicalDeviceSurfaceCapabilitiesKHR = caps[94];
-        vkGetPhysicalDeviceSurfaceFormatsKHR = caps[95];
-        vkGetPhysicalDeviceSurfacePresentModesKHR = caps[96];
-        vkGetPhysicalDeviceVideoEncodeQualityLevelPropertiesKHR = caps[97];
-        vkGetPhysicalDeviceVideoCapabilitiesKHR = caps[98];
-        vkGetPhysicalDeviceVideoFormatPropertiesKHR = caps[99];
-        vkCreateWaylandSurfaceKHR = caps[100];
-        vkGetPhysicalDeviceWaylandPresentationSupportKHR = caps[101];
-        vkCreateWin32SurfaceKHR = caps[102];
-        vkGetPhysicalDeviceWin32PresentationSupportKHR = caps[103];
-        vkCreateXcbSurfaceKHR = caps[104];
-        vkGetPhysicalDeviceXcbPresentationSupportKHR = caps[105];
-        vkCreateXlibSurfaceKHR = caps[106];
-        vkGetPhysicalDeviceXlibPresentationSupportKHR = caps[107];
-        vkCreateMacOSSurfaceMVK = caps[108];
-        vkAcquireWinrtDisplayNV = caps[109];
-        vkGetWinrtDisplayNV = caps[110];
-        vkGetPhysicalDeviceCooperativeMatrixPropertiesNV = caps[111];
-        vkGetPhysicalDeviceCooperativeMatrixFlexibleDimensionsPropertiesNV = caps[112];
-        vkGetPhysicalDeviceCooperativeVectorPropertiesNV = caps[113];
-        vkGetPhysicalDeviceSupportedFramebufferMixedSamplesCombinationsNV = caps[114];
-        vkGetPhysicalDeviceExternalImageFormatPropertiesNV = caps[115];
-        vkGetPhysicalDeviceOpticalFlowImageFormatsNV = caps[116];
-        vkCreateUbmSurfaceSEC = caps[117];
-        vkGetPhysicalDeviceUbmPresentationSupportSEC = caps[118];
+        vkGetPhysicalDeviceCooperativeVectorPropertiesEXT = caps[37];
+        vkCreateDebugReportCallbackEXT = caps[38];
+        vkDestroyDebugReportCallbackEXT = caps[39];
+        vkDebugReportMessageEXT = caps[40];
+        vkSetDebugUtilsObjectNameEXT = caps[41];
+        vkSetDebugUtilsObjectTagEXT = caps[42];
+        vkQueueBeginDebugUtilsLabelEXT = caps[43];
+        vkQueueEndDebugUtilsLabelEXT = caps[44];
+        vkQueueInsertDebugUtilsLabelEXT = caps[45];
+        vkCmdBeginDebugUtilsLabelEXT = caps[46];
+        vkCmdEndDebugUtilsLabelEXT = caps[47];
+        vkCmdInsertDebugUtilsLabelEXT = caps[48];
+        vkCreateDebugUtilsMessengerEXT = caps[49];
+        vkDestroyDebugUtilsMessengerEXT = caps[50];
+        vkSubmitDebugUtilsMessageEXT = caps[51];
+        vkGetPhysicalDeviceDescriptorSizeEXT = caps[52];
+        vkReleaseDisplayEXT = caps[53];
+        vkCreateDirectFBSurfaceEXT = caps[54];
+        vkGetPhysicalDeviceDirectFBPresentationSupportEXT = caps[55];
+        vkGetPhysicalDeviceSurfaceCapabilities2EXT = caps[56];
+        vkGetPhysicalDeviceSurfacePresentModes2EXT = caps[57];
+        vkCreateHeadlessSurfaceEXT = caps[58];
+        vkCreateMetalSurfaceEXT = caps[59];
+        vkGetPhysicalDeviceMultisamplePropertiesEXT = caps[60];
+        vkGetPhysicalDeviceToolPropertiesEXT = caps[61];
+        vkCreateAndroidSurfaceKHR = caps[62];
+        vkGetPhysicalDeviceCalibrateableTimeDomainsKHR = caps[63];
+        vkGetPhysicalDeviceCooperativeMatrixPropertiesKHR = caps[64];
+        vkGetPhysicalDevicePresentRectanglesKHR = caps[65];
+        vkEnumeratePhysicalDeviceGroupsKHR = caps[66];
+        vkGetPhysicalDeviceDisplayPropertiesKHR = caps[67];
+        vkGetPhysicalDeviceDisplayPlanePropertiesKHR = caps[68];
+        vkGetDisplayPlaneSupportedDisplaysKHR = caps[69];
+        vkGetDisplayModePropertiesKHR = caps[70];
+        vkCreateDisplayModeKHR = caps[71];
+        vkGetDisplayPlaneCapabilitiesKHR = caps[72];
+        vkCreateDisplayPlaneSurfaceKHR = caps[73];
+        vkGetPhysicalDeviceExternalFencePropertiesKHR = caps[74];
+        vkGetPhysicalDeviceExternalBufferPropertiesKHR = caps[75];
+        vkGetPhysicalDeviceExternalSemaphorePropertiesKHR = caps[76];
+        vkGetPhysicalDeviceFragmentShadingRatesKHR = caps[77];
+        vkGetPhysicalDeviceDisplayProperties2KHR = caps[78];
+        vkGetPhysicalDeviceDisplayPlaneProperties2KHR = caps[79];
+        vkGetDisplayModeProperties2KHR = caps[80];
+        vkGetDisplayPlaneCapabilities2KHR = caps[81];
+        vkGetPhysicalDeviceFeatures2KHR = caps[82];
+        vkGetPhysicalDeviceProperties2KHR = caps[83];
+        vkGetPhysicalDeviceFormatProperties2KHR = caps[84];
+        vkGetPhysicalDeviceImageFormatProperties2KHR = caps[85];
+        vkGetPhysicalDeviceQueueFamilyProperties2KHR = caps[86];
+        vkGetPhysicalDeviceMemoryProperties2KHR = caps[87];
+        vkGetPhysicalDeviceSparseImageFormatProperties2KHR = caps[88];
+        vkGetPhysicalDeviceSurfaceCapabilities2KHR = caps[89];
+        vkGetPhysicalDeviceSurfaceFormats2KHR = caps[90];
+        vkEnumeratePhysicalDeviceQueueFamilyPerformanceQueryCountersKHR = caps[91];
+        vkGetPhysicalDeviceQueueFamilyPerformanceQueryPassesKHR = caps[92];
+        vkDestroySurfaceKHR = caps[93];
+        vkGetPhysicalDeviceSurfaceSupportKHR = caps[94];
+        vkGetPhysicalDeviceSurfaceCapabilitiesKHR = caps[95];
+        vkGetPhysicalDeviceSurfaceFormatsKHR = caps[96];
+        vkGetPhysicalDeviceSurfacePresentModesKHR = caps[97];
+        vkGetPhysicalDeviceVideoEncodeQualityLevelPropertiesKHR = caps[98];
+        vkGetPhysicalDeviceVideoCapabilitiesKHR = caps[99];
+        vkGetPhysicalDeviceVideoFormatPropertiesKHR = caps[100];
+        vkCreateWaylandSurfaceKHR = caps[101];
+        vkGetPhysicalDeviceWaylandPresentationSupportKHR = caps[102];
+        vkCreateWin32SurfaceKHR = caps[103];
+        vkGetPhysicalDeviceWin32PresentationSupportKHR = caps[104];
+        vkCreateXcbSurfaceKHR = caps[105];
+        vkGetPhysicalDeviceXcbPresentationSupportKHR = caps[106];
+        vkCreateXlibSurfaceKHR = caps[107];
+        vkGetPhysicalDeviceXlibPresentationSupportKHR = caps[108];
+        vkCreateMacOSSurfaceMVK = caps[109];
+        vkAcquireWinrtDisplayNV = caps[110];
+        vkGetWinrtDisplayNV = caps[111];
+        vkGetApplicationDriverStateDataNV = caps[112];
+        vkRestoreApplicationDriverStateNV = caps[113];
+        vkGetPhysicalDeviceCooperativeMatrixPropertiesNV = caps[114];
+        vkGetPhysicalDeviceCooperativeMatrixFlexibleDimensionsPropertiesNV = caps[115];
+        vkGetPhysicalDeviceCooperativeVectorPropertiesNV = caps[116];
+        vkGetPhysicalDeviceSupportedFramebufferMixedSamplesCombinationsNV = caps[117];
+        vkGetPhysicalDeviceExternalImageFormatPropertiesNV = caps[118];
+        vkGetPhysicalDeviceInternalHandleNV = caps[119];
+        vkGetPhysicalDeviceOpticalFlowImageFormatsNV = caps[120];
+        vkCreateUbmSurfaceSEC = caps[121];
+        vkGetPhysicalDeviceUbmPresentationSupportSEC = caps[122];
     }
 
     private static void check_VK10(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
@@ -650,13 +670,25 @@ public final class VKCapabilitiesInstance {
         ) || reportMissing("VK", "VK_EXT_cooperative_matrix_maintenance1");
     }
 
+    private static void check_EXT_cooperative_vector(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
+        if (!ext.contains("VK_EXT_cooperative_vector")) {
+            return;
+        }
+
+        var _ = checkFunctions(provider, caps, new int[] {
+            37
+        },
+            "vkGetPhysicalDeviceCooperativeVectorPropertiesEXT"
+        ) || reportMissing("VK", "VK_EXT_cooperative_vector");
+    }
+
     private static void check_EXT_debug_report(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("VK_EXT_debug_report")) {
             return;
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            37, 38, 39
+            38, 39, 40
         },
             "vkCreateDebugReportCallbackEXT", "vkDestroyDebugReportCallbackEXT", "vkDebugReportMessageEXT"
         ) || reportMissing("VK", "VK_EXT_debug_report");
@@ -668,7 +700,7 @@ public final class VKCapabilitiesInstance {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50
+            41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51
         },
             "vkSetDebugUtilsObjectNameEXT", "vkSetDebugUtilsObjectTagEXT", "vkQueueBeginDebugUtilsLabelEXT", "vkQueueEndDebugUtilsLabelEXT",
             "vkQueueInsertDebugUtilsLabelEXT", "vkCmdBeginDebugUtilsLabelEXT", "vkCmdEndDebugUtilsLabelEXT", "vkCmdInsertDebugUtilsLabelEXT",
@@ -682,7 +714,7 @@ public final class VKCapabilitiesInstance {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            51
+            52
         },
             "vkGetPhysicalDeviceDescriptorSizeEXT"
         ) || reportMissing("VK", "VK_EXT_descriptor_heap");
@@ -694,7 +726,7 @@ public final class VKCapabilitiesInstance {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            52
+            53
         },
             "vkReleaseDisplayEXT"
         ) || reportMissing("VK", "VK_EXT_direct_mode_display");
@@ -706,7 +738,7 @@ public final class VKCapabilitiesInstance {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            53, 54
+            54, 55
         },
             "vkCreateDirectFBSurfaceEXT", "vkGetPhysicalDeviceDirectFBPresentationSupportEXT"
         ) || reportMissing("VK", "VK_EXT_directfb_surface");
@@ -718,7 +750,7 @@ public final class VKCapabilitiesInstance {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            55
+            56
         },
             "vkGetPhysicalDeviceSurfaceCapabilities2EXT"
         ) || reportMissing("VK", "VK_EXT_display_surface_counter");
@@ -730,7 +762,7 @@ public final class VKCapabilitiesInstance {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            56
+            57
         },
             "vkGetPhysicalDeviceSurfacePresentModes2EXT"
         ) || reportMissing("VK", "VK_EXT_full_screen_exclusive");
@@ -742,7 +774,7 @@ public final class VKCapabilitiesInstance {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            57
+            58
         },
             "vkCreateHeadlessSurfaceEXT"
         ) || reportMissing("VK", "VK_EXT_headless_surface");
@@ -754,7 +786,7 @@ public final class VKCapabilitiesInstance {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            58
+            59
         },
             "vkCreateMetalSurfaceEXT"
         ) || reportMissing("VK", "VK_EXT_metal_surface");
@@ -766,7 +798,7 @@ public final class VKCapabilitiesInstance {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            59
+            60
         },
             "vkGetPhysicalDeviceMultisamplePropertiesEXT"
         ) || reportMissing("VK", "VK_EXT_sample_locations");
@@ -778,7 +810,7 @@ public final class VKCapabilitiesInstance {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            60
+            61
         },
             "vkGetPhysicalDeviceToolPropertiesEXT"
         ) || reportMissing("VK", "VK_EXT_tooling_info");
@@ -790,7 +822,7 @@ public final class VKCapabilitiesInstance {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            61
+            62
         },
             "vkCreateAndroidSurfaceKHR"
         ) || reportMissing("VK", "VK_KHR_android_surface");
@@ -802,7 +834,7 @@ public final class VKCapabilitiesInstance {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            62
+            63
         },
             "vkGetPhysicalDeviceCalibrateableTimeDomainsKHR"
         ) || reportMissing("VK", "VK_KHR_calibrated_timestamps");
@@ -814,7 +846,7 @@ public final class VKCapabilitiesInstance {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            63
+            64
         },
             "vkGetPhysicalDeviceCooperativeMatrixPropertiesKHR"
         ) || reportMissing("VK", "VK_KHR_cooperative_matrix");
@@ -828,7 +860,7 @@ public final class VKCapabilitiesInstance {
         var flag0 = ext.contains("VK_KHR_surface") ? 0 : Integer.MIN_VALUE;
 
         var _ = checkFunctions(provider, caps, new int[] {
-            flag0 + 64
+            flag0 + 65
         },
             "vkGetPhysicalDevicePresentRectanglesKHR"
         ) || reportMissing("VK", "VK_KHR_device_group");
@@ -840,7 +872,7 @@ public final class VKCapabilitiesInstance {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            65
+            66
         },
             "vkEnumeratePhysicalDeviceGroupsKHR"
         ) || reportMissing("VK", "VK_KHR_device_group_creation");
@@ -852,7 +884,7 @@ public final class VKCapabilitiesInstance {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            66, 67, 68, 69, 70, 71, 72
+            67, 68, 69, 70, 71, 72, 73
         },
             "vkGetPhysicalDeviceDisplayPropertiesKHR", "vkGetPhysicalDeviceDisplayPlanePropertiesKHR", "vkGetDisplayPlaneSupportedDisplaysKHR",
             "vkGetDisplayModePropertiesKHR", "vkCreateDisplayModeKHR", "vkGetDisplayPlaneCapabilitiesKHR", "vkCreateDisplayPlaneSurfaceKHR"
@@ -865,7 +897,7 @@ public final class VKCapabilitiesInstance {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            73
+            74
         },
             "vkGetPhysicalDeviceExternalFencePropertiesKHR"
         ) || reportMissing("VK", "VK_KHR_external_fence_capabilities");
@@ -877,7 +909,7 @@ public final class VKCapabilitiesInstance {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            74
+            75
         },
             "vkGetPhysicalDeviceExternalBufferPropertiesKHR"
         ) || reportMissing("VK", "VK_KHR_external_memory_capabilities");
@@ -889,7 +921,7 @@ public final class VKCapabilitiesInstance {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            75
+            76
         },
             "vkGetPhysicalDeviceExternalSemaphorePropertiesKHR"
         ) || reportMissing("VK", "VK_KHR_external_semaphore_capabilities");
@@ -901,7 +933,7 @@ public final class VKCapabilitiesInstance {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            76
+            77
         },
             "vkGetPhysicalDeviceFragmentShadingRatesKHR"
         ) || reportMissing("VK", "VK_KHR_fragment_shading_rate");
@@ -913,7 +945,7 @@ public final class VKCapabilitiesInstance {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            77, 78, 79, 80
+            78, 79, 80, 81
         },
             "vkGetPhysicalDeviceDisplayProperties2KHR", "vkGetPhysicalDeviceDisplayPlaneProperties2KHR", "vkGetDisplayModeProperties2KHR",
             "vkGetDisplayPlaneCapabilities2KHR"
@@ -926,7 +958,7 @@ public final class VKCapabilitiesInstance {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            81, 82, 83, 84, 85, 86, 87
+            82, 83, 84, 85, 86, 87, 88
         },
             "vkGetPhysicalDeviceFeatures2KHR", "vkGetPhysicalDeviceProperties2KHR", "vkGetPhysicalDeviceFormatProperties2KHR",
             "vkGetPhysicalDeviceImageFormatProperties2KHR", "vkGetPhysicalDeviceQueueFamilyProperties2KHR", "vkGetPhysicalDeviceMemoryProperties2KHR",
@@ -940,7 +972,7 @@ public final class VKCapabilitiesInstance {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            88, 89
+            89, 90
         },
             "vkGetPhysicalDeviceSurfaceCapabilities2KHR", "vkGetPhysicalDeviceSurfaceFormats2KHR"
         ) || reportMissing("VK", "VK_KHR_get_surface_capabilities2");
@@ -952,7 +984,7 @@ public final class VKCapabilitiesInstance {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            90, 91
+            91, 92
         },
             "vkEnumeratePhysicalDeviceQueueFamilyPerformanceQueryCountersKHR", "vkGetPhysicalDeviceQueueFamilyPerformanceQueryPassesKHR"
         ) || reportMissing("VK", "VK_KHR_performance_query");
@@ -964,7 +996,7 @@ public final class VKCapabilitiesInstance {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            92, 93, 94, 95, 96
+            93, 94, 95, 96, 97
         },
             "vkDestroySurfaceKHR", "vkGetPhysicalDeviceSurfaceSupportKHR", "vkGetPhysicalDeviceSurfaceCapabilitiesKHR", "vkGetPhysicalDeviceSurfaceFormatsKHR",
             "vkGetPhysicalDeviceSurfacePresentModesKHR"
@@ -979,7 +1011,7 @@ public final class VKCapabilitiesInstance {
         var flag0 = ext.contains("Vulkan11") ? 0 : Integer.MIN_VALUE;
 
         var _ = checkFunctions(provider, caps, new int[] {
-            flag0 + 64
+            flag0 + 65
         },
             "vkGetPhysicalDevicePresentRectanglesKHR"
         ) || reportMissing("VK", "VK_KHR_swapchain");
@@ -991,7 +1023,7 @@ public final class VKCapabilitiesInstance {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            97
+            98
         },
             "vkGetPhysicalDeviceVideoEncodeQualityLevelPropertiesKHR"
         ) || reportMissing("VK", "VK_KHR_video_encode_queue");
@@ -1003,7 +1035,7 @@ public final class VKCapabilitiesInstance {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            98, 99
+            99, 100
         },
             "vkGetPhysicalDeviceVideoCapabilitiesKHR", "vkGetPhysicalDeviceVideoFormatPropertiesKHR"
         ) || reportMissing("VK", "VK_KHR_video_queue");
@@ -1015,7 +1047,7 @@ public final class VKCapabilitiesInstance {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            100, 101
+            101, 102
         },
             "vkCreateWaylandSurfaceKHR", "vkGetPhysicalDeviceWaylandPresentationSupportKHR"
         ) || reportMissing("VK", "VK_KHR_wayland_surface");
@@ -1027,7 +1059,7 @@ public final class VKCapabilitiesInstance {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            102, 103
+            103, 104
         },
             "vkCreateWin32SurfaceKHR", "vkGetPhysicalDeviceWin32PresentationSupportKHR"
         ) || reportMissing("VK", "VK_KHR_win32_surface");
@@ -1039,7 +1071,7 @@ public final class VKCapabilitiesInstance {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            104, 105
+            105, 106
         },
             "vkCreateXcbSurfaceKHR", "vkGetPhysicalDeviceXcbPresentationSupportKHR"
         ) || reportMissing("VK", "VK_KHR_xcb_surface");
@@ -1051,7 +1083,7 @@ public final class VKCapabilitiesInstance {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            106, 107
+            107, 108
         },
             "vkCreateXlibSurfaceKHR", "vkGetPhysicalDeviceXlibPresentationSupportKHR"
         ) || reportMissing("VK", "VK_KHR_xlib_surface");
@@ -1063,7 +1095,7 @@ public final class VKCapabilitiesInstance {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            108
+            109
         },
             "vkCreateMacOSSurfaceMVK"
         ) || reportMissing("VK", "VK_MVK_macos_surface");
@@ -1075,10 +1107,22 @@ public final class VKCapabilitiesInstance {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            109, 110
+            110, 111
         },
             "vkAcquireWinrtDisplayNV", "vkGetWinrtDisplayNV"
         ) || reportMissing("VK", "VK_NV_acquire_winrt_display");
+    }
+
+    private static void check_NV_application_driver_state(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
+        if (!ext.contains("VK_NV_application_driver_state")) {
+            return;
+        }
+
+        var _ = checkFunctions(provider, caps, new int[] {
+            112, 113
+        },
+            "vkGetApplicationDriverStateDataNV", "vkRestoreApplicationDriverStateNV"
+        ) || reportMissing("VK", "VK_NV_application_driver_state");
     }
 
     private static void check_NV_cooperative_matrix(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
@@ -1087,7 +1131,7 @@ public final class VKCapabilitiesInstance {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            111
+            114
         },
             "vkGetPhysicalDeviceCooperativeMatrixPropertiesNV"
         ) || reportMissing("VK", "VK_NV_cooperative_matrix");
@@ -1099,7 +1143,7 @@ public final class VKCapabilitiesInstance {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            112
+            115
         },
             "vkGetPhysicalDeviceCooperativeMatrixFlexibleDimensionsPropertiesNV"
         ) || reportMissing("VK", "VK_NV_cooperative_matrix2");
@@ -1111,7 +1155,7 @@ public final class VKCapabilitiesInstance {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            113
+            116
         },
             "vkGetPhysicalDeviceCooperativeVectorPropertiesNV"
         ) || reportMissing("VK", "VK_NV_cooperative_vector");
@@ -1123,7 +1167,7 @@ public final class VKCapabilitiesInstance {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            114
+            117
         },
             "vkGetPhysicalDeviceSupportedFramebufferMixedSamplesCombinationsNV"
         ) || reportMissing("VK", "VK_NV_coverage_reduction_mode");
@@ -1135,10 +1179,22 @@ public final class VKCapabilitiesInstance {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            115
+            118
         },
             "vkGetPhysicalDeviceExternalImageFormatPropertiesNV"
         ) || reportMissing("VK", "VK_NV_external_memory_capabilities");
+    }
+
+    private static void check_NV_internal_handle(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
+        if (!ext.contains("VK_NV_internal_handle")) {
+            return;
+        }
+
+        var _ = checkFunctions(provider, caps, new int[] {
+            119
+        },
+            "vkGetPhysicalDeviceInternalHandleNV"
+        ) || reportMissing("VK", "VK_NV_internal_handle");
     }
 
     private static void check_NV_optical_flow(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
@@ -1147,7 +1203,7 @@ public final class VKCapabilitiesInstance {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            116
+            120
         },
             "vkGetPhysicalDeviceOpticalFlowImageFormatsNV"
         ) || reportMissing("VK", "VK_NV_optical_flow");
@@ -1159,7 +1215,7 @@ public final class VKCapabilitiesInstance {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            117, 118
+            121, 122
         },
             "vkCreateUbmSurfaceSEC", "vkGetPhysicalDeviceUbmPresentationSupportSEC"
         ) || reportMissing("VK", "VK_SEC_ubm_surface");

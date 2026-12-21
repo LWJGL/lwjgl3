@@ -131,6 +131,8 @@ public class VkMemoryRangeBarrierKHR extends Struct<VkMemoryRangeBarrierKHR> imp
     public VkMemoryRangeBarrierKHR sType$Default() { return sType(KHRDeviceAddressCommands.VK_STRUCTURE_TYPE_MEMORY_RANGE_BARRIER_KHR); }
     /** Sets the specified value to the {@code pNext} field. */
     public VkMemoryRangeBarrierKHR pNext(@NativeType("void const *") long value) { npNext(address(), value); return this; }
+    /** Prepends the specified {@link VkMemoryBarrierAccessFlags3KHR} value to the {@code pNext} chain. */
+    public VkMemoryRangeBarrierKHR pNext(VkMemoryBarrierAccessFlags3KHR value) { return this.pNext(value.pNext(this.pNext()).address()); }
     /** Sets the specified value to the {@code srcStageMask} field. */
     public VkMemoryRangeBarrierKHR srcStageMask(@NativeType("VkPipelineStageFlags2") long value) { nsrcStageMask(address(), value); return this; }
     /** Sets the specified value to the {@code srcAccessMask} field. */
@@ -411,6 +413,8 @@ public class VkMemoryRangeBarrierKHR extends Struct<VkMemoryRangeBarrierKHR> imp
         public VkMemoryRangeBarrierKHR.Buffer sType$Default() { return sType(KHRDeviceAddressCommands.VK_STRUCTURE_TYPE_MEMORY_RANGE_BARRIER_KHR); }
         /** Sets the specified value to the {@code pNext} field. */
         public VkMemoryRangeBarrierKHR.Buffer pNext(@NativeType("void const *") long value) { VkMemoryRangeBarrierKHR.npNext(address(), value); return this; }
+        /** Prepends the specified {@link VkMemoryBarrierAccessFlags3KHR} value to the {@code pNext} chain. */
+        public VkMemoryRangeBarrierKHR.Buffer pNext(VkMemoryBarrierAccessFlags3KHR value) { return this.pNext(value.pNext(this.pNext()).address()); }
         /** Sets the specified value to the {@code srcStageMask} field. */
         public VkMemoryRangeBarrierKHR.Buffer srcStageMask(@NativeType("VkPipelineStageFlags2") long value) { VkMemoryRangeBarrierKHR.nsrcStageMask(address(), value); return this; }
         /** Sets the specified value to the {@code srcAccessMask} field. */

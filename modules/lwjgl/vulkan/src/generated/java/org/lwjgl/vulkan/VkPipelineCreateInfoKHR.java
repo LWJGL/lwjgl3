@@ -81,6 +81,14 @@ public class VkPipelineCreateInfoKHR extends Struct<VkPipelineCreateInfoKHR> imp
     public VkPipelineCreateInfoKHR sType$Default() { return sType(KHRPipelineBinary.VK_STRUCTURE_TYPE_PIPELINE_CREATE_INFO_KHR); }
     /** Sets the specified value to the {@code pNext} field. */
     public VkPipelineCreateInfoKHR pNext(@NativeType("void *") long value) { npNext(address(), value); return this; }
+    /** Prepends the specified {@link VkComputePipelineCreateInfo} value to the {@code pNext} chain. */
+    public VkPipelineCreateInfoKHR pNext(VkComputePipelineCreateInfo value) { return this.pNext(value.pNext(this.pNext()).address()); }
+    /** Prepends the specified {@link VkExecutionGraphPipelineCreateInfoAMDX} value to the {@code pNext} chain. */
+    public VkPipelineCreateInfoKHR pNext(VkExecutionGraphPipelineCreateInfoAMDX value) { return this.pNext(value.pNext(this.pNext()).address()); }
+    /** Prepends the specified {@link VkGraphicsPipelineCreateInfo} value to the {@code pNext} chain. */
+    public VkPipelineCreateInfoKHR pNext(VkGraphicsPipelineCreateInfo value) { return this.pNext(value.pNext(this.pNext()).address()); }
+    /** Prepends the specified {@link VkRayTracingPipelineCreateInfoKHR} value to the {@code pNext} chain. */
+    public VkPipelineCreateInfoKHR pNext(VkRayTracingPipelineCreateInfoKHR value) { return this.pNext(value.pNext(this.pNext()).address()); }
 
     /** Initializes this struct with the specified values. */
     public VkPipelineCreateInfoKHR set(
@@ -279,6 +287,14 @@ public class VkPipelineCreateInfoKHR extends Struct<VkPipelineCreateInfoKHR> imp
         public VkPipelineCreateInfoKHR.Buffer sType$Default() { return sType(KHRPipelineBinary.VK_STRUCTURE_TYPE_PIPELINE_CREATE_INFO_KHR); }
         /** Sets the specified value to the {@code pNext} field. */
         public VkPipelineCreateInfoKHR.Buffer pNext(@NativeType("void *") long value) { VkPipelineCreateInfoKHR.npNext(address(), value); return this; }
+        /** Prepends the specified {@link VkComputePipelineCreateInfo} value to the {@code pNext} chain. */
+        public VkPipelineCreateInfoKHR.Buffer pNext(VkComputePipelineCreateInfo value) { return this.pNext(value.pNext(this.pNext()).address()); }
+        /** Prepends the specified {@link VkExecutionGraphPipelineCreateInfoAMDX} value to the {@code pNext} chain. */
+        public VkPipelineCreateInfoKHR.Buffer pNext(VkExecutionGraphPipelineCreateInfoAMDX value) { return this.pNext(value.pNext(this.pNext()).address()); }
+        /** Prepends the specified {@link VkGraphicsPipelineCreateInfo} value to the {@code pNext} chain. */
+        public VkPipelineCreateInfoKHR.Buffer pNext(VkGraphicsPipelineCreateInfo value) { return this.pNext(value.pNext(this.pNext()).address()); }
+        /** Prepends the specified {@link VkRayTracingPipelineCreateInfoKHR} value to the {@code pNext} chain. */
+        public VkPipelineCreateInfoKHR.Buffer pNext(VkRayTracingPipelineCreateInfoKHR value) { return this.pNext(value.pNext(this.pNext()).address()); }
 
     }
 

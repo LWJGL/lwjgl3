@@ -27,76 +27,13 @@ import static org.lwjgl.system.MemoryUtil.*;
  *     VkComponentTypeKHR dstComponentType;
  *     uint32_t numRows;
  *     uint32_t numColumns;
- *     VkCooperativeVectorMatrixLayoutNV srcLayout;
+ *     VkCooperativeVectorMatrixLayoutEXT srcLayout;
  *     size_t srcStride;
- *     VkCooperativeVectorMatrixLayoutNV dstLayout;
+ *     VkCooperativeVectorMatrixLayoutEXT dstLayout;
  *     size_t dstStride;
  * }</code></pre>
  */
-public class VkConvertCooperativeVectorMatrixInfoNV extends Struct<VkConvertCooperativeVectorMatrixInfoNV> implements NativeResource {
-
-    /** The struct size in bytes. */
-    public static final int SIZEOF;
-
-    /** The struct alignment in bytes. */
-    public static final int ALIGNOF;
-
-    /** The struct member offsets. */
-    public static final int
-        STYPE,
-        PNEXT,
-        SRCSIZE,
-        SRCDATA,
-        PDSTSIZE,
-        DSTDATA,
-        SRCCOMPONENTTYPE,
-        DSTCOMPONENTTYPE,
-        NUMROWS,
-        NUMCOLUMNS,
-        SRCLAYOUT,
-        SRCSTRIDE,
-        DSTLAYOUT,
-        DSTSTRIDE;
-
-    static {
-        VkDeviceOrHostAddressConstKHR.createSafe(NULL);
-        VkDeviceOrHostAddressKHR.createSafe(NULL);
-
-        var layout = __struct(
-            __member(4),
-            __member(POINTER_SIZE),
-            __member(POINTER_SIZE),
-            __member(VkDeviceOrHostAddressConstKHR.SIZEOF, VkDeviceOrHostAddressConstKHR.ALIGNOF),
-            __member(POINTER_SIZE),
-            __member(VkDeviceOrHostAddressKHR.SIZEOF, VkDeviceOrHostAddressKHR.ALIGNOF),
-            __member(4),
-            __member(4),
-            __member(4),
-            __member(4),
-            __member(4),
-            __member(POINTER_SIZE),
-            __member(4),
-            __member(POINTER_SIZE)
-        );
-
-        SIZEOF = layout.getSize();
-        ALIGNOF = layout.getAlignment();
-
-        STYPE = layout.offsetof(0);
-        PNEXT = layout.offsetof(1);
-        SRCSIZE = layout.offsetof(2);
-        SRCDATA = layout.offsetof(3);
-        PDSTSIZE = layout.offsetof(4);
-        DSTDATA = layout.offsetof(5);
-        SRCCOMPONENTTYPE = layout.offsetof(6);
-        DSTCOMPONENTTYPE = layout.offsetof(7);
-        NUMROWS = layout.offsetof(8);
-        NUMCOLUMNS = layout.offsetof(9);
-        SRCLAYOUT = layout.offsetof(10);
-        SRCSTRIDE = layout.offsetof(11);
-        DSTLAYOUT = layout.offsetof(12);
-        DSTSTRIDE = layout.offsetof(13);
-    }
+public class VkConvertCooperativeVectorMatrixInfoNV extends VkConvertCooperativeVectorMatrixInfoEXT {
 
     protected VkConvertCooperativeVectorMatrixInfoNV(long address, @Nullable ByteBuffer container) {
         super(address, container);
@@ -114,78 +51,63 @@ public class VkConvertCooperativeVectorMatrixInfoNV extends Struct<VkConvertCoop
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkConvertCooperativeVectorMatrixInfoNV(ByteBuffer container) {
-        __checkContainer(container, SIZEOF);
-        super(memAddress(container), container);
+        super(container);
     }
 
-    @Override
-    public int sizeof() { return SIZEOF; }
-
-    /** @return the value of the {@code sType} field. */
-    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
-    /** @return the value of the {@code pNext} field. */
-    public @NativeType("void const *") long pNext() { return npNext(address()); }
-    /** @return the value of the {@code srcSize} field. */
-    public @NativeType("size_t") long srcSize() { return nsrcSize(address()); }
-    /** @return a {@link VkDeviceOrHostAddressConstKHR} view of the {@code srcData} field. */
-    public VkDeviceOrHostAddressConstKHR srcData() { return nsrcData(address()); }
-    /** @return a {@link PointerBuffer} view of the data pointed to by the {@code pDstSize} field. */
-    public @Nullable @NativeType("size_t *") PointerBuffer pDstSize(int capacity) { return npDstSize(address(), capacity); }
-    /** @return a {@link VkDeviceOrHostAddressKHR} view of the {@code dstData} field. */
-    public VkDeviceOrHostAddressKHR dstData() { return ndstData(address()); }
-    /** @return the value of the {@code srcComponentType} field. */
-    public @NativeType("VkComponentTypeKHR") int srcComponentType() { return nsrcComponentType(address()); }
-    /** @return the value of the {@code dstComponentType} field. */
-    public @NativeType("VkComponentTypeKHR") int dstComponentType() { return ndstComponentType(address()); }
-    /** @return the value of the {@code numRows} field. */
-    public @NativeType("uint32_t") int numRows() { return nnumRows(address()); }
-    /** @return the value of the {@code numColumns} field. */
-    public @NativeType("uint32_t") int numColumns() { return nnumColumns(address()); }
-    /** @return the value of the {@code srcLayout} field. */
-    public @NativeType("VkCooperativeVectorMatrixLayoutNV") int srcLayout() { return nsrcLayout(address()); }
-    /** @return the value of the {@code srcStride} field. */
-    public @NativeType("size_t") long srcStride() { return nsrcStride(address()); }
-    /** @return the value of the {@code dstLayout} field. */
-    public @NativeType("VkCooperativeVectorMatrixLayoutNV") int dstLayout() { return ndstLayout(address()); }
-    /** @return the value of the {@code dstStride} field. */
-    public @NativeType("size_t") long dstStride() { return ndstStride(address()); }
-
     /** Sets the specified value to the {@code sType} field. */
+    @Override
     public VkConvertCooperativeVectorMatrixInfoNV sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
-    /** Sets the {@link NVCooperativeVector#VK_STRUCTURE_TYPE_CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_NV STRUCTURE_TYPE_CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_NV} value to the {@code sType} field. */
-    public VkConvertCooperativeVectorMatrixInfoNV sType$Default() { return sType(NVCooperativeVector.VK_STRUCTURE_TYPE_CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_NV); }
+    /** Sets the {@link EXTCooperativeVector#VK_STRUCTURE_TYPE_CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_EXT STRUCTURE_TYPE_CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_EXT} value to the {@code sType} field. */
+    @Override
+    public VkConvertCooperativeVectorMatrixInfoNV sType$Default() { return sType(EXTCooperativeVector.VK_STRUCTURE_TYPE_CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_EXT); }
     /** Sets the specified value to the {@code pNext} field. */
+    @Override
     public VkConvertCooperativeVectorMatrixInfoNV pNext(@NativeType("void const *") long value) { npNext(address(), value); return this; }
     /** Sets the specified value to the {@code srcSize} field. */
+    @Override
     public VkConvertCooperativeVectorMatrixInfoNV srcSize(@NativeType("size_t") long value) { nsrcSize(address(), value); return this; }
     /** Copies the specified {@link VkDeviceOrHostAddressConstKHR} to the {@code srcData} field. */
+    @Override
     public VkConvertCooperativeVectorMatrixInfoNV srcData(VkDeviceOrHostAddressConstKHR value) { nsrcData(address(), value); return this; }
     /** Passes the {@code srcData} field to the specified {@link java.util.function.Consumer Consumer}. */
+    @Override
     public VkConvertCooperativeVectorMatrixInfoNV srcData(java.util.function.Consumer<VkDeviceOrHostAddressConstKHR> consumer) { consumer.accept(srcData()); return this; }
     /** Sets the address of the specified {@link PointerBuffer} to the {@code pDstSize} field. */
+    @Override
     public VkConvertCooperativeVectorMatrixInfoNV pDstSize(@Nullable @NativeType("size_t *") PointerBuffer value) { npDstSize(address(), value); return this; }
     /** Copies the specified {@link VkDeviceOrHostAddressKHR} to the {@code dstData} field. */
+    @Override
     public VkConvertCooperativeVectorMatrixInfoNV dstData(VkDeviceOrHostAddressKHR value) { ndstData(address(), value); return this; }
     /** Passes the {@code dstData} field to the specified {@link java.util.function.Consumer Consumer}. */
+    @Override
     public VkConvertCooperativeVectorMatrixInfoNV dstData(java.util.function.Consumer<VkDeviceOrHostAddressKHR> consumer) { consumer.accept(dstData()); return this; }
     /** Sets the specified value to the {@code srcComponentType} field. */
+    @Override
     public VkConvertCooperativeVectorMatrixInfoNV srcComponentType(@NativeType("VkComponentTypeKHR") int value) { nsrcComponentType(address(), value); return this; }
     /** Sets the specified value to the {@code dstComponentType} field. */
+    @Override
     public VkConvertCooperativeVectorMatrixInfoNV dstComponentType(@NativeType("VkComponentTypeKHR") int value) { ndstComponentType(address(), value); return this; }
     /** Sets the specified value to the {@code numRows} field. */
+    @Override
     public VkConvertCooperativeVectorMatrixInfoNV numRows(@NativeType("uint32_t") int value) { nnumRows(address(), value); return this; }
     /** Sets the specified value to the {@code numColumns} field. */
+    @Override
     public VkConvertCooperativeVectorMatrixInfoNV numColumns(@NativeType("uint32_t") int value) { nnumColumns(address(), value); return this; }
     /** Sets the specified value to the {@code srcLayout} field. */
-    public VkConvertCooperativeVectorMatrixInfoNV srcLayout(@NativeType("VkCooperativeVectorMatrixLayoutNV") int value) { nsrcLayout(address(), value); return this; }
+    @Override
+    public VkConvertCooperativeVectorMatrixInfoNV srcLayout(@NativeType("VkCooperativeVectorMatrixLayoutEXT") int value) { nsrcLayout(address(), value); return this; }
     /** Sets the specified value to the {@code srcStride} field. */
+    @Override
     public VkConvertCooperativeVectorMatrixInfoNV srcStride(@NativeType("size_t") long value) { nsrcStride(address(), value); return this; }
     /** Sets the specified value to the {@code dstLayout} field. */
-    public VkConvertCooperativeVectorMatrixInfoNV dstLayout(@NativeType("VkCooperativeVectorMatrixLayoutNV") int value) { ndstLayout(address(), value); return this; }
+    @Override
+    public VkConvertCooperativeVectorMatrixInfoNV dstLayout(@NativeType("VkCooperativeVectorMatrixLayoutEXT") int value) { ndstLayout(address(), value); return this; }
     /** Sets the specified value to the {@code dstStride} field. */
+    @Override
     public VkConvertCooperativeVectorMatrixInfoNV dstStride(@NativeType("size_t") long value) { ndstStride(address(), value); return this; }
 
     /** Initializes this struct with the specified values. */
+    @Override
     public VkConvertCooperativeVectorMatrixInfoNV set(
         int sType,
         long pNext,
@@ -342,68 +264,8 @@ public class VkConvertCooperativeVectorMatrixInfoNV extends Struct<VkConvertCoop
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType() sType}. */
-    public static int nsType(long struct) { return memGetInt(struct + VkConvertCooperativeVectorMatrixInfoNV.STYPE); }
-    /** Unsafe version of {@link #pNext() pNext}. */
-    public static long npNext(long struct) { return memGetAddress(struct + VkConvertCooperativeVectorMatrixInfoNV.PNEXT); }
-    /** Unsafe version of {@link #srcSize() srcSize}. */
-    public static long nsrcSize(long struct) { return memGetAddress(struct + VkConvertCooperativeVectorMatrixInfoNV.SRCSIZE); }
-    /** Unsafe version of {@link #srcData() srcData}. */
-    public static VkDeviceOrHostAddressConstKHR nsrcData(long struct) { return VkDeviceOrHostAddressConstKHR.create(struct + VkConvertCooperativeVectorMatrixInfoNV.SRCDATA); }
-    /** Unsafe version of {@link #pDstSize(int) pDstSize}. */
-    public static @Nullable PointerBuffer npDstSize(long struct, int capacity) { return memPointerBufferSafe(memGetAddress(struct + VkConvertCooperativeVectorMatrixInfoNV.PDSTSIZE), capacity); }
-    /** Unsafe version of {@link #dstData() dstData}. */
-    public static VkDeviceOrHostAddressKHR ndstData(long struct) { return VkDeviceOrHostAddressKHR.create(struct + VkConvertCooperativeVectorMatrixInfoNV.DSTDATA); }
-    /** Unsafe version of {@link #srcComponentType() srcComponentType}. */
-    public static int nsrcComponentType(long struct) { return memGetInt(struct + VkConvertCooperativeVectorMatrixInfoNV.SRCCOMPONENTTYPE); }
-    /** Unsafe version of {@link #dstComponentType() dstComponentType}. */
-    public static int ndstComponentType(long struct) { return memGetInt(struct + VkConvertCooperativeVectorMatrixInfoNV.DSTCOMPONENTTYPE); }
-    /** Unsafe version of {@link #numRows() numRows}. */
-    public static int nnumRows(long struct) { return memGetInt(struct + VkConvertCooperativeVectorMatrixInfoNV.NUMROWS); }
-    /** Unsafe version of {@link #numColumns() numColumns}. */
-    public static int nnumColumns(long struct) { return memGetInt(struct + VkConvertCooperativeVectorMatrixInfoNV.NUMCOLUMNS); }
-    /** Unsafe version of {@link #srcLayout() srcLayout}. */
-    public static int nsrcLayout(long struct) { return memGetInt(struct + VkConvertCooperativeVectorMatrixInfoNV.SRCLAYOUT); }
-    /** Unsafe version of {@link #srcStride() srcStride}. */
-    public static long nsrcStride(long struct) { return memGetAddress(struct + VkConvertCooperativeVectorMatrixInfoNV.SRCSTRIDE); }
-    /** Unsafe version of {@link #dstLayout() dstLayout}. */
-    public static int ndstLayout(long struct) { return memGetInt(struct + VkConvertCooperativeVectorMatrixInfoNV.DSTLAYOUT); }
-    /** Unsafe version of {@link #dstStride() dstStride}. */
-    public static long ndstStride(long struct) { return memGetAddress(struct + VkConvertCooperativeVectorMatrixInfoNV.DSTSTRIDE); }
-
-    /** Unsafe version of {@link #sType(int) sType}. */
-    public static void nsType(long struct, int value) { memPutInt(struct + VkConvertCooperativeVectorMatrixInfoNV.STYPE, value); }
-    /** Unsafe version of {@link #pNext(long) pNext}. */
-    public static void npNext(long struct, long value) { memPutAddress(struct + VkConvertCooperativeVectorMatrixInfoNV.PNEXT, value); }
-    /** Unsafe version of {@link #srcSize(long) srcSize}. */
-    public static void nsrcSize(long struct, long value) { memPutAddress(struct + VkConvertCooperativeVectorMatrixInfoNV.SRCSIZE, value); }
-    /** Unsafe version of {@link #srcData(VkDeviceOrHostAddressConstKHR) srcData}. */
-    public static void nsrcData(long struct, VkDeviceOrHostAddressConstKHR value) { memCopy(value.address(), struct + VkConvertCooperativeVectorMatrixInfoNV.SRCDATA, VkDeviceOrHostAddressConstKHR.SIZEOF); }
-    /** Unsafe version of {@link #pDstSize(PointerBuffer) pDstSize}. */
-    public static void npDstSize(long struct, @Nullable PointerBuffer value) { memPutAddress(struct + VkConvertCooperativeVectorMatrixInfoNV.PDSTSIZE, memAddressSafe(value)); }
-    /** Unsafe version of {@link #dstData(VkDeviceOrHostAddressKHR) dstData}. */
-    public static void ndstData(long struct, VkDeviceOrHostAddressKHR value) { memCopy(value.address(), struct + VkConvertCooperativeVectorMatrixInfoNV.DSTDATA, VkDeviceOrHostAddressKHR.SIZEOF); }
-    /** Unsafe version of {@link #srcComponentType(int) srcComponentType}. */
-    public static void nsrcComponentType(long struct, int value) { memPutInt(struct + VkConvertCooperativeVectorMatrixInfoNV.SRCCOMPONENTTYPE, value); }
-    /** Unsafe version of {@link #dstComponentType(int) dstComponentType}. */
-    public static void ndstComponentType(long struct, int value) { memPutInt(struct + VkConvertCooperativeVectorMatrixInfoNV.DSTCOMPONENTTYPE, value); }
-    /** Unsafe version of {@link #numRows(int) numRows}. */
-    public static void nnumRows(long struct, int value) { memPutInt(struct + VkConvertCooperativeVectorMatrixInfoNV.NUMROWS, value); }
-    /** Unsafe version of {@link #numColumns(int) numColumns}. */
-    public static void nnumColumns(long struct, int value) { memPutInt(struct + VkConvertCooperativeVectorMatrixInfoNV.NUMCOLUMNS, value); }
-    /** Unsafe version of {@link #srcLayout(int) srcLayout}. */
-    public static void nsrcLayout(long struct, int value) { memPutInt(struct + VkConvertCooperativeVectorMatrixInfoNV.SRCLAYOUT, value); }
-    /** Unsafe version of {@link #srcStride(long) srcStride}. */
-    public static void nsrcStride(long struct, long value) { memPutAddress(struct + VkConvertCooperativeVectorMatrixInfoNV.SRCSTRIDE, value); }
-    /** Unsafe version of {@link #dstLayout(int) dstLayout}. */
-    public static void ndstLayout(long struct, int value) { memPutInt(struct + VkConvertCooperativeVectorMatrixInfoNV.DSTLAYOUT, value); }
-    /** Unsafe version of {@link #dstStride(long) dstStride}. */
-    public static void ndstStride(long struct, long value) { memPutAddress(struct + VkConvertCooperativeVectorMatrixInfoNV.DSTSTRIDE, value); }
-
-    // -----------------------------------
-
     /** An array of {@link VkConvertCooperativeVectorMatrixInfoNV} structs. */
-    public static class Buffer extends StructBuffer<VkConvertCooperativeVectorMatrixInfoNV, Buffer> implements NativeResource {
+    public static class Buffer extends VkConvertCooperativeVectorMatrixInfoEXT.Buffer {
 
         private static final VkConvertCooperativeVectorMatrixInfoNV ELEMENT_FACTORY = VkConvertCooperativeVectorMatrixInfoNV.create(-1L);
 
@@ -417,7 +279,7 @@ public class VkConvertCooperativeVectorMatrixInfoNV extends Struct<VkConvertCoop
          * <p>The created buffer instance holds a strong reference to the container object.</p>
          */
         public Buffer(ByteBuffer container) {
-            super(container, container.remaining() / SIZEOF);
+            super(container);
         }
 
         public Buffer(long address, int cap) {
@@ -443,68 +305,56 @@ public class VkConvertCooperativeVectorMatrixInfoNV extends Struct<VkConvertCoop
             return ELEMENT_FACTORY;
         }
 
-        /** @return the value of the {@code sType} field. */
-        public @NativeType("VkStructureType") int sType() { return VkConvertCooperativeVectorMatrixInfoNV.nsType(address()); }
-        /** @return the value of the {@code pNext} field. */
-        public @NativeType("void const *") long pNext() { return VkConvertCooperativeVectorMatrixInfoNV.npNext(address()); }
-        /** @return the value of the {@code srcSize} field. */
-        public @NativeType("size_t") long srcSize() { return VkConvertCooperativeVectorMatrixInfoNV.nsrcSize(address()); }
-        /** @return a {@link VkDeviceOrHostAddressConstKHR} view of the {@code srcData} field. */
-        public VkDeviceOrHostAddressConstKHR srcData() { return VkConvertCooperativeVectorMatrixInfoNV.nsrcData(address()); }
-        /** @return a {@link PointerBuffer} view of the data pointed to by the {@code pDstSize} field. */
-        public @Nullable @NativeType("size_t *") PointerBuffer pDstSize(int capacity) { return VkConvertCooperativeVectorMatrixInfoNV.npDstSize(address(), capacity); }
-        /** @return a {@link VkDeviceOrHostAddressKHR} view of the {@code dstData} field. */
-        public VkDeviceOrHostAddressKHR dstData() { return VkConvertCooperativeVectorMatrixInfoNV.ndstData(address()); }
-        /** @return the value of the {@code srcComponentType} field. */
-        public @NativeType("VkComponentTypeKHR") int srcComponentType() { return VkConvertCooperativeVectorMatrixInfoNV.nsrcComponentType(address()); }
-        /** @return the value of the {@code dstComponentType} field. */
-        public @NativeType("VkComponentTypeKHR") int dstComponentType() { return VkConvertCooperativeVectorMatrixInfoNV.ndstComponentType(address()); }
-        /** @return the value of the {@code numRows} field. */
-        public @NativeType("uint32_t") int numRows() { return VkConvertCooperativeVectorMatrixInfoNV.nnumRows(address()); }
-        /** @return the value of the {@code numColumns} field. */
-        public @NativeType("uint32_t") int numColumns() { return VkConvertCooperativeVectorMatrixInfoNV.nnumColumns(address()); }
-        /** @return the value of the {@code srcLayout} field. */
-        public @NativeType("VkCooperativeVectorMatrixLayoutNV") int srcLayout() { return VkConvertCooperativeVectorMatrixInfoNV.nsrcLayout(address()); }
-        /** @return the value of the {@code srcStride} field. */
-        public @NativeType("size_t") long srcStride() { return VkConvertCooperativeVectorMatrixInfoNV.nsrcStride(address()); }
-        /** @return the value of the {@code dstLayout} field. */
-        public @NativeType("VkCooperativeVectorMatrixLayoutNV") int dstLayout() { return VkConvertCooperativeVectorMatrixInfoNV.ndstLayout(address()); }
-        /** @return the value of the {@code dstStride} field. */
-        public @NativeType("size_t") long dstStride() { return VkConvertCooperativeVectorMatrixInfoNV.ndstStride(address()); }
-
         /** Sets the specified value to the {@code sType} field. */
+        @Override
         public VkConvertCooperativeVectorMatrixInfoNV.Buffer sType(@NativeType("VkStructureType") int value) { VkConvertCooperativeVectorMatrixInfoNV.nsType(address(), value); return this; }
-        /** Sets the {@link NVCooperativeVector#VK_STRUCTURE_TYPE_CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_NV STRUCTURE_TYPE_CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_NV} value to the {@code sType} field. */
-        public VkConvertCooperativeVectorMatrixInfoNV.Buffer sType$Default() { return sType(NVCooperativeVector.VK_STRUCTURE_TYPE_CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_NV); }
+        /** Sets the {@link EXTCooperativeVector#VK_STRUCTURE_TYPE_CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_EXT STRUCTURE_TYPE_CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_EXT} value to the {@code sType} field. */
+        @Override
+        public VkConvertCooperativeVectorMatrixInfoNV.Buffer sType$Default() { return sType(EXTCooperativeVector.VK_STRUCTURE_TYPE_CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_EXT); }
         /** Sets the specified value to the {@code pNext} field. */
+        @Override
         public VkConvertCooperativeVectorMatrixInfoNV.Buffer pNext(@NativeType("void const *") long value) { VkConvertCooperativeVectorMatrixInfoNV.npNext(address(), value); return this; }
         /** Sets the specified value to the {@code srcSize} field. */
+        @Override
         public VkConvertCooperativeVectorMatrixInfoNV.Buffer srcSize(@NativeType("size_t") long value) { VkConvertCooperativeVectorMatrixInfoNV.nsrcSize(address(), value); return this; }
         /** Copies the specified {@link VkDeviceOrHostAddressConstKHR} to the {@code srcData} field. */
+        @Override
         public VkConvertCooperativeVectorMatrixInfoNV.Buffer srcData(VkDeviceOrHostAddressConstKHR value) { VkConvertCooperativeVectorMatrixInfoNV.nsrcData(address(), value); return this; }
         /** Passes the {@code srcData} field to the specified {@link java.util.function.Consumer Consumer}. */
+        @Override
         public VkConvertCooperativeVectorMatrixInfoNV.Buffer srcData(java.util.function.Consumer<VkDeviceOrHostAddressConstKHR> consumer) { consumer.accept(srcData()); return this; }
         /** Sets the address of the specified {@link PointerBuffer} to the {@code pDstSize} field. */
+        @Override
         public VkConvertCooperativeVectorMatrixInfoNV.Buffer pDstSize(@Nullable @NativeType("size_t *") PointerBuffer value) { VkConvertCooperativeVectorMatrixInfoNV.npDstSize(address(), value); return this; }
         /** Copies the specified {@link VkDeviceOrHostAddressKHR} to the {@code dstData} field. */
+        @Override
         public VkConvertCooperativeVectorMatrixInfoNV.Buffer dstData(VkDeviceOrHostAddressKHR value) { VkConvertCooperativeVectorMatrixInfoNV.ndstData(address(), value); return this; }
         /** Passes the {@code dstData} field to the specified {@link java.util.function.Consumer Consumer}. */
+        @Override
         public VkConvertCooperativeVectorMatrixInfoNV.Buffer dstData(java.util.function.Consumer<VkDeviceOrHostAddressKHR> consumer) { consumer.accept(dstData()); return this; }
         /** Sets the specified value to the {@code srcComponentType} field. */
+        @Override
         public VkConvertCooperativeVectorMatrixInfoNV.Buffer srcComponentType(@NativeType("VkComponentTypeKHR") int value) { VkConvertCooperativeVectorMatrixInfoNV.nsrcComponentType(address(), value); return this; }
         /** Sets the specified value to the {@code dstComponentType} field. */
+        @Override
         public VkConvertCooperativeVectorMatrixInfoNV.Buffer dstComponentType(@NativeType("VkComponentTypeKHR") int value) { VkConvertCooperativeVectorMatrixInfoNV.ndstComponentType(address(), value); return this; }
         /** Sets the specified value to the {@code numRows} field. */
+        @Override
         public VkConvertCooperativeVectorMatrixInfoNV.Buffer numRows(@NativeType("uint32_t") int value) { VkConvertCooperativeVectorMatrixInfoNV.nnumRows(address(), value); return this; }
         /** Sets the specified value to the {@code numColumns} field. */
+        @Override
         public VkConvertCooperativeVectorMatrixInfoNV.Buffer numColumns(@NativeType("uint32_t") int value) { VkConvertCooperativeVectorMatrixInfoNV.nnumColumns(address(), value); return this; }
         /** Sets the specified value to the {@code srcLayout} field. */
-        public VkConvertCooperativeVectorMatrixInfoNV.Buffer srcLayout(@NativeType("VkCooperativeVectorMatrixLayoutNV") int value) { VkConvertCooperativeVectorMatrixInfoNV.nsrcLayout(address(), value); return this; }
+        @Override
+        public VkConvertCooperativeVectorMatrixInfoNV.Buffer srcLayout(@NativeType("VkCooperativeVectorMatrixLayoutEXT") int value) { VkConvertCooperativeVectorMatrixInfoNV.nsrcLayout(address(), value); return this; }
         /** Sets the specified value to the {@code srcStride} field. */
+        @Override
         public VkConvertCooperativeVectorMatrixInfoNV.Buffer srcStride(@NativeType("size_t") long value) { VkConvertCooperativeVectorMatrixInfoNV.nsrcStride(address(), value); return this; }
         /** Sets the specified value to the {@code dstLayout} field. */
-        public VkConvertCooperativeVectorMatrixInfoNV.Buffer dstLayout(@NativeType("VkCooperativeVectorMatrixLayoutNV") int value) { VkConvertCooperativeVectorMatrixInfoNV.ndstLayout(address(), value); return this; }
+        @Override
+        public VkConvertCooperativeVectorMatrixInfoNV.Buffer dstLayout(@NativeType("VkCooperativeVectorMatrixLayoutEXT") int value) { VkConvertCooperativeVectorMatrixInfoNV.ndstLayout(address(), value); return this; }
         /** Sets the specified value to the {@code dstStride} field. */
+        @Override
         public VkConvertCooperativeVectorMatrixInfoNV.Buffer dstStride(@NativeType("size_t") long value) { VkConvertCooperativeVectorMatrixInfoNV.ndstStride(address(), value); return this; }
 
     }

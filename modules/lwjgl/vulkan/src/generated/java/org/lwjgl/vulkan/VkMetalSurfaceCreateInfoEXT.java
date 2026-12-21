@@ -20,7 +20,7 @@ import static org.lwjgl.system.MemoryUtil.*;
  *     VkStructureType sType;
  *     void const * pNext;
  *     VkMetalSurfaceCreateFlagsEXT flags;
- *     CAMetalLayer const * pLayer;
+ *     CAMetalLayer * pLayer;
  * }}</pre>
  */
 public class VkMetalSurfaceCreateInfoEXT extends Struct<VkMetalSurfaceCreateInfoEXT> implements NativeResource {
@@ -85,7 +85,7 @@ public class VkMetalSurfaceCreateInfoEXT extends Struct<VkMetalSurfaceCreateInfo
     /** @return the value of the {@code flags} field. */
     public @NativeType("VkMetalSurfaceCreateFlagsEXT") int flags() { return nflags(address()); }
     /** @return a {@link PointerBuffer} view of the data pointed to by the {@code pLayer} field. */
-    public @Nullable @NativeType("CAMetalLayer const *") PointerBuffer pLayer(int capacity) { return npLayer(address(), capacity); }
+    public @Nullable @NativeType("CAMetalLayer *") PointerBuffer pLayer(int capacity) { return npLayer(address(), capacity); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkMetalSurfaceCreateInfoEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -96,7 +96,7 @@ public class VkMetalSurfaceCreateInfoEXT extends Struct<VkMetalSurfaceCreateInfo
     /** Sets the specified value to the {@code flags} field. */
     public VkMetalSurfaceCreateInfoEXT flags(@NativeType("VkMetalSurfaceCreateFlagsEXT") int value) { nflags(address(), value); return this; }
     /** Sets the address of the specified {@link PointerBuffer} to the {@code pLayer} field. */
-    public VkMetalSurfaceCreateInfoEXT pLayer(@Nullable @NativeType("CAMetalLayer const *") PointerBuffer value) { npLayer(address(), value); return this; }
+    public VkMetalSurfaceCreateInfoEXT pLayer(@Nullable @NativeType("CAMetalLayer *") PointerBuffer value) { npLayer(address(), value); return this; }
 
     /** Initializes this struct with the specified values. */
     public VkMetalSurfaceCreateInfoEXT set(
@@ -303,7 +303,7 @@ public class VkMetalSurfaceCreateInfoEXT extends Struct<VkMetalSurfaceCreateInfo
         /** @return the value of the {@code flags} field. */
         public @NativeType("VkMetalSurfaceCreateFlagsEXT") int flags() { return VkMetalSurfaceCreateInfoEXT.nflags(address()); }
         /** @return a {@link PointerBuffer} view of the data pointed to by the {@code pLayer} field. */
-        public @Nullable @NativeType("CAMetalLayer const *") PointerBuffer pLayer(int capacity) { return VkMetalSurfaceCreateInfoEXT.npLayer(address(), capacity); }
+        public @Nullable @NativeType("CAMetalLayer *") PointerBuffer pLayer(int capacity) { return VkMetalSurfaceCreateInfoEXT.npLayer(address(), capacity); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkMetalSurfaceCreateInfoEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkMetalSurfaceCreateInfoEXT.nsType(address(), value); return this; }
@@ -314,7 +314,7 @@ public class VkMetalSurfaceCreateInfoEXT extends Struct<VkMetalSurfaceCreateInfo
         /** Sets the specified value to the {@code flags} field. */
         public VkMetalSurfaceCreateInfoEXT.Buffer flags(@NativeType("VkMetalSurfaceCreateFlagsEXT") int value) { VkMetalSurfaceCreateInfoEXT.nflags(address(), value); return this; }
         /** Sets the address of the specified {@link PointerBuffer} to the {@code pLayer} field. */
-        public VkMetalSurfaceCreateInfoEXT.Buffer pLayer(@Nullable @NativeType("CAMetalLayer const *") PointerBuffer value) { VkMetalSurfaceCreateInfoEXT.npLayer(address(), value); return this; }
+        public VkMetalSurfaceCreateInfoEXT.Buffer pLayer(@Nullable @NativeType("CAMetalLayer *") PointerBuffer value) { VkMetalSurfaceCreateInfoEXT.npLayer(address(), value); return this; }
 
     }
 

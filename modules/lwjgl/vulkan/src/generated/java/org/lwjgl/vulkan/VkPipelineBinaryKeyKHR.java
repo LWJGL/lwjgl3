@@ -97,8 +97,6 @@ public class VkPipelineBinaryKeyKHR extends Struct<VkPipelineBinaryKeyKHR> imple
     public VkPipelineBinaryKeyKHR sType$Default() { return sType(KHRPipelineBinary.VK_STRUCTURE_TYPE_PIPELINE_BINARY_KEY_KHR); }
     /** Sets the specified value to the {@code pNext} field. */
     public VkPipelineBinaryKeyKHR pNext(@NativeType("void *") long value) { npNext(address(), value); return this; }
-    /** Sets the specified value to the {@code keySize} field. */
-    public VkPipelineBinaryKeyKHR keySize(@NativeType("uint32_t") int value) { nkeySize(address(), value); return this; }
     /** Copies the specified {@link ByteBuffer} to the {@code key} field. */
     public VkPipelineBinaryKeyKHR key(@NativeType("uint8_t[VK_MAX_PIPELINE_BINARY_KEY_SIZE_KHR]") ByteBuffer value) { nkey(address(), value); return this; }
     /** Sets the specified value at the specified index of the {@code key} field. */
@@ -108,12 +106,10 @@ public class VkPipelineBinaryKeyKHR extends Struct<VkPipelineBinaryKeyKHR> imple
     public VkPipelineBinaryKeyKHR set(
         int sType,
         long pNext,
-        int keySize,
         ByteBuffer key
     ) {
         sType(sType);
         pNext(pNext);
-        keySize(keySize);
         key(key);
         return this;
     }
@@ -248,7 +244,7 @@ public class VkPipelineBinaryKeyKHR extends Struct<VkPipelineBinaryKeyKHR> imple
     /** Unsafe version of {@link #keySize() keySize}. */
     public static int nkeySize(long struct) { return memGetInt(struct + VkPipelineBinaryKeyKHR.KEYSIZE); }
     /** Unsafe version of {@link #key() key}. */
-    public static ByteBuffer nkey(long struct) { return memByteBuffer(struct + VkPipelineBinaryKeyKHR.KEY, VK_MAX_PIPELINE_BINARY_KEY_SIZE_KHR); }
+    public static ByteBuffer nkey(long struct) { return memByteBuffer(struct + VkPipelineBinaryKeyKHR.KEY, nkeySize(struct)); }
     /** Unsafe version of {@link #key(int) key}. */
     public static byte nkey(long struct, int index) { return memGetByte(struct + VkPipelineBinaryKeyKHR.KEY + check(index, VK_MAX_PIPELINE_BINARY_KEY_SIZE_KHR) * 1); }
 
@@ -256,7 +252,7 @@ public class VkPipelineBinaryKeyKHR extends Struct<VkPipelineBinaryKeyKHR> imple
     public static void nsType(long struct, int value) { memPutInt(struct + VkPipelineBinaryKeyKHR.STYPE, value); }
     /** Unsafe version of {@link #pNext(long) pNext}. */
     public static void npNext(long struct, long value) { memPutAddress(struct + VkPipelineBinaryKeyKHR.PNEXT, value); }
-    /** Unsafe version of {@link #keySize(int) keySize}. */
+    /** Sets the specified value to the {@code keySize} field of the specified {@code struct}. */
     public static void nkeySize(long struct, int value) { memPutInt(struct + VkPipelineBinaryKeyKHR.KEYSIZE, value); }
     /** Unsafe version of {@link #key(ByteBuffer) key}. */
     public static void nkey(long struct, ByteBuffer value) {
@@ -264,6 +260,7 @@ public class VkPipelineBinaryKeyKHR extends Struct<VkPipelineBinaryKeyKHR> imple
             checkGT(value, VK_MAX_PIPELINE_BINARY_KEY_SIZE_KHR);
         }
         memCopy(memAddress(value), struct + VkPipelineBinaryKeyKHR.KEY, value.remaining() * 1);
+        nkeySize(struct, value.remaining());
     }
     /** Unsafe version of {@link #key(int, byte) key}. */
     public static void nkey(long struct, int index, byte value) { memPutByte(struct + VkPipelineBinaryKeyKHR.KEY + check(index, VK_MAX_PIPELINE_BINARY_KEY_SIZE_KHR) * 1, value); }
@@ -328,8 +325,6 @@ public class VkPipelineBinaryKeyKHR extends Struct<VkPipelineBinaryKeyKHR> imple
         public VkPipelineBinaryKeyKHR.Buffer sType$Default() { return sType(KHRPipelineBinary.VK_STRUCTURE_TYPE_PIPELINE_BINARY_KEY_KHR); }
         /** Sets the specified value to the {@code pNext} field. */
         public VkPipelineBinaryKeyKHR.Buffer pNext(@NativeType("void *") long value) { VkPipelineBinaryKeyKHR.npNext(address(), value); return this; }
-        /** Sets the specified value to the {@code keySize} field. */
-        public VkPipelineBinaryKeyKHR.Buffer keySize(@NativeType("uint32_t") int value) { VkPipelineBinaryKeyKHR.nkeySize(address(), value); return this; }
         /** Copies the specified {@link ByteBuffer} to the {@code key} field. */
         public VkPipelineBinaryKeyKHR.Buffer key(@NativeType("uint8_t[VK_MAX_PIPELINE_BINARY_KEY_SIZE_KHR]") ByteBuffer value) { VkPipelineBinaryKeyKHR.nkey(address(), value); return this; }
         /** Sets the specified value at the specified index of the {@code key} field. */

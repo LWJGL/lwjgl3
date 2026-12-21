@@ -150,7 +150,13 @@ public class VK12 extends VK11 {
         VK_DRIVER_ID_MESA_KOSMICKRISP              = 28,
         VK_DRIVER_ID_MESA_GFXSTREAM                = 29,
         VK_DRIVER_ID_APE_SOFT                      = 30,
-        VK_DRIVER_ID_RESERVED_31                   = 31;
+        VK_DRIVER_ID_RESERVED_31                   = 31,
+        VK_DRIVER_ID_APEX                          = 32,
+        VK_DRIVER_ID_NIKKI                         = 33,
+        VK_DRIVER_ID_MOMOTEN                       = 34,
+        VK_DRIVER_ID_AURORA_BOREALIS               = 35,
+        VK_DRIVER_ID_MESA_DORAJI                   = 36,
+        VK_DRIVER_ID_MESA_ETNAVK                   = 37;
 
     public static final int
         VK_SHADER_FLOAT_CONTROLS_INDEPENDENCE_32_BIT_ONLY = 0,

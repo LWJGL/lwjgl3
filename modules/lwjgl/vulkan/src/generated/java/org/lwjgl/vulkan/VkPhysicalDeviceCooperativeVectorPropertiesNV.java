@@ -25,43 +25,7 @@ import static org.lwjgl.system.MemoryUtil.*;
  *     uint32_t maxCooperativeVectorComponents;
  * }}</pre>
  */
-public class VkPhysicalDeviceCooperativeVectorPropertiesNV extends Struct<VkPhysicalDeviceCooperativeVectorPropertiesNV> implements NativeResource {
-
-    /** The struct size in bytes. */
-    public static final int SIZEOF;
-
-    /** The struct alignment in bytes. */
-    public static final int ALIGNOF;
-
-    /** The struct member offsets. */
-    public static final int
-        STYPE,
-        PNEXT,
-        COOPERATIVEVECTORSUPPORTEDSTAGES,
-        COOPERATIVEVECTORTRAININGFLOAT16ACCUMULATION,
-        COOPERATIVEVECTORTRAININGFLOAT32ACCUMULATION,
-        MAXCOOPERATIVEVECTORCOMPONENTS;
-
-    static {
-        var layout = __struct(
-            __member(4),
-            __member(POINTER_SIZE),
-            __member(4),
-            __member(4),
-            __member(4),
-            __member(4)
-        );
-
-        SIZEOF = layout.getSize();
-        ALIGNOF = layout.getAlignment();
-
-        STYPE = layout.offsetof(0);
-        PNEXT = layout.offsetof(1);
-        COOPERATIVEVECTORSUPPORTEDSTAGES = layout.offsetof(2);
-        COOPERATIVEVECTORTRAININGFLOAT16ACCUMULATION = layout.offsetof(3);
-        COOPERATIVEVECTORTRAININGFLOAT32ACCUMULATION = layout.offsetof(4);
-        MAXCOOPERATIVEVECTORCOMPONENTS = layout.offsetof(5);
-    }
+public class VkPhysicalDeviceCooperativeVectorPropertiesNV extends VkPhysicalDeviceCooperativeVectorPropertiesEXT {
 
     protected VkPhysicalDeviceCooperativeVectorPropertiesNV(long address, @Nullable ByteBuffer container) {
         super(address, container);
@@ -79,34 +43,21 @@ public class VkPhysicalDeviceCooperativeVectorPropertiesNV extends Struct<VkPhys
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceCooperativeVectorPropertiesNV(ByteBuffer container) {
-        __checkContainer(container, SIZEOF);
-        super(memAddress(container), container);
+        super(container);
     }
 
-    @Override
-    public int sizeof() { return SIZEOF; }
-
-    /** @return the value of the {@code sType} field. */
-    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
-    /** @return the value of the {@code pNext} field. */
-    public @NativeType("void *") long pNext() { return npNext(address()); }
-    /** @return the value of the {@code cooperativeVectorSupportedStages} field. */
-    public @NativeType("VkShaderStageFlags") int cooperativeVectorSupportedStages() { return ncooperativeVectorSupportedStages(address()); }
-    /** @return the value of the {@code cooperativeVectorTrainingFloat16Accumulation} field. */
-    public @NativeType("VkBool32") boolean cooperativeVectorTrainingFloat16Accumulation() { return ncooperativeVectorTrainingFloat16Accumulation(address()) != 0; }
-    /** @return the value of the {@code cooperativeVectorTrainingFloat32Accumulation} field. */
-    public @NativeType("VkBool32") boolean cooperativeVectorTrainingFloat32Accumulation() { return ncooperativeVectorTrainingFloat32Accumulation(address()) != 0; }
-    /** @return the value of the {@code maxCooperativeVectorComponents} field. */
-    public @NativeType("uint32_t") int maxCooperativeVectorComponents() { return nmaxCooperativeVectorComponents(address()); }
-
     /** Sets the specified value to the {@code sType} field. */
+    @Override
     public VkPhysicalDeviceCooperativeVectorPropertiesNV sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
-    /** Sets the {@link NVCooperativeVector#VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_NV STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_NV} value to the {@code sType} field. */
-    public VkPhysicalDeviceCooperativeVectorPropertiesNV sType$Default() { return sType(NVCooperativeVector.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_NV); }
+    /** Sets the {@link EXTCooperativeVector#VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_EXT STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_EXT} value to the {@code sType} field. */
+    @Override
+    public VkPhysicalDeviceCooperativeVectorPropertiesNV sType$Default() { return sType(EXTCooperativeVector.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_EXT); }
     /** Sets the specified value to the {@code pNext} field. */
+    @Override
     public VkPhysicalDeviceCooperativeVectorPropertiesNV pNext(@NativeType("void *") long value) { npNext(address(), value); return this; }
 
     /** Initializes this struct with the specified values. */
+    @Override
     public VkPhysicalDeviceCooperativeVectorPropertiesNV set(
         int sType,
         long pNext
@@ -239,28 +190,8 @@ public class VkPhysicalDeviceCooperativeVectorPropertiesNV extends Struct<VkPhys
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType() sType}. */
-    public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceCooperativeVectorPropertiesNV.STYPE); }
-    /** Unsafe version of {@link #pNext() pNext}. */
-    public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceCooperativeVectorPropertiesNV.PNEXT); }
-    /** Unsafe version of {@link #cooperativeVectorSupportedStages() cooperativeVectorSupportedStages}. */
-    public static int ncooperativeVectorSupportedStages(long struct) { return memGetInt(struct + VkPhysicalDeviceCooperativeVectorPropertiesNV.COOPERATIVEVECTORSUPPORTEDSTAGES); }
-    /** Unsafe version of {@link #cooperativeVectorTrainingFloat16Accumulation() cooperativeVectorTrainingFloat16Accumulation}. */
-    public static int ncooperativeVectorTrainingFloat16Accumulation(long struct) { return memGetInt(struct + VkPhysicalDeviceCooperativeVectorPropertiesNV.COOPERATIVEVECTORTRAININGFLOAT16ACCUMULATION); }
-    /** Unsafe version of {@link #cooperativeVectorTrainingFloat32Accumulation() cooperativeVectorTrainingFloat32Accumulation}. */
-    public static int ncooperativeVectorTrainingFloat32Accumulation(long struct) { return memGetInt(struct + VkPhysicalDeviceCooperativeVectorPropertiesNV.COOPERATIVEVECTORTRAININGFLOAT32ACCUMULATION); }
-    /** Unsafe version of {@link #maxCooperativeVectorComponents() maxCooperativeVectorComponents}. */
-    public static int nmaxCooperativeVectorComponents(long struct) { return memGetInt(struct + VkPhysicalDeviceCooperativeVectorPropertiesNV.MAXCOOPERATIVEVECTORCOMPONENTS); }
-
-    /** Unsafe version of {@link #sType(int) sType}. */
-    public static void nsType(long struct, int value) { memPutInt(struct + VkPhysicalDeviceCooperativeVectorPropertiesNV.STYPE, value); }
-    /** Unsafe version of {@link #pNext(long) pNext}. */
-    public static void npNext(long struct, long value) { memPutAddress(struct + VkPhysicalDeviceCooperativeVectorPropertiesNV.PNEXT, value); }
-
-    // -----------------------------------
-
     /** An array of {@link VkPhysicalDeviceCooperativeVectorPropertiesNV} structs. */
-    public static class Buffer extends StructBuffer<VkPhysicalDeviceCooperativeVectorPropertiesNV, Buffer> implements NativeResource {
+    public static class Buffer extends VkPhysicalDeviceCooperativeVectorPropertiesEXT.Buffer {
 
         private static final VkPhysicalDeviceCooperativeVectorPropertiesNV ELEMENT_FACTORY = VkPhysicalDeviceCooperativeVectorPropertiesNV.create(-1L);
 
@@ -274,7 +205,7 @@ public class VkPhysicalDeviceCooperativeVectorPropertiesNV extends Struct<VkPhys
          * <p>The created buffer instance holds a strong reference to the container object.</p>
          */
         public Buffer(ByteBuffer container) {
-            super(container, container.remaining() / SIZEOF);
+            super(container);
         }
 
         public Buffer(long address, int cap) {
@@ -300,24 +231,14 @@ public class VkPhysicalDeviceCooperativeVectorPropertiesNV extends Struct<VkPhys
             return ELEMENT_FACTORY;
         }
 
-        /** @return the value of the {@code sType} field. */
-        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceCooperativeVectorPropertiesNV.nsType(address()); }
-        /** @return the value of the {@code pNext} field. */
-        public @NativeType("void *") long pNext() { return VkPhysicalDeviceCooperativeVectorPropertiesNV.npNext(address()); }
-        /** @return the value of the {@code cooperativeVectorSupportedStages} field. */
-        public @NativeType("VkShaderStageFlags") int cooperativeVectorSupportedStages() { return VkPhysicalDeviceCooperativeVectorPropertiesNV.ncooperativeVectorSupportedStages(address()); }
-        /** @return the value of the {@code cooperativeVectorTrainingFloat16Accumulation} field. */
-        public @NativeType("VkBool32") boolean cooperativeVectorTrainingFloat16Accumulation() { return VkPhysicalDeviceCooperativeVectorPropertiesNV.ncooperativeVectorTrainingFloat16Accumulation(address()) != 0; }
-        /** @return the value of the {@code cooperativeVectorTrainingFloat32Accumulation} field. */
-        public @NativeType("VkBool32") boolean cooperativeVectorTrainingFloat32Accumulation() { return VkPhysicalDeviceCooperativeVectorPropertiesNV.ncooperativeVectorTrainingFloat32Accumulation(address()) != 0; }
-        /** @return the value of the {@code maxCooperativeVectorComponents} field. */
-        public @NativeType("uint32_t") int maxCooperativeVectorComponents() { return VkPhysicalDeviceCooperativeVectorPropertiesNV.nmaxCooperativeVectorComponents(address()); }
-
         /** Sets the specified value to the {@code sType} field. */
+        @Override
         public VkPhysicalDeviceCooperativeVectorPropertiesNV.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceCooperativeVectorPropertiesNV.nsType(address(), value); return this; }
-        /** Sets the {@link NVCooperativeVector#VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_NV STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_NV} value to the {@code sType} field. */
-        public VkPhysicalDeviceCooperativeVectorPropertiesNV.Buffer sType$Default() { return sType(NVCooperativeVector.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_NV); }
+        /** Sets the {@link EXTCooperativeVector#VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_EXT STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_EXT} value to the {@code sType} field. */
+        @Override
+        public VkPhysicalDeviceCooperativeVectorPropertiesNV.Buffer sType$Default() { return sType(EXTCooperativeVector.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_EXT); }
         /** Sets the specified value to the {@code pNext} field. */
+        @Override
         public VkPhysicalDeviceCooperativeVectorPropertiesNV.Buffer pNext(@NativeType("void *") long value) { VkPhysicalDeviceCooperativeVectorPropertiesNV.npNext(address(), value); return this; }
 
     }

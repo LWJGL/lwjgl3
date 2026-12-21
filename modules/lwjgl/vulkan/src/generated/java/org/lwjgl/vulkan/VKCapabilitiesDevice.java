@@ -351,6 +351,11 @@ public final class VKCapabilitiesDevice {
         vkCmdBeginConditionalRenderingEXT,
         vkCmdEndConditionalRenderingEXT;
 
+    /** Function pointers for EXT_cooperative_vector */
+    public final MemorySegment
+        vkConvertCooperativeVectorMatrixEXT,
+        vkCmdConvertCooperativeVectorMatrixEXT;
+
     /** Function pointers for EXT_custom_resolve */
     public final MemorySegment
         vkCmdBeginCustomResolveEXT;
@@ -1042,6 +1047,12 @@ public final class VKCapabilitiesDevice {
     public final MemorySegment
         vkCmdSetFragmentShadingRateEnumNV;
 
+    /** Function pointers for NV_internal_handle */
+    public final MemorySegment
+        vkGetDeviceInternalHandleNV,
+        vkGetQueueInternalHandleNV,
+        vkGetCommandBufferInternalHandleNV;
+
     /** Function pointers for NV_low_latency */
     public final MemorySegment
         vkSetLatencySleepModeLegacyNV,
@@ -1155,7 +1166,7 @@ public final class VKCapabilitiesDevice {
     VKCapabilitiesDevice(FunctionProvider provider, VKCapabilitiesInstance capsInstance, int apiVersion, Set<String> ext) {
         this.apiVersion = apiVersion;
 
-        var caps = new MemorySegment[699];
+        var caps = new MemorySegment[704];
         Arrays.fill(caps, MemorySegment.NULL);
 
         check_VK10(provider, caps, ext);
@@ -1180,6 +1191,7 @@ public final class VKCapabilitiesDevice {
         check_EXT_calibrated_timestamps(provider, caps, ext);
         check_EXT_color_write_enable(provider, caps, ext);
         check_EXT_conditional_rendering(provider, caps, ext);
+        check_EXT_cooperative_vector(provider, caps, ext);
         check_EXT_custom_resolve(provider, caps, ext);
         check_EXT_debug_marker(provider, caps, ext);
         check_EXT_depth_bias_control(provider, caps, ext);
@@ -1287,6 +1299,7 @@ public final class VKCapabilitiesDevice {
         check_NV_external_memory_rdma(provider, caps, ext);
         check_NV_external_memory_win32(provider, caps, ext);
         check_NV_fragment_shading_rate_enums(provider, caps, ext);
+        check_NV_internal_handle(provider, caps, ext);
         check_NV_low_latency(provider, caps, ext);
         check_NV_low_latency2(provider, caps, ext);
         check_NV_memory_decompression(provider, caps, ext);
@@ -1569,440 +1582,445 @@ public final class VKCapabilitiesDevice {
         vkCmdSetColorWriteEnableEXT = caps[262];
         vkCmdBeginConditionalRenderingEXT = caps[263];
         vkCmdEndConditionalRenderingEXT = caps[264];
-        vkCmdBeginCustomResolveEXT = caps[265];
-        vkDebugMarkerSetObjectTagEXT = caps[266];
-        vkDebugMarkerSetObjectNameEXT = caps[267];
-        vkCmdDebugMarkerBeginEXT = caps[268];
-        vkCmdDebugMarkerEndEXT = caps[269];
-        vkCmdDebugMarkerInsertEXT = caps[270];
-        vkCmdSetDepthBias2EXT = caps[271];
-        vkCmdSetDepthClampRangeEXT = caps[272];
-        vkGetDescriptorSetLayoutSizeEXT = caps[273];
-        vkGetDescriptorSetLayoutBindingOffsetEXT = caps[274];
-        vkGetDescriptorEXT = caps[275];
-        vkCmdBindDescriptorBuffersEXT = caps[276];
-        vkCmdSetDescriptorBufferOffsetsEXT = caps[277];
-        vkCmdBindDescriptorBufferEmbeddedSamplersEXT = caps[278];
-        vkGetBufferOpaqueCaptureDescriptorDataEXT = caps[279];
-        vkGetImageOpaqueCaptureDescriptorDataEXT = caps[280];
-        vkGetImageViewOpaqueCaptureDescriptorDataEXT = caps[281];
-        vkGetSamplerOpaqueCaptureDescriptorDataEXT = caps[282];
-        vkGetAccelerationStructureOpaqueCaptureDescriptorDataEXT = caps[283];
-        vkWriteSamplerDescriptorsEXT = caps[284];
-        vkWriteResourceDescriptorsEXT = caps[285];
-        vkCmdBindSamplerHeapEXT = caps[286];
-        vkCmdBindResourceHeapEXT = caps[287];
-        vkCmdPushDataEXT = caps[288];
-        vkGetImageOpaqueCaptureDataEXT = caps[289];
-        vkRegisterCustomBorderColorEXT = caps[290];
-        vkUnregisterCustomBorderColorEXT = caps[291];
-        vkGetTensorOpaqueCaptureDataARM = caps[292];
-        vkGetDeviceFaultInfoEXT = caps[293];
-        vkGetGeneratedCommandsMemoryRequirementsEXT = caps[294];
-        vkCmdPreprocessGeneratedCommandsEXT = caps[295];
-        vkCmdExecuteGeneratedCommandsEXT = caps[296];
-        vkCreateIndirectCommandsLayoutEXT = caps[297];
-        vkDestroyIndirectCommandsLayoutEXT = caps[298];
-        vkCreateIndirectExecutionSetEXT = caps[299];
-        vkDestroyIndirectExecutionSetEXT = caps[300];
-        vkUpdateIndirectExecutionSetPipelineEXT = caps[301];
-        vkUpdateIndirectExecutionSetShaderEXT = caps[302];
-        vkCmdSetDiscardRectangleEXT = caps[303];
-        vkCmdSetDiscardRectangleEnableEXT = caps[304];
-        vkCmdSetDiscardRectangleModeEXT = caps[305];
-        vkDisplayPowerControlEXT = caps[306];
-        vkRegisterDeviceEventEXT = caps[307];
-        vkRegisterDisplayEventEXT = caps[308];
-        vkGetSwapchainCounterEXT = caps[309];
-        vkCmdSetCullModeEXT = caps[310];
-        vkCmdSetFrontFaceEXT = caps[311];
-        vkCmdSetPrimitiveTopologyEXT = caps[312];
-        vkCmdSetViewportWithCountEXT = caps[313];
-        vkCmdSetScissorWithCountEXT = caps[314];
-        vkCmdBindVertexBuffers2EXT = caps[315];
-        vkCmdSetDepthTestEnableEXT = caps[316];
-        vkCmdSetDepthWriteEnableEXT = caps[317];
-        vkCmdSetDepthCompareOpEXT = caps[318];
-        vkCmdSetDepthBoundsTestEnableEXT = caps[319];
-        vkCmdSetStencilTestEnableEXT = caps[320];
-        vkCmdSetStencilOpEXT = caps[321];
-        vkCmdSetPatchControlPointsEXT = caps[322];
-        vkCmdSetRasterizerDiscardEnableEXT = caps[323];
-        vkCmdSetDepthBiasEnableEXT = caps[324];
-        vkCmdSetLogicOpEXT = caps[325];
-        vkCmdSetPrimitiveRestartEnableEXT = caps[326];
-        vkCmdSetDepthClampEnableEXT = caps[327];
-        vkCmdSetPolygonModeEXT = caps[328];
-        vkCmdSetRasterizationSamplesEXT = caps[329];
-        vkCmdSetSampleMaskEXT = caps[330];
-        vkCmdSetAlphaToCoverageEnableEXT = caps[331];
-        vkCmdSetAlphaToOneEnableEXT = caps[332];
-        vkCmdSetLogicOpEnableEXT = caps[333];
-        vkCmdSetColorBlendEnableEXT = caps[334];
-        vkCmdSetColorBlendEquationEXT = caps[335];
-        vkCmdSetColorWriteMaskEXT = caps[336];
-        vkCmdSetTessellationDomainOriginEXT = caps[337];
-        vkCmdSetRasterizationStreamEXT = caps[338];
-        vkCmdSetConservativeRasterizationModeEXT = caps[339];
-        vkCmdSetExtraPrimitiveOverestimationSizeEXT = caps[340];
-        vkCmdSetDepthClipEnableEXT = caps[341];
-        vkCmdSetSampleLocationsEnableEXT = caps[342];
-        vkCmdSetColorBlendAdvancedEXT = caps[343];
-        vkCmdSetProvokingVertexModeEXT = caps[344];
-        vkCmdSetLineRasterizationModeEXT = caps[345];
-        vkCmdSetLineStippleEnableEXT = caps[346];
-        vkCmdSetDepthClipNegativeOneToOneEXT = caps[347];
-        vkCmdSetViewportWScalingEnableNV = caps[348];
-        vkCmdSetViewportSwizzleNV = caps[349];
-        vkCmdSetCoverageToColorEnableNV = caps[350];
-        vkCmdSetCoverageToColorLocationNV = caps[351];
-        vkCmdSetCoverageModulationModeNV = caps[352];
-        vkCmdSetCoverageModulationTableEnableNV = caps[353];
-        vkCmdSetCoverageModulationTableNV = caps[354];
-        vkCmdSetShadingRateImageEnableNV = caps[355];
-        vkCmdSetRepresentativeFragmentTestEnableNV = caps[356];
-        vkCmdSetCoverageReductionModeNV = caps[357];
-        vkGetMemoryHostPointerPropertiesEXT = caps[358];
-        vkGetMemoryMetalHandleEXT = caps[359];
-        vkGetMemoryMetalHandlePropertiesEXT = caps[360];
-        vkCmdEndRendering2EXT = caps[361];
-        vkAcquireFullScreenExclusiveModeEXT = caps[362];
-        vkReleaseFullScreenExclusiveModeEXT = caps[363];
-        vkGetDeviceGroupSurfacePresentModes2EXT = caps[364];
-        vkSetHdrMetadataEXT = caps[365];
-        vkCopyMemoryToImageEXT = caps[366];
-        vkCopyImageToMemoryEXT = caps[367];
-        vkCopyImageToImageEXT = caps[368];
-        vkTransitionImageLayoutEXT = caps[369];
-        vkGetImageSubresourceLayout2EXT = caps[370];
-        vkResetQueryPoolEXT = caps[371];
-        vkGetImageDrmFormatModifierPropertiesEXT = caps[372];
-        vkCmdSetLineStippleEXT = caps[373];
-        vkCmdDecompressMemoryEXT = caps[374];
-        vkCmdDecompressMemoryIndirectCountEXT = caps[375];
-        vkCmdDrawMeshTasksEXT = caps[376];
-        vkCmdDrawMeshTasksIndirectEXT = caps[377];
-        vkCmdDrawMeshTasksIndirectCountEXT = caps[378];
-        vkExportMetalObjectsEXT = caps[379];
-        vkCmdDrawMultiEXT = caps[380];
-        vkCmdDrawMultiIndexedEXT = caps[381];
-        vkCreateMicromapEXT = caps[382];
-        vkDestroyMicromapEXT = caps[383];
-        vkCmdBuildMicromapsEXT = caps[384];
-        vkBuildMicromapsEXT = caps[385];
-        vkCopyMicromapEXT = caps[386];
-        vkCopyMicromapToMemoryEXT = caps[387];
-        vkCopyMemoryToMicromapEXT = caps[388];
-        vkWriteMicromapsPropertiesEXT = caps[389];
-        vkCmdCopyMicromapEXT = caps[390];
-        vkCmdCopyMicromapToMemoryEXT = caps[391];
-        vkCmdCopyMemoryToMicromapEXT = caps[392];
-        vkCmdWriteMicromapsPropertiesEXT = caps[393];
-        vkGetDeviceMicromapCompatibilityEXT = caps[394];
-        vkGetMicromapBuildSizesEXT = caps[395];
-        vkSetDeviceMemoryPriorityEXT = caps[396];
-        vkGetPipelinePropertiesEXT = caps[397];
-        vkSetSwapchainPresentTimingQueueSizeEXT = caps[398];
-        vkGetSwapchainTimingPropertiesEXT = caps[399];
-        vkGetSwapchainTimeDomainPropertiesEXT = caps[400];
-        vkGetPastPresentationTimingEXT = caps[401];
-        vkCmdSetPrimitiveRestartIndexEXT = caps[402];
-        vkCreatePrivateDataSlotEXT = caps[403];
-        vkDestroyPrivateDataSlotEXT = caps[404];
-        vkSetPrivateDataEXT = caps[405];
-        vkGetPrivateDataEXT = caps[406];
-        vkCmdSetSampleLocationsEXT = caps[407];
-        vkGetShaderModuleIdentifierEXT = caps[408];
-        vkGetShaderModuleCreateInfoIdentifierEXT = caps[409];
-        vkCreateShadersEXT = caps[410];
-        vkDestroyShaderEXT = caps[411];
-        vkGetShaderBinaryDataEXT = caps[412];
-        vkCmdBindShadersEXT = caps[413];
-        vkCmdSetVertexInputEXT = caps[414];
-        vkReleaseSwapchainImagesEXT = caps[415];
-        vkCmdBindTransformFeedbackBuffersEXT = caps[416];
-        vkCmdBeginTransformFeedbackEXT = caps[417];
-        vkCmdEndTransformFeedbackEXT = caps[418];
-        vkCmdBeginQueryIndexedEXT = caps[419];
-        vkCmdEndQueryIndexedEXT = caps[420];
-        vkCmdDrawIndirectByteCountEXT = caps[421];
-        vkCreateValidationCacheEXT = caps[422];
-        vkDestroyValidationCacheEXT = caps[423];
-        vkMergeValidationCachesEXT = caps[424];
-        vkGetValidationCacheDataEXT = caps[425];
-        vkGetRefreshCycleDurationGOOGLE = caps[426];
-        vkGetPastPresentationTimingGOOGLE = caps[427];
-        vkCmdDrawClusterHUAWEI = caps[428];
-        vkCmdDrawClusterIndirectHUAWEI = caps[429];
-        vkCmdBindInvocationMaskHUAWEI = caps[430];
-        vkGetDeviceSubpassShadingMaxWorkgroupSizeHUAWEI = caps[431];
-        vkCmdSubpassShadingHUAWEI = caps[432];
-        vkInitializePerformanceApiINTEL = caps[433];
-        vkUninitializePerformanceApiINTEL = caps[434];
-        vkCmdSetPerformanceMarkerINTEL = caps[435];
-        vkCmdSetPerformanceStreamMarkerINTEL = caps[436];
-        vkCmdSetPerformanceOverrideINTEL = caps[437];
-        vkAcquirePerformanceConfigurationINTEL = caps[438];
-        vkReleasePerformanceConfigurationINTEL = caps[439];
-        vkQueueSetPerformanceConfigurationINTEL = caps[440];
-        vkGetPerformanceParameterINTEL = caps[441];
-        vkCreateAccelerationStructureKHR = caps[442];
-        vkDestroyAccelerationStructureKHR = caps[443];
-        vkCmdBuildAccelerationStructuresKHR = caps[444];
-        vkCmdBuildAccelerationStructuresIndirectKHR = caps[445];
-        vkBuildAccelerationStructuresKHR = caps[446];
-        vkCopyAccelerationStructureKHR = caps[447];
-        vkCopyAccelerationStructureToMemoryKHR = caps[448];
-        vkCopyMemoryToAccelerationStructureKHR = caps[449];
-        vkWriteAccelerationStructuresPropertiesKHR = caps[450];
-        vkCmdCopyAccelerationStructureKHR = caps[451];
-        vkCmdCopyAccelerationStructureToMemoryKHR = caps[452];
-        vkCmdCopyMemoryToAccelerationStructureKHR = caps[453];
-        vkGetAccelerationStructureDeviceAddressKHR = caps[454];
-        vkCmdWriteAccelerationStructuresPropertiesKHR = caps[455];
-        vkGetDeviceAccelerationStructureCompatibilityKHR = caps[456];
-        vkGetAccelerationStructureBuildSizesKHR = caps[457];
-        vkBindBufferMemory2KHR = caps[458];
-        vkBindImageMemory2KHR = caps[459];
-        vkGetBufferDeviceAddressKHR = caps[460];
-        vkGetBufferOpaqueCaptureAddressKHR = caps[461];
-        vkGetDeviceMemoryOpaqueCaptureAddressKHR = caps[462];
-        vkGetCalibratedTimestampsKHR = caps[463];
-        vkCmdCopyBuffer2KHR = caps[464];
-        vkCmdCopyImage2KHR = caps[465];
-        vkCmdCopyBufferToImage2KHR = caps[466];
-        vkCmdCopyImageToBuffer2KHR = caps[467];
-        vkCmdBlitImage2KHR = caps[468];
-        vkCmdResolveImage2KHR = caps[469];
-        vkCmdCopyMemoryIndirectKHR = caps[470];
-        vkCmdCopyMemoryToImageIndirectKHR = caps[471];
-        vkCreateRenderPass2KHR = caps[472];
-        vkCmdBeginRenderPass2KHR = caps[473];
-        vkCmdNextSubpass2KHR = caps[474];
-        vkCmdEndRenderPass2KHR = caps[475];
-        vkCreateDeferredOperationKHR = caps[476];
-        vkDestroyDeferredOperationKHR = caps[477];
-        vkGetDeferredOperationMaxConcurrencyKHR = caps[478];
-        vkGetDeferredOperationResultKHR = caps[479];
-        vkDeferredOperationJoinKHR = caps[480];
-        vkCreateDescriptorUpdateTemplateKHR = caps[481];
-        vkDestroyDescriptorUpdateTemplateKHR = caps[482];
-        vkUpdateDescriptorSetWithTemplateKHR = caps[483];
-        vkCmdPushDescriptorSetWithTemplateKHR = caps[484];
-        vkCmdBindIndexBuffer3KHR = caps[485];
-        vkCmdBindVertexBuffers3KHR = caps[486];
-        vkCmdDrawIndirect2KHR = caps[487];
-        vkCmdDrawIndexedIndirect2KHR = caps[488];
-        vkCmdDispatchIndirect2KHR = caps[489];
-        vkCmdCopyMemoryKHR = caps[490];
-        vkCmdCopyMemoryToImageKHR = caps[491];
-        vkCmdCopyImageToMemoryKHR = caps[492];
-        vkCmdUpdateMemoryKHR = caps[493];
-        vkCmdFillMemoryKHR = caps[494];
-        vkCmdCopyQueryPoolResultsToMemoryKHR = caps[495];
-        vkCmdDrawIndirectCount2KHR = caps[496];
-        vkCmdDrawIndexedIndirectCount2KHR = caps[497];
-        vkCmdBeginConditionalRendering2EXT = caps[498];
-        vkCmdBindTransformFeedbackBuffers2EXT = caps[499];
-        vkCmdBeginTransformFeedback2EXT = caps[500];
-        vkCmdEndTransformFeedback2EXT = caps[501];
-        vkCmdDrawIndirectByteCount2EXT = caps[502];
-        vkCmdDrawMeshTasksIndirect2EXT = caps[503];
-        vkCmdDrawMeshTasksIndirectCount2EXT = caps[504];
-        vkCmdWriteMarkerToMemoryAMD = caps[505];
-        vkCreateAccelerationStructure2KHR = caps[506];
-        vkGetDeviceFaultReportsKHR = caps[507];
-        vkGetDeviceFaultDebugInfoKHR = caps[508];
-        vkGetDeviceGroupPeerMemoryFeaturesKHR = caps[509];
-        vkCmdSetDeviceMaskKHR = caps[510];
-        vkCmdDispatchBaseKHR = caps[511];
-        vkGetDeviceGroupPresentCapabilitiesKHR = caps[512];
-        vkGetDeviceGroupSurfacePresentModesKHR = caps[513];
-        vkAcquireNextImage2KHR = caps[514];
-        vkCreateSharedSwapchainsKHR = caps[515];
-        vkCmdDrawIndirectCountKHR = caps[516];
-        vkCmdDrawIndexedIndirectCountKHR = caps[517];
-        vkCmdBeginRenderingKHR = caps[518];
-        vkCmdEndRenderingKHR = caps[519];
-        vkCmdSetRenderingAttachmentLocationsKHR = caps[520];
-        vkCmdSetRenderingInputAttachmentIndicesKHR = caps[521];
-        vkImportFenceFdKHR = caps[522];
-        vkGetFenceFdKHR = caps[523];
-        vkImportFenceWin32HandleKHR = caps[524];
-        vkGetFenceWin32HandleKHR = caps[525];
-        vkGetMemoryFdKHR = caps[526];
-        vkGetMemoryFdPropertiesKHR = caps[527];
-        vkGetMemoryWin32HandleKHR = caps[528];
-        vkGetMemoryWin32HandlePropertiesKHR = caps[529];
-        vkImportSemaphoreFdKHR = caps[530];
-        vkGetSemaphoreFdKHR = caps[531];
-        vkImportSemaphoreWin32HandleKHR = caps[532];
-        vkGetSemaphoreWin32HandleKHR = caps[533];
-        vkCmdSetFragmentShadingRateKHR = caps[534];
-        vkGetImageMemoryRequirements2KHR = caps[535];
-        vkGetBufferMemoryRequirements2KHR = caps[536];
-        vkGetImageSparseMemoryRequirements2KHR = caps[537];
-        vkCmdSetLineStippleKHR = caps[538];
-        vkTrimCommandPoolKHR = caps[539];
-        vkCmdEndRendering2KHR = caps[540];
-        vkGetDescriptorSetLayoutSupportKHR = caps[541];
-        vkGetDeviceBufferMemoryRequirementsKHR = caps[542];
-        vkGetDeviceImageMemoryRequirementsKHR = caps[543];
-        vkGetDeviceImageSparseMemoryRequirementsKHR = caps[544];
-        vkCmdBindIndexBuffer2KHR = caps[545];
-        vkGetRenderingAreaGranularityKHR = caps[546];
-        vkGetDeviceImageSubresourceLayoutKHR = caps[547];
-        vkGetImageSubresourceLayout2KHR = caps[548];
-        vkCmdBindDescriptorSets2KHR = caps[549];
-        vkCmdPushConstants2KHR = caps[550];
-        vkCmdPushDescriptorSet2KHR = caps[551];
-        vkCmdPushDescriptorSetWithTemplate2KHR = caps[552];
-        vkCmdSetDescriptorBufferOffsets2EXT = caps[553];
-        vkCmdBindDescriptorBufferEmbeddedSamplers2EXT = caps[554];
-        vkMapMemory2KHR = caps[555];
-        vkUnmapMemory2KHR = caps[556];
-        vkAcquireProfilingLockKHR = caps[557];
-        vkReleaseProfilingLockKHR = caps[558];
-        vkCreatePipelineBinariesKHR = caps[559];
-        vkDestroyPipelineBinaryKHR = caps[560];
-        vkGetPipelineKeyKHR = caps[561];
-        vkGetPipelineBinaryDataKHR = caps[562];
-        vkReleaseCapturedPipelineDataKHR = caps[563];
-        vkGetPipelineExecutablePropertiesKHR = caps[564];
-        vkGetPipelineExecutableStatisticsKHR = caps[565];
-        vkGetPipelineExecutableInternalRepresentationsKHR = caps[566];
-        vkWaitForPresentKHR = caps[567];
-        vkWaitForPresent2KHR = caps[568];
-        vkCmdPushDescriptorSetKHR = caps[569];
-        vkCmdTraceRaysIndirect2KHR = caps[570];
-        vkCmdTraceRaysKHR = caps[571];
-        vkCreateRayTracingPipelinesKHR = caps[572];
-        vkGetRayTracingShaderGroupHandlesKHR = caps[573];
-        vkGetRayTracingCaptureReplayShaderGroupHandlesKHR = caps[574];
-        vkCmdTraceRaysIndirectKHR = caps[575];
-        vkGetRayTracingShaderGroupStackSizeKHR = caps[576];
-        vkCmdSetRayTracingPipelineStackSizeKHR = caps[577];
-        vkCreateSamplerYcbcrConversionKHR = caps[578];
-        vkDestroySamplerYcbcrConversionKHR = caps[579];
-        vkGetSwapchainStatusKHR = caps[580];
-        vkCreateSwapchainKHR = caps[581];
-        vkDestroySwapchainKHR = caps[582];
-        vkGetSwapchainImagesKHR = caps[583];
-        vkAcquireNextImageKHR = caps[584];
-        vkQueuePresentKHR = caps[585];
-        vkReleaseSwapchainImagesKHR = caps[586];
-        vkCmdSetEvent2KHR = caps[587];
-        vkCmdResetEvent2KHR = caps[588];
-        vkCmdWaitEvents2KHR = caps[589];
-        vkCmdPipelineBarrier2KHR = caps[590];
-        vkCmdWriteTimestamp2KHR = caps[591];
-        vkQueueSubmit2KHR = caps[592];
-        vkGetSemaphoreCounterValueKHR = caps[593];
-        vkWaitSemaphoresKHR = caps[594];
-        vkSignalSemaphoreKHR = caps[595];
-        vkCmdDecodeVideoKHR = caps[596];
-        vkGetEncodedVideoSessionParametersKHR = caps[597];
-        vkCmdEncodeVideoKHR = caps[598];
-        vkCreateVideoSessionKHR = caps[599];
-        vkDestroyVideoSessionKHR = caps[600];
-        vkGetVideoSessionMemoryRequirementsKHR = caps[601];
-        vkBindVideoSessionMemoryKHR = caps[602];
-        vkCreateVideoSessionParametersKHR = caps[603];
-        vkUpdateVideoSessionParametersKHR = caps[604];
-        vkDestroyVideoSessionParametersKHR = caps[605];
-        vkCmdBeginVideoCodingKHR = caps[606];
-        vkCmdEndVideoCodingKHR = caps[607];
-        vkCmdControlVideoCodingKHR = caps[608];
-        vkCmdSetViewportWScalingNV = caps[609];
-        vkGetClusterAccelerationStructureBuildSizesNV = caps[610];
-        vkCmdBuildClusterAccelerationStructureIndirectNV = caps[611];
-        vkCmdSetComputeOccupancyPriorityNV = caps[612];
-        vkConvertCooperativeVectorMatrixNV = caps[613];
-        vkCmdConvertCooperativeVectorMatrixNV = caps[614];
-        vkCmdCopyMemoryIndirectNV = caps[615];
-        vkCmdCopyMemoryToImageIndirectNV = caps[616];
-        vkCreateCudaModuleNV = caps[617];
-        vkGetCudaModuleCacheNV = caps[618];
-        vkCreateCudaFunctionNV = caps[619];
-        vkDestroyCudaModuleNV = caps[620];
-        vkDestroyCudaFunctionNV = caps[621];
-        vkCmdCudaLaunchKernelNV = caps[622];
-        vkCmdSetCheckpointNV = caps[623];
-        vkGetQueueCheckpointDataNV = caps[624];
-        vkGetQueueCheckpointData2NV = caps[625];
-        vkGetGeneratedCommandsMemoryRequirementsNV = caps[626];
-        vkCmdPreprocessGeneratedCommandsNV = caps[627];
-        vkCmdExecuteGeneratedCommandsNV = caps[628];
-        vkCmdBindPipelineShaderGroupNV = caps[629];
-        vkCreateIndirectCommandsLayoutNV = caps[630];
-        vkDestroyIndirectCommandsLayoutNV = caps[631];
-        vkGetPipelineIndirectMemoryRequirementsNV = caps[632];
-        vkCmdUpdatePipelineIndirectBufferNV = caps[633];
-        vkGetPipelineIndirectDeviceAddressNV = caps[634];
-        vkCreateExternalComputeQueueNV = caps[635];
-        vkDestroyExternalComputeQueueNV = caps[636];
-        vkGetExternalComputeQueueDataNV = caps[637];
-        vkGetMemoryRemoteAddressNV = caps[638];
-        vkGetMemoryWin32HandleNV = caps[639];
-        vkCmdSetFragmentShadingRateEnumNV = caps[640];
-        vkSetLatencySleepModeLegacyNV = caps[641];
-        vkLatencySleepLegacyNV = caps[642];
-        vkSetLatencyMarkerLegacyNV = caps[643];
-        vkGetLatencyTimingsLegacyNV = caps[644];
-        vkQueueNotifyOutOfBandLegacyNV = caps[645];
-        vkGetSleepStatusLegacyNV = caps[646];
-        vkShutdownLatencyDeviceLegacyNV = caps[647];
-        vkSetLatencySleepModeNV = caps[648];
-        vkLatencySleepNV = caps[649];
-        vkSetLatencyMarkerNV = caps[650];
-        vkGetLatencyTimingsNV = caps[651];
-        vkQueueNotifyOutOfBandNV = caps[652];
-        vkCmdDecompressMemoryNV = caps[653];
-        vkCmdDecompressMemoryIndirectCountNV = caps[654];
-        vkCmdDrawMeshTasksNV = caps[655];
-        vkCmdDrawMeshTasksIndirectNV = caps[656];
-        vkCmdDrawMeshTasksIndirectCountNV = caps[657];
-        vkCreateOpticalFlowSessionNV = caps[658];
-        vkDestroyOpticalFlowSessionNV = caps[659];
-        vkBindOpticalFlowSessionImageNV = caps[660];
-        vkCmdOpticalFlowExecuteNV = caps[661];
-        vkGetPartitionedAccelerationStructuresBuildSizesNV = caps[662];
-        vkCmdBuildPartitionedAccelerationStructuresNV = caps[663];
-        vkCreateAccelerationStructureNV = caps[664];
-        vkDestroyAccelerationStructureNV = caps[665];
-        vkGetAccelerationStructureMemoryRequirementsNV = caps[666];
-        vkBindAccelerationStructureMemoryNV = caps[667];
-        vkCmdBuildAccelerationStructureNV = caps[668];
-        vkCmdCopyAccelerationStructureNV = caps[669];
-        vkCmdTraceRaysNV = caps[670];
-        vkCreateRayTracingPipelinesNV = caps[671];
-        vkGetRayTracingShaderGroupHandlesNV = caps[672];
-        vkGetAccelerationStructureHandleNV = caps[673];
-        vkCmdWriteAccelerationStructuresPropertiesNV = caps[674];
-        vkCompileDeferredNV = caps[675];
-        vkCmdSetExclusiveScissorEnableNV = caps[676];
-        vkCmdSetExclusiveScissorNV = caps[677];
-        vkCmdBindShadingRateImageNV = caps[678];
-        vkCmdSetViewportShadingRatePaletteNV = caps[679];
-        vkCmdSetCoarseSampleOrderNV = caps[680];
-        vkCreateCuModuleNVX = caps[681];
-        vkCreateCuFunctionNVX = caps[682];
-        vkDestroyCuModuleNVX = caps[683];
-        vkDestroyCuFunctionNVX = caps[684];
-        vkCmdCuLaunchKernelNVX = caps[685];
-        vkGetImageViewHandleNVX = caps[686];
-        vkGetImageViewHandle64NVX = caps[687];
-        vkGetImageViewAddressNVX = caps[688];
-        vkGetDeviceCombinedImageSamplerIndexNVX = caps[689];
-        vkQueueSetPerfHintQCOM = caps[690];
-        vkCmdBindTileMemoryQCOM = caps[691];
-        vkGetFramebufferTilePropertiesQCOM = caps[692];
-        vkGetDynamicRenderingTilePropertiesQCOM = caps[693];
-        vkCmdDispatchTileQCOM = caps[694];
-        vkCmdBeginPerTileExecutionQCOM = caps[695];
-        vkCmdEndPerTileExecutionQCOM = caps[696];
-        vkGetDescriptorSetLayoutHostMappingInfoVALVE = caps[697];
-        vkGetDescriptorSetHostMappingVALVE = caps[698];
+        vkConvertCooperativeVectorMatrixEXT = caps[265];
+        vkCmdConvertCooperativeVectorMatrixEXT = caps[266];
+        vkCmdBeginCustomResolveEXT = caps[267];
+        vkDebugMarkerSetObjectTagEXT = caps[268];
+        vkDebugMarkerSetObjectNameEXT = caps[269];
+        vkCmdDebugMarkerBeginEXT = caps[270];
+        vkCmdDebugMarkerEndEXT = caps[271];
+        vkCmdDebugMarkerInsertEXT = caps[272];
+        vkCmdSetDepthBias2EXT = caps[273];
+        vkCmdSetDepthClampRangeEXT = caps[274];
+        vkGetDescriptorSetLayoutSizeEXT = caps[275];
+        vkGetDescriptorSetLayoutBindingOffsetEXT = caps[276];
+        vkGetDescriptorEXT = caps[277];
+        vkCmdBindDescriptorBuffersEXT = caps[278];
+        vkCmdSetDescriptorBufferOffsetsEXT = caps[279];
+        vkCmdBindDescriptorBufferEmbeddedSamplersEXT = caps[280];
+        vkGetBufferOpaqueCaptureDescriptorDataEXT = caps[281];
+        vkGetImageOpaqueCaptureDescriptorDataEXT = caps[282];
+        vkGetImageViewOpaqueCaptureDescriptorDataEXT = caps[283];
+        vkGetSamplerOpaqueCaptureDescriptorDataEXT = caps[284];
+        vkGetAccelerationStructureOpaqueCaptureDescriptorDataEXT = caps[285];
+        vkWriteSamplerDescriptorsEXT = caps[286];
+        vkWriteResourceDescriptorsEXT = caps[287];
+        vkCmdBindSamplerHeapEXT = caps[288];
+        vkCmdBindResourceHeapEXT = caps[289];
+        vkCmdPushDataEXT = caps[290];
+        vkGetImageOpaqueCaptureDataEXT = caps[291];
+        vkRegisterCustomBorderColorEXT = caps[292];
+        vkUnregisterCustomBorderColorEXT = caps[293];
+        vkGetTensorOpaqueCaptureDataARM = caps[294];
+        vkGetDeviceFaultInfoEXT = caps[295];
+        vkGetGeneratedCommandsMemoryRequirementsEXT = caps[296];
+        vkCmdPreprocessGeneratedCommandsEXT = caps[297];
+        vkCmdExecuteGeneratedCommandsEXT = caps[298];
+        vkCreateIndirectCommandsLayoutEXT = caps[299];
+        vkDestroyIndirectCommandsLayoutEXT = caps[300];
+        vkCreateIndirectExecutionSetEXT = caps[301];
+        vkDestroyIndirectExecutionSetEXT = caps[302];
+        vkUpdateIndirectExecutionSetPipelineEXT = caps[303];
+        vkUpdateIndirectExecutionSetShaderEXT = caps[304];
+        vkCmdSetDiscardRectangleEXT = caps[305];
+        vkCmdSetDiscardRectangleEnableEXT = caps[306];
+        vkCmdSetDiscardRectangleModeEXT = caps[307];
+        vkDisplayPowerControlEXT = caps[308];
+        vkRegisterDeviceEventEXT = caps[309];
+        vkRegisterDisplayEventEXT = caps[310];
+        vkGetSwapchainCounterEXT = caps[311];
+        vkCmdSetCullModeEXT = caps[312];
+        vkCmdSetFrontFaceEXT = caps[313];
+        vkCmdSetPrimitiveTopologyEXT = caps[314];
+        vkCmdSetViewportWithCountEXT = caps[315];
+        vkCmdSetScissorWithCountEXT = caps[316];
+        vkCmdBindVertexBuffers2EXT = caps[317];
+        vkCmdSetDepthTestEnableEXT = caps[318];
+        vkCmdSetDepthWriteEnableEXT = caps[319];
+        vkCmdSetDepthCompareOpEXT = caps[320];
+        vkCmdSetDepthBoundsTestEnableEXT = caps[321];
+        vkCmdSetStencilTestEnableEXT = caps[322];
+        vkCmdSetStencilOpEXT = caps[323];
+        vkCmdSetPatchControlPointsEXT = caps[324];
+        vkCmdSetRasterizerDiscardEnableEXT = caps[325];
+        vkCmdSetDepthBiasEnableEXT = caps[326];
+        vkCmdSetLogicOpEXT = caps[327];
+        vkCmdSetPrimitiveRestartEnableEXT = caps[328];
+        vkCmdSetDepthClampEnableEXT = caps[329];
+        vkCmdSetPolygonModeEXT = caps[330];
+        vkCmdSetRasterizationSamplesEXT = caps[331];
+        vkCmdSetSampleMaskEXT = caps[332];
+        vkCmdSetAlphaToCoverageEnableEXT = caps[333];
+        vkCmdSetAlphaToOneEnableEXT = caps[334];
+        vkCmdSetLogicOpEnableEXT = caps[335];
+        vkCmdSetColorBlendEnableEXT = caps[336];
+        vkCmdSetColorBlendEquationEXT = caps[337];
+        vkCmdSetColorWriteMaskEXT = caps[338];
+        vkCmdSetTessellationDomainOriginEXT = caps[339];
+        vkCmdSetRasterizationStreamEXT = caps[340];
+        vkCmdSetConservativeRasterizationModeEXT = caps[341];
+        vkCmdSetExtraPrimitiveOverestimationSizeEXT = caps[342];
+        vkCmdSetDepthClipEnableEXT = caps[343];
+        vkCmdSetSampleLocationsEnableEXT = caps[344];
+        vkCmdSetColorBlendAdvancedEXT = caps[345];
+        vkCmdSetProvokingVertexModeEXT = caps[346];
+        vkCmdSetLineRasterizationModeEXT = caps[347];
+        vkCmdSetLineStippleEnableEXT = caps[348];
+        vkCmdSetDepthClipNegativeOneToOneEXT = caps[349];
+        vkCmdSetViewportWScalingEnableNV = caps[350];
+        vkCmdSetViewportSwizzleNV = caps[351];
+        vkCmdSetCoverageToColorEnableNV = caps[352];
+        vkCmdSetCoverageToColorLocationNV = caps[353];
+        vkCmdSetCoverageModulationModeNV = caps[354];
+        vkCmdSetCoverageModulationTableEnableNV = caps[355];
+        vkCmdSetCoverageModulationTableNV = caps[356];
+        vkCmdSetShadingRateImageEnableNV = caps[357];
+        vkCmdSetRepresentativeFragmentTestEnableNV = caps[358];
+        vkCmdSetCoverageReductionModeNV = caps[359];
+        vkGetMemoryHostPointerPropertiesEXT = caps[360];
+        vkGetMemoryMetalHandleEXT = caps[361];
+        vkGetMemoryMetalHandlePropertiesEXT = caps[362];
+        vkCmdEndRendering2EXT = caps[363];
+        vkAcquireFullScreenExclusiveModeEXT = caps[364];
+        vkReleaseFullScreenExclusiveModeEXT = caps[365];
+        vkGetDeviceGroupSurfacePresentModes2EXT = caps[366];
+        vkSetHdrMetadataEXT = caps[367];
+        vkCopyMemoryToImageEXT = caps[368];
+        vkCopyImageToMemoryEXT = caps[369];
+        vkCopyImageToImageEXT = caps[370];
+        vkTransitionImageLayoutEXT = caps[371];
+        vkGetImageSubresourceLayout2EXT = caps[372];
+        vkResetQueryPoolEXT = caps[373];
+        vkGetImageDrmFormatModifierPropertiesEXT = caps[374];
+        vkCmdSetLineStippleEXT = caps[375];
+        vkCmdDecompressMemoryEXT = caps[376];
+        vkCmdDecompressMemoryIndirectCountEXT = caps[377];
+        vkCmdDrawMeshTasksEXT = caps[378];
+        vkCmdDrawMeshTasksIndirectEXT = caps[379];
+        vkCmdDrawMeshTasksIndirectCountEXT = caps[380];
+        vkExportMetalObjectsEXT = caps[381];
+        vkCmdDrawMultiEXT = caps[382];
+        vkCmdDrawMultiIndexedEXT = caps[383];
+        vkCreateMicromapEXT = caps[384];
+        vkDestroyMicromapEXT = caps[385];
+        vkCmdBuildMicromapsEXT = caps[386];
+        vkBuildMicromapsEXT = caps[387];
+        vkCopyMicromapEXT = caps[388];
+        vkCopyMicromapToMemoryEXT = caps[389];
+        vkCopyMemoryToMicromapEXT = caps[390];
+        vkWriteMicromapsPropertiesEXT = caps[391];
+        vkCmdCopyMicromapEXT = caps[392];
+        vkCmdCopyMicromapToMemoryEXT = caps[393];
+        vkCmdCopyMemoryToMicromapEXT = caps[394];
+        vkCmdWriteMicromapsPropertiesEXT = caps[395];
+        vkGetDeviceMicromapCompatibilityEXT = caps[396];
+        vkGetMicromapBuildSizesEXT = caps[397];
+        vkSetDeviceMemoryPriorityEXT = caps[398];
+        vkGetPipelinePropertiesEXT = caps[399];
+        vkSetSwapchainPresentTimingQueueSizeEXT = caps[400];
+        vkGetSwapchainTimingPropertiesEXT = caps[401];
+        vkGetSwapchainTimeDomainPropertiesEXT = caps[402];
+        vkGetPastPresentationTimingEXT = caps[403];
+        vkCmdSetPrimitiveRestartIndexEXT = caps[404];
+        vkCreatePrivateDataSlotEXT = caps[405];
+        vkDestroyPrivateDataSlotEXT = caps[406];
+        vkSetPrivateDataEXT = caps[407];
+        vkGetPrivateDataEXT = caps[408];
+        vkCmdSetSampleLocationsEXT = caps[409];
+        vkGetShaderModuleIdentifierEXT = caps[410];
+        vkGetShaderModuleCreateInfoIdentifierEXT = caps[411];
+        vkCreateShadersEXT = caps[412];
+        vkDestroyShaderEXT = caps[413];
+        vkGetShaderBinaryDataEXT = caps[414];
+        vkCmdBindShadersEXT = caps[415];
+        vkCmdSetVertexInputEXT = caps[416];
+        vkReleaseSwapchainImagesEXT = caps[417];
+        vkCmdBindTransformFeedbackBuffersEXT = caps[418];
+        vkCmdBeginTransformFeedbackEXT = caps[419];
+        vkCmdEndTransformFeedbackEXT = caps[420];
+        vkCmdBeginQueryIndexedEXT = caps[421];
+        vkCmdEndQueryIndexedEXT = caps[422];
+        vkCmdDrawIndirectByteCountEXT = caps[423];
+        vkCreateValidationCacheEXT = caps[424];
+        vkDestroyValidationCacheEXT = caps[425];
+        vkMergeValidationCachesEXT = caps[426];
+        vkGetValidationCacheDataEXT = caps[427];
+        vkGetRefreshCycleDurationGOOGLE = caps[428];
+        vkGetPastPresentationTimingGOOGLE = caps[429];
+        vkCmdDrawClusterHUAWEI = caps[430];
+        vkCmdDrawClusterIndirectHUAWEI = caps[431];
+        vkCmdBindInvocationMaskHUAWEI = caps[432];
+        vkGetDeviceSubpassShadingMaxWorkgroupSizeHUAWEI = caps[433];
+        vkCmdSubpassShadingHUAWEI = caps[434];
+        vkInitializePerformanceApiINTEL = caps[435];
+        vkUninitializePerformanceApiINTEL = caps[436];
+        vkCmdSetPerformanceMarkerINTEL = caps[437];
+        vkCmdSetPerformanceStreamMarkerINTEL = caps[438];
+        vkCmdSetPerformanceOverrideINTEL = caps[439];
+        vkAcquirePerformanceConfigurationINTEL = caps[440];
+        vkReleasePerformanceConfigurationINTEL = caps[441];
+        vkQueueSetPerformanceConfigurationINTEL = caps[442];
+        vkGetPerformanceParameterINTEL = caps[443];
+        vkCreateAccelerationStructureKHR = caps[444];
+        vkDestroyAccelerationStructureKHR = caps[445];
+        vkCmdBuildAccelerationStructuresKHR = caps[446];
+        vkCmdBuildAccelerationStructuresIndirectKHR = caps[447];
+        vkBuildAccelerationStructuresKHR = caps[448];
+        vkCopyAccelerationStructureKHR = caps[449];
+        vkCopyAccelerationStructureToMemoryKHR = caps[450];
+        vkCopyMemoryToAccelerationStructureKHR = caps[451];
+        vkWriteAccelerationStructuresPropertiesKHR = caps[452];
+        vkCmdCopyAccelerationStructureKHR = caps[453];
+        vkCmdCopyAccelerationStructureToMemoryKHR = caps[454];
+        vkCmdCopyMemoryToAccelerationStructureKHR = caps[455];
+        vkGetAccelerationStructureDeviceAddressKHR = caps[456];
+        vkCmdWriteAccelerationStructuresPropertiesKHR = caps[457];
+        vkGetDeviceAccelerationStructureCompatibilityKHR = caps[458];
+        vkGetAccelerationStructureBuildSizesKHR = caps[459];
+        vkBindBufferMemory2KHR = caps[460];
+        vkBindImageMemory2KHR = caps[461];
+        vkGetBufferDeviceAddressKHR = caps[462];
+        vkGetBufferOpaqueCaptureAddressKHR = caps[463];
+        vkGetDeviceMemoryOpaqueCaptureAddressKHR = caps[464];
+        vkGetCalibratedTimestampsKHR = caps[465];
+        vkCmdCopyBuffer2KHR = caps[466];
+        vkCmdCopyImage2KHR = caps[467];
+        vkCmdCopyBufferToImage2KHR = caps[468];
+        vkCmdCopyImageToBuffer2KHR = caps[469];
+        vkCmdBlitImage2KHR = caps[470];
+        vkCmdResolveImage2KHR = caps[471];
+        vkCmdCopyMemoryIndirectKHR = caps[472];
+        vkCmdCopyMemoryToImageIndirectKHR = caps[473];
+        vkCreateRenderPass2KHR = caps[474];
+        vkCmdBeginRenderPass2KHR = caps[475];
+        vkCmdNextSubpass2KHR = caps[476];
+        vkCmdEndRenderPass2KHR = caps[477];
+        vkCreateDeferredOperationKHR = caps[478];
+        vkDestroyDeferredOperationKHR = caps[479];
+        vkGetDeferredOperationMaxConcurrencyKHR = caps[480];
+        vkGetDeferredOperationResultKHR = caps[481];
+        vkDeferredOperationJoinKHR = caps[482];
+        vkCreateDescriptorUpdateTemplateKHR = caps[483];
+        vkDestroyDescriptorUpdateTemplateKHR = caps[484];
+        vkUpdateDescriptorSetWithTemplateKHR = caps[485];
+        vkCmdPushDescriptorSetWithTemplateKHR = caps[486];
+        vkCmdBindIndexBuffer3KHR = caps[487];
+        vkCmdBindVertexBuffers3KHR = caps[488];
+        vkCmdDrawIndirect2KHR = caps[489];
+        vkCmdDrawIndexedIndirect2KHR = caps[490];
+        vkCmdDispatchIndirect2KHR = caps[491];
+        vkCmdCopyMemoryKHR = caps[492];
+        vkCmdCopyMemoryToImageKHR = caps[493];
+        vkCmdCopyImageToMemoryKHR = caps[494];
+        vkCmdUpdateMemoryKHR = caps[495];
+        vkCmdFillMemoryKHR = caps[496];
+        vkCmdCopyQueryPoolResultsToMemoryKHR = caps[497];
+        vkCmdDrawIndirectCount2KHR = caps[498];
+        vkCmdDrawIndexedIndirectCount2KHR = caps[499];
+        vkCmdBeginConditionalRendering2EXT = caps[500];
+        vkCmdBindTransformFeedbackBuffers2EXT = caps[501];
+        vkCmdBeginTransformFeedback2EXT = caps[502];
+        vkCmdEndTransformFeedback2EXT = caps[503];
+        vkCmdDrawIndirectByteCount2EXT = caps[504];
+        vkCmdDrawMeshTasksIndirect2EXT = caps[505];
+        vkCmdDrawMeshTasksIndirectCount2EXT = caps[506];
+        vkCmdWriteMarkerToMemoryAMD = caps[507];
+        vkCreateAccelerationStructure2KHR = caps[508];
+        vkGetDeviceFaultReportsKHR = caps[509];
+        vkGetDeviceFaultDebugInfoKHR = caps[510];
+        vkGetDeviceGroupPeerMemoryFeaturesKHR = caps[511];
+        vkCmdSetDeviceMaskKHR = caps[512];
+        vkCmdDispatchBaseKHR = caps[513];
+        vkGetDeviceGroupPresentCapabilitiesKHR = caps[514];
+        vkGetDeviceGroupSurfacePresentModesKHR = caps[515];
+        vkAcquireNextImage2KHR = caps[516];
+        vkCreateSharedSwapchainsKHR = caps[517];
+        vkCmdDrawIndirectCountKHR = caps[518];
+        vkCmdDrawIndexedIndirectCountKHR = caps[519];
+        vkCmdBeginRenderingKHR = caps[520];
+        vkCmdEndRenderingKHR = caps[521];
+        vkCmdSetRenderingAttachmentLocationsKHR = caps[522];
+        vkCmdSetRenderingInputAttachmentIndicesKHR = caps[523];
+        vkImportFenceFdKHR = caps[524];
+        vkGetFenceFdKHR = caps[525];
+        vkImportFenceWin32HandleKHR = caps[526];
+        vkGetFenceWin32HandleKHR = caps[527];
+        vkGetMemoryFdKHR = caps[528];
+        vkGetMemoryFdPropertiesKHR = caps[529];
+        vkGetMemoryWin32HandleKHR = caps[530];
+        vkGetMemoryWin32HandlePropertiesKHR = caps[531];
+        vkImportSemaphoreFdKHR = caps[532];
+        vkGetSemaphoreFdKHR = caps[533];
+        vkImportSemaphoreWin32HandleKHR = caps[534];
+        vkGetSemaphoreWin32HandleKHR = caps[535];
+        vkCmdSetFragmentShadingRateKHR = caps[536];
+        vkGetImageMemoryRequirements2KHR = caps[537];
+        vkGetBufferMemoryRequirements2KHR = caps[538];
+        vkGetImageSparseMemoryRequirements2KHR = caps[539];
+        vkCmdSetLineStippleKHR = caps[540];
+        vkTrimCommandPoolKHR = caps[541];
+        vkCmdEndRendering2KHR = caps[542];
+        vkGetDescriptorSetLayoutSupportKHR = caps[543];
+        vkGetDeviceBufferMemoryRequirementsKHR = caps[544];
+        vkGetDeviceImageMemoryRequirementsKHR = caps[545];
+        vkGetDeviceImageSparseMemoryRequirementsKHR = caps[546];
+        vkCmdBindIndexBuffer2KHR = caps[547];
+        vkGetRenderingAreaGranularityKHR = caps[548];
+        vkGetDeviceImageSubresourceLayoutKHR = caps[549];
+        vkGetImageSubresourceLayout2KHR = caps[550];
+        vkCmdBindDescriptorSets2KHR = caps[551];
+        vkCmdPushConstants2KHR = caps[552];
+        vkCmdPushDescriptorSet2KHR = caps[553];
+        vkCmdPushDescriptorSetWithTemplate2KHR = caps[554];
+        vkCmdSetDescriptorBufferOffsets2EXT = caps[555];
+        vkCmdBindDescriptorBufferEmbeddedSamplers2EXT = caps[556];
+        vkMapMemory2KHR = caps[557];
+        vkUnmapMemory2KHR = caps[558];
+        vkAcquireProfilingLockKHR = caps[559];
+        vkReleaseProfilingLockKHR = caps[560];
+        vkCreatePipelineBinariesKHR = caps[561];
+        vkDestroyPipelineBinaryKHR = caps[562];
+        vkGetPipelineKeyKHR = caps[563];
+        vkGetPipelineBinaryDataKHR = caps[564];
+        vkReleaseCapturedPipelineDataKHR = caps[565];
+        vkGetPipelineExecutablePropertiesKHR = caps[566];
+        vkGetPipelineExecutableStatisticsKHR = caps[567];
+        vkGetPipelineExecutableInternalRepresentationsKHR = caps[568];
+        vkWaitForPresentKHR = caps[569];
+        vkWaitForPresent2KHR = caps[570];
+        vkCmdPushDescriptorSetKHR = caps[571];
+        vkCmdTraceRaysIndirect2KHR = caps[572];
+        vkCmdTraceRaysKHR = caps[573];
+        vkCreateRayTracingPipelinesKHR = caps[574];
+        vkGetRayTracingShaderGroupHandlesKHR = caps[575];
+        vkGetRayTracingCaptureReplayShaderGroupHandlesKHR = caps[576];
+        vkCmdTraceRaysIndirectKHR = caps[577];
+        vkGetRayTracingShaderGroupStackSizeKHR = caps[578];
+        vkCmdSetRayTracingPipelineStackSizeKHR = caps[579];
+        vkCreateSamplerYcbcrConversionKHR = caps[580];
+        vkDestroySamplerYcbcrConversionKHR = caps[581];
+        vkGetSwapchainStatusKHR = caps[582];
+        vkCreateSwapchainKHR = caps[583];
+        vkDestroySwapchainKHR = caps[584];
+        vkGetSwapchainImagesKHR = caps[585];
+        vkAcquireNextImageKHR = caps[586];
+        vkQueuePresentKHR = caps[587];
+        vkReleaseSwapchainImagesKHR = caps[588];
+        vkCmdSetEvent2KHR = caps[589];
+        vkCmdResetEvent2KHR = caps[590];
+        vkCmdWaitEvents2KHR = caps[591];
+        vkCmdPipelineBarrier2KHR = caps[592];
+        vkCmdWriteTimestamp2KHR = caps[593];
+        vkQueueSubmit2KHR = caps[594];
+        vkGetSemaphoreCounterValueKHR = caps[595];
+        vkWaitSemaphoresKHR = caps[596];
+        vkSignalSemaphoreKHR = caps[597];
+        vkCmdDecodeVideoKHR = caps[598];
+        vkGetEncodedVideoSessionParametersKHR = caps[599];
+        vkCmdEncodeVideoKHR = caps[600];
+        vkCreateVideoSessionKHR = caps[601];
+        vkDestroyVideoSessionKHR = caps[602];
+        vkGetVideoSessionMemoryRequirementsKHR = caps[603];
+        vkBindVideoSessionMemoryKHR = caps[604];
+        vkCreateVideoSessionParametersKHR = caps[605];
+        vkUpdateVideoSessionParametersKHR = caps[606];
+        vkDestroyVideoSessionParametersKHR = caps[607];
+        vkCmdBeginVideoCodingKHR = caps[608];
+        vkCmdEndVideoCodingKHR = caps[609];
+        vkCmdControlVideoCodingKHR = caps[610];
+        vkCmdSetViewportWScalingNV = caps[611];
+        vkGetClusterAccelerationStructureBuildSizesNV = caps[612];
+        vkCmdBuildClusterAccelerationStructureIndirectNV = caps[613];
+        vkCmdSetComputeOccupancyPriorityNV = caps[614];
+        vkConvertCooperativeVectorMatrixNV = caps[615];
+        vkCmdConvertCooperativeVectorMatrixNV = caps[616];
+        vkCmdCopyMemoryIndirectNV = caps[617];
+        vkCmdCopyMemoryToImageIndirectNV = caps[618];
+        vkCreateCudaModuleNV = caps[619];
+        vkGetCudaModuleCacheNV = caps[620];
+        vkCreateCudaFunctionNV = caps[621];
+        vkDestroyCudaModuleNV = caps[622];
+        vkDestroyCudaFunctionNV = caps[623];
+        vkCmdCudaLaunchKernelNV = caps[624];
+        vkCmdSetCheckpointNV = caps[625];
+        vkGetQueueCheckpointDataNV = caps[626];
+        vkGetQueueCheckpointData2NV = caps[627];
+        vkGetGeneratedCommandsMemoryRequirementsNV = caps[628];
+        vkCmdPreprocessGeneratedCommandsNV = caps[629];
+        vkCmdExecuteGeneratedCommandsNV = caps[630];
+        vkCmdBindPipelineShaderGroupNV = caps[631];
+        vkCreateIndirectCommandsLayoutNV = caps[632];
+        vkDestroyIndirectCommandsLayoutNV = caps[633];
+        vkGetPipelineIndirectMemoryRequirementsNV = caps[634];
+        vkCmdUpdatePipelineIndirectBufferNV = caps[635];
+        vkGetPipelineIndirectDeviceAddressNV = caps[636];
+        vkCreateExternalComputeQueueNV = caps[637];
+        vkDestroyExternalComputeQueueNV = caps[638];
+        vkGetExternalComputeQueueDataNV = caps[639];
+        vkGetMemoryRemoteAddressNV = caps[640];
+        vkGetMemoryWin32HandleNV = caps[641];
+        vkCmdSetFragmentShadingRateEnumNV = caps[642];
+        vkGetDeviceInternalHandleNV = caps[643];
+        vkGetQueueInternalHandleNV = caps[644];
+        vkGetCommandBufferInternalHandleNV = caps[645];
+        vkSetLatencySleepModeLegacyNV = caps[646];
+        vkLatencySleepLegacyNV = caps[647];
+        vkSetLatencyMarkerLegacyNV = caps[648];
+        vkGetLatencyTimingsLegacyNV = caps[649];
+        vkQueueNotifyOutOfBandLegacyNV = caps[650];
+        vkGetSleepStatusLegacyNV = caps[651];
+        vkShutdownLatencyDeviceLegacyNV = caps[652];
+        vkSetLatencySleepModeNV = caps[653];
+        vkLatencySleepNV = caps[654];
+        vkSetLatencyMarkerNV = caps[655];
+        vkGetLatencyTimingsNV = caps[656];
+        vkQueueNotifyOutOfBandNV = caps[657];
+        vkCmdDecompressMemoryNV = caps[658];
+        vkCmdDecompressMemoryIndirectCountNV = caps[659];
+        vkCmdDrawMeshTasksNV = caps[660];
+        vkCmdDrawMeshTasksIndirectNV = caps[661];
+        vkCmdDrawMeshTasksIndirectCountNV = caps[662];
+        vkCreateOpticalFlowSessionNV = caps[663];
+        vkDestroyOpticalFlowSessionNV = caps[664];
+        vkBindOpticalFlowSessionImageNV = caps[665];
+        vkCmdOpticalFlowExecuteNV = caps[666];
+        vkGetPartitionedAccelerationStructuresBuildSizesNV = caps[667];
+        vkCmdBuildPartitionedAccelerationStructuresNV = caps[668];
+        vkCreateAccelerationStructureNV = caps[669];
+        vkDestroyAccelerationStructureNV = caps[670];
+        vkGetAccelerationStructureMemoryRequirementsNV = caps[671];
+        vkBindAccelerationStructureMemoryNV = caps[672];
+        vkCmdBuildAccelerationStructureNV = caps[673];
+        vkCmdCopyAccelerationStructureNV = caps[674];
+        vkCmdTraceRaysNV = caps[675];
+        vkCreateRayTracingPipelinesNV = caps[676];
+        vkGetRayTracingShaderGroupHandlesNV = caps[677];
+        vkGetAccelerationStructureHandleNV = caps[678];
+        vkCmdWriteAccelerationStructuresPropertiesNV = caps[679];
+        vkCompileDeferredNV = caps[680];
+        vkCmdSetExclusiveScissorEnableNV = caps[681];
+        vkCmdSetExclusiveScissorNV = caps[682];
+        vkCmdBindShadingRateImageNV = caps[683];
+        vkCmdSetViewportShadingRatePaletteNV = caps[684];
+        vkCmdSetCoarseSampleOrderNV = caps[685];
+        vkCreateCuModuleNVX = caps[686];
+        vkCreateCuFunctionNVX = caps[687];
+        vkDestroyCuModuleNVX = caps[688];
+        vkDestroyCuFunctionNVX = caps[689];
+        vkCmdCuLaunchKernelNVX = caps[690];
+        vkGetImageViewHandleNVX = caps[691];
+        vkGetImageViewHandle64NVX = caps[692];
+        vkGetImageViewAddressNVX = caps[693];
+        vkGetDeviceCombinedImageSamplerIndexNVX = caps[694];
+        vkQueueSetPerfHintQCOM = caps[695];
+        vkCmdBindTileMemoryQCOM = caps[696];
+        vkGetFramebufferTilePropertiesQCOM = caps[697];
+        vkGetDynamicRenderingTilePropertiesQCOM = caps[698];
+        vkCmdDispatchTileQCOM = caps[699];
+        vkCmdBeginPerTileExecutionQCOM = caps[700];
+        vkCmdEndPerTileExecutionQCOM = caps[701];
+        vkGetDescriptorSetLayoutHostMappingInfoVALVE = caps[702];
+        vkGetDescriptorSetHostMappingVALVE = caps[703];
     }
 
     private static void check_VK10(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
@@ -2318,6 +2336,18 @@ public final class VKCapabilitiesDevice {
         ) || reportMissing("VK", "VK_EXT_conditional_rendering");
     }
 
+    private static void check_EXT_cooperative_vector(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
+        if (!ext.contains("VK_EXT_cooperative_vector")) {
+            return;
+        }
+
+        var _ = checkFunctions(provider, caps, new int[] {
+            265, 266
+        },
+            "vkConvertCooperativeVectorMatrixEXT", "vkCmdConvertCooperativeVectorMatrixEXT"
+        ) || reportMissing("VK", "VK_EXT_cooperative_vector");
+    }
+
     private static void check_EXT_custom_resolve(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("VK_EXT_custom_resolve")) {
             return;
@@ -2326,7 +2356,7 @@ public final class VKCapabilitiesDevice {
         var flag0 = ext.contains("VK_KHR_dynamic_rendering") || ext.contains("Vulkan13") ? 0 : Integer.MIN_VALUE;
 
         var _ = checkFunctions(provider, caps, new int[] {
-            flag0 + 265
+            flag0 + 267
         },
             "vkCmdBeginCustomResolveEXT"
         ) || reportMissing("VK", "VK_EXT_custom_resolve");
@@ -2338,7 +2368,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            266, 267, 268, 269, 270
+            268, 269, 270, 271, 272
         },
             "vkDebugMarkerSetObjectTagEXT", "vkDebugMarkerSetObjectNameEXT", "vkCmdDebugMarkerBeginEXT", "vkCmdDebugMarkerEndEXT", "vkCmdDebugMarkerInsertEXT"
         ) || reportMissing("VK", "VK_EXT_debug_marker");
@@ -2350,7 +2380,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            271
+            273
         },
             "vkCmdSetDepthBias2EXT"
         ) || reportMissing("VK", "VK_EXT_depth_bias_control");
@@ -2362,7 +2392,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            272
+            274
         },
             "vkCmdSetDepthClampRangeEXT"
         ) || reportMissing("VK", "VK_EXT_depth_clamp_control");
@@ -2376,7 +2406,7 @@ public final class VKCapabilitiesDevice {
         var flag0 = ext.contains("VK_KHR_acceleration_structure") || ext.contains("VK_NV_ray_tracing") ? 0 : Integer.MIN_VALUE;
 
         var _ = checkFunctions(provider, caps, new int[] {
-            273, 274, 275, 276, 277, 278, 279, 280, 281, 282, flag0 + 283
+            275, 276, 277, 278, 279, 280, 281, 282, 283, 284, flag0 + 285
         },
             "vkGetDescriptorSetLayoutSizeEXT", "vkGetDescriptorSetLayoutBindingOffsetEXT", "vkGetDescriptorEXT", "vkCmdBindDescriptorBuffersEXT",
             "vkCmdSetDescriptorBufferOffsetsEXT", "vkCmdBindDescriptorBufferEmbeddedSamplersEXT", "vkGetBufferOpaqueCaptureDescriptorDataEXT",
@@ -2394,7 +2424,7 @@ public final class VKCapabilitiesDevice {
         var flag2 = ext.contains("VK_ARM_tensors") ? 0 : Integer.MIN_VALUE;
 
         var _ = checkFunctions(provider, caps, new int[] {
-            284, 285, 286, 287, 288, 289, flag0 + 290, flag0 + 291, flag2 + 292
+            286, 287, 288, 289, 290, 291, flag0 + 292, flag0 + 293, flag2 + 294
         },
             "vkWriteSamplerDescriptorsEXT", "vkWriteResourceDescriptorsEXT", "vkCmdBindSamplerHeapEXT", "vkCmdBindResourceHeapEXT", "vkCmdPushDataEXT",
             "vkGetImageOpaqueCaptureDataEXT", "vkRegisterCustomBorderColorEXT", "vkUnregisterCustomBorderColorEXT", "vkGetTensorOpaqueCaptureDataARM"
@@ -2407,7 +2437,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            293
+            295
         },
             "vkGetDeviceFaultInfoEXT"
         ) || reportMissing("VK", "VK_EXT_device_fault");
@@ -2419,7 +2449,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            294, 295, 296, 297, 298, 299, 300, 301, 302
+            296, 297, 298, 299, 300, 301, 302, 303, 304
         },
             "vkGetGeneratedCommandsMemoryRequirementsEXT", "vkCmdPreprocessGeneratedCommandsEXT", "vkCmdExecuteGeneratedCommandsEXT",
             "vkCreateIndirectCommandsLayoutEXT", "vkDestroyIndirectCommandsLayoutEXT", "vkCreateIndirectExecutionSetEXT", "vkDestroyIndirectExecutionSetEXT",
@@ -2433,7 +2463,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            303, 304, 305
+            305, 306, 307
         },
             "vkCmdSetDiscardRectangleEXT", "vkCmdSetDiscardRectangleEnableEXT", "vkCmdSetDiscardRectangleModeEXT"
         ) || reportMissing("VK", "VK_EXT_discard_rectangles");
@@ -2445,7 +2475,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            306, 307, 308, 309
+            308, 309, 310, 311
         },
             "vkDisplayPowerControlEXT", "vkRegisterDeviceEventEXT", "vkRegisterDisplayEventEXT", "vkGetSwapchainCounterEXT"
         ) || reportMissing("VK", "VK_EXT_display_control");
@@ -2457,7 +2487,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321
+            312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 323
         },
             "vkCmdSetCullModeEXT", "vkCmdSetFrontFaceEXT", "vkCmdSetPrimitiveTopologyEXT", "vkCmdSetViewportWithCountEXT", "vkCmdSetScissorWithCountEXT",
             "vkCmdBindVertexBuffers2EXT", "vkCmdSetDepthTestEnableEXT", "vkCmdSetDepthWriteEnableEXT", "vkCmdSetDepthCompareOpEXT",
@@ -2471,7 +2501,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            322, 323, 324, 325, 326
+            324, 325, 326, 327, 328
         },
             "vkCmdSetPatchControlPointsEXT", "vkCmdSetRasterizerDiscardEnableEXT", "vkCmdSetDepthBiasEnableEXT", "vkCmdSetLogicOpEXT",
             "vkCmdSetPrimitiveRestartEnableEXT"
@@ -2501,9 +2531,9 @@ public final class VKCapabilitiesDevice {
         var flag20 = ext.contains("VK_NV_coverage_reduction_mode") ? 0 : Integer.MIN_VALUE;
 
         var _ = checkFunctions(provider, caps, new int[] {
-            327, 328, 329, 330, 331, 332, 333, 334, 335, 336, flag0 + 337, flag1 + 338, flag2 + 339, flag2 + 340, flag4 + 341, flag5 + 342, flag6 + 343,
-            flag7 + 344, flag8 + 345, flag8 + 346, flag10 + 347, flag11 + 348, flag12 + 349, flag13 + 350, flag13 + 351, flag15 + 352, flag15 + 353,
-            flag15 + 354, flag18 + 355, flag19 + 356, flag20 + 357
+            329, 330, 331, 332, 333, 334, 335, 336, 337, 338, flag0 + 339, flag1 + 340, flag2 + 341, flag2 + 342, flag4 + 343, flag5 + 344, flag6 + 345,
+            flag7 + 346, flag8 + 347, flag8 + 348, flag10 + 349, flag11 + 350, flag12 + 351, flag13 + 352, flag13 + 353, flag15 + 354, flag15 + 355,
+            flag15 + 356, flag18 + 357, flag19 + 358, flag20 + 359
         },
             "vkCmdSetDepthClampEnableEXT", "vkCmdSetPolygonModeEXT", "vkCmdSetRasterizationSamplesEXT", "vkCmdSetSampleMaskEXT",
             "vkCmdSetAlphaToCoverageEnableEXT", "vkCmdSetAlphaToOneEnableEXT", "vkCmdSetLogicOpEnableEXT", "vkCmdSetColorBlendEnableEXT",
@@ -2523,7 +2553,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            358
+            360
         },
             "vkGetMemoryHostPointerPropertiesEXT"
         ) || reportMissing("VK", "VK_EXT_external_memory_host");
@@ -2535,7 +2565,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            359, 360
+            361, 362
         },
             "vkGetMemoryMetalHandleEXT", "vkGetMemoryMetalHandlePropertiesEXT"
         ) || reportMissing("VK", "VK_EXT_external_memory_metal");
@@ -2547,7 +2577,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            361
+            363
         },
             "vkCmdEndRendering2EXT"
         ) || reportMissing("VK", "VK_EXT_fragment_density_map_offset");
@@ -2561,7 +2591,7 @@ public final class VKCapabilitiesDevice {
         var flag0 = ext.contains("VK_KHR_device_group") || ext.contains("Vulkan11") ? 0 : Integer.MIN_VALUE;
 
         var _ = checkFunctions(provider, caps, new int[] {
-            362, 363, flag0 + 364
+            364, 365, flag0 + 366
         },
             "vkAcquireFullScreenExclusiveModeEXT", "vkReleaseFullScreenExclusiveModeEXT", "vkGetDeviceGroupSurfacePresentModes2EXT"
         ) || reportMissing("VK", "VK_EXT_full_screen_exclusive");
@@ -2573,7 +2603,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            365
+            367
         },
             "vkSetHdrMetadataEXT"
         ) || reportMissing("VK", "VK_EXT_hdr_metadata");
@@ -2585,7 +2615,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            366, 367, 368, 369, 370
+            368, 369, 370, 371, 372
         },
             "vkCopyMemoryToImageEXT", "vkCopyImageToMemoryEXT", "vkCopyImageToImageEXT", "vkTransitionImageLayoutEXT", "vkGetImageSubresourceLayout2EXT"
         ) || reportMissing("VK", "VK_EXT_host_image_copy");
@@ -2597,7 +2627,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            371
+            373
         },
             "vkResetQueryPoolEXT"
         ) || reportMissing("VK", "VK_EXT_host_query_reset");
@@ -2609,7 +2639,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            370
+            372
         },
             "vkGetImageSubresourceLayout2EXT"
         ) || reportMissing("VK", "VK_EXT_image_compression_control");
@@ -2621,7 +2651,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            372
+            374
         },
             "vkGetImageDrmFormatModifierPropertiesEXT"
         ) || reportMissing("VK", "VK_EXT_image_drm_format_modifier");
@@ -2633,7 +2663,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            373
+            375
         },
             "vkCmdSetLineStippleEXT"
         ) || reportMissing("VK", "VK_EXT_line_rasterization");
@@ -2645,7 +2675,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            374, 375
+            376, 377
         },
             "vkCmdDecompressMemoryEXT", "vkCmdDecompressMemoryIndirectCountEXT"
         ) || reportMissing("VK", "VK_EXT_memory_decompression");
@@ -2659,7 +2689,7 @@ public final class VKCapabilitiesDevice {
         var flag0 = ext.contains("Vulkan12") || ext.contains("VK_KHR_draw_indirect_count") || ext.contains("VK_AMD_draw_indirect_count") ? 0 : Integer.MIN_VALUE;
 
         var _ = checkFunctions(provider, caps, new int[] {
-            376, 377, flag0 + 378
+            378, 379, flag0 + 380
         },
             "vkCmdDrawMeshTasksEXT", "vkCmdDrawMeshTasksIndirectEXT", "vkCmdDrawMeshTasksIndirectCountEXT"
         ) || reportMissing("VK", "VK_EXT_mesh_shader");
@@ -2671,7 +2701,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            379
+            381
         },
             "vkExportMetalObjectsEXT"
         ) || reportMissing("VK", "VK_EXT_metal_objects");
@@ -2683,7 +2713,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            380, 381
+            382, 383
         },
             "vkCmdDrawMultiEXT", "vkCmdDrawMultiIndexedEXT"
         ) || reportMissing("VK", "VK_EXT_multi_draw");
@@ -2695,7 +2725,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            382, 383, 384, 385, 386, 387, 388, 389, 390, 391, 392, 393, 394, 395
+            384, 385, 386, 387, 388, 389, 390, 391, 392, 393, 394, 395, 396, 397
         },
             "vkCreateMicromapEXT", "vkDestroyMicromapEXT", "vkCmdBuildMicromapsEXT", "vkBuildMicromapsEXT", "vkCopyMicromapEXT", "vkCopyMicromapToMemoryEXT",
             "vkCopyMemoryToMicromapEXT", "vkWriteMicromapsPropertiesEXT", "vkCmdCopyMicromapEXT", "vkCmdCopyMicromapToMemoryEXT",
@@ -2709,7 +2739,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            396
+            398
         },
             "vkSetDeviceMemoryPriorityEXT"
         ) || reportMissing("VK", "VK_EXT_pageable_device_local_memory");
@@ -2721,7 +2751,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            397
+            399
         },
             "vkGetPipelinePropertiesEXT"
         ) || reportMissing("VK", "VK_EXT_pipeline_properties");
@@ -2733,7 +2763,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            398, 399, 400, 401
+            400, 401, 402, 403
         },
             "vkSetSwapchainPresentTimingQueueSizeEXT", "vkGetSwapchainTimingPropertiesEXT", "vkGetSwapchainTimeDomainPropertiesEXT",
             "vkGetPastPresentationTimingEXT"
@@ -2746,7 +2776,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            402
+            404
         },
             "vkCmdSetPrimitiveRestartIndexEXT"
         ) || reportMissing("VK", "VK_EXT_primitive_restart_index");
@@ -2758,7 +2788,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            403, 404, 405, 406
+            405, 406, 407, 408
         },
             "vkCreatePrivateDataSlotEXT", "vkDestroyPrivateDataSlotEXT", "vkSetPrivateDataEXT", "vkGetPrivateDataEXT"
         ) || reportMissing("VK", "VK_EXT_private_data");
@@ -2770,7 +2800,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            407
+            409
         },
             "vkCmdSetSampleLocationsEXT"
         ) || reportMissing("VK", "VK_EXT_sample_locations");
@@ -2782,7 +2812,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            408, 409
+            410, 411
         },
             "vkGetShaderModuleIdentifierEXT", "vkGetShaderModuleCreateInfoIdentifierEXT"
         ) || reportMissing("VK", "VK_EXT_shader_module_identifier");
@@ -2811,10 +2841,10 @@ public final class VKCapabilitiesDevice {
         var flag20 = ext.contains("VK_EXT_depth_clamp_control") ? 0 : Integer.MIN_VALUE;
 
         var _ = checkFunctions(provider, caps, new int[] {
-            410, 411, 412, 413, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 414, 322, 323, 324, 325, 326, 337, 327, 328, 329, 330, 331, 332,
-            333, 334, 335, 336, flag0 + 338, flag1 + 339, flag1 + 340, flag3 + 341, flag4 + 342, flag5 + 343, flag6 + 344, flag7 + 345, flag7 + 346,
-            flag9 + 347, flag10 + 348, flag11 + 349, flag12 + 350, flag12 + 351, flag14 + 352, flag14 + 353, flag14 + 354, flag17 + 355, flag18 + 356,
-            flag19 + 357, flag20 + 272
+            412, 413, 414, 415, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 323, 416, 324, 325, 326, 327, 328, 339, 329, 330, 331, 332, 333, 334,
+            335, 336, 337, 338, flag0 + 340, flag1 + 341, flag1 + 342, flag3 + 343, flag4 + 344, flag5 + 345, flag6 + 346, flag7 + 347, flag7 + 348,
+            flag9 + 349, flag10 + 350, flag11 + 351, flag12 + 352, flag12 + 353, flag14 + 354, flag14 + 355, flag14 + 356, flag17 + 357, flag18 + 358,
+            flag19 + 359, flag20 + 274
         },
             "vkCreateShadersEXT", "vkDestroyShaderEXT", "vkGetShaderBinaryDataEXT", "vkCmdBindShadersEXT", "vkCmdSetCullModeEXT", "vkCmdSetFrontFaceEXT",
             "vkCmdSetPrimitiveTopologyEXT", "vkCmdSetViewportWithCountEXT", "vkCmdSetScissorWithCountEXT", "vkCmdBindVertexBuffers2EXT",
@@ -2839,7 +2869,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            415
+            417
         },
             "vkReleaseSwapchainImagesEXT"
         ) || reportMissing("VK", "VK_EXT_swapchain_maintenance1");
@@ -2851,7 +2881,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            416, 417, 418, 419, 420, 421
+            418, 419, 420, 421, 422, 423
         },
             "vkCmdBindTransformFeedbackBuffersEXT", "vkCmdBeginTransformFeedbackEXT", "vkCmdEndTransformFeedbackEXT", "vkCmdBeginQueryIndexedEXT",
             "vkCmdEndQueryIndexedEXT", "vkCmdDrawIndirectByteCountEXT"
@@ -2864,7 +2894,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            422, 423, 424, 425
+            424, 425, 426, 427
         },
             "vkCreateValidationCacheEXT", "vkDestroyValidationCacheEXT", "vkMergeValidationCachesEXT", "vkGetValidationCacheDataEXT"
         ) || reportMissing("VK", "VK_EXT_validation_cache");
@@ -2876,7 +2906,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            414
+            416
         },
             "vkCmdSetVertexInputEXT"
         ) || reportMissing("VK", "VK_EXT_vertex_input_dynamic_state");
@@ -2888,7 +2918,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            426, 427
+            428, 429
         },
             "vkGetRefreshCycleDurationGOOGLE", "vkGetPastPresentationTimingGOOGLE"
         ) || reportMissing("VK", "VK_GOOGLE_display_timing");
@@ -2900,7 +2930,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            428, 429
+            430, 431
         },
             "vkCmdDrawClusterHUAWEI", "vkCmdDrawClusterIndirectHUAWEI"
         ) || reportMissing("VK", "VK_HUAWEI_cluster_culling_shader");
@@ -2912,7 +2942,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            430
+            432
         },
             "vkCmdBindInvocationMaskHUAWEI"
         ) || reportMissing("VK", "VK_HUAWEI_invocation_mask");
@@ -2924,7 +2954,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            431, 432
+            433, 434
         },
             "vkGetDeviceSubpassShadingMaxWorkgroupSizeHUAWEI", "vkCmdSubpassShadingHUAWEI"
         ) || reportMissing("VK", "VK_HUAWEI_subpass_shading");
@@ -2936,7 +2966,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            433, 434, 435, 436, 437, 438, 439, 440, 441
+            435, 436, 437, 438, 439, 440, 441, 442, 443
         },
             "vkInitializePerformanceApiINTEL", "vkUninitializePerformanceApiINTEL", "vkCmdSetPerformanceMarkerINTEL", "vkCmdSetPerformanceStreamMarkerINTEL",
             "vkCmdSetPerformanceOverrideINTEL", "vkAcquirePerformanceConfigurationINTEL", "vkReleasePerformanceConfigurationINTEL",
@@ -2950,7 +2980,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            442, 443, 444, 445, 446, 447, 448, 449, 450, 451, 452, 453, 454, 455, 456, 457
+            444, 445, 446, 447, 448, 449, 450, 451, 452, 453, 454, 455, 456, 457, 458, 459
         },
             "vkCreateAccelerationStructureKHR", "vkDestroyAccelerationStructureKHR", "vkCmdBuildAccelerationStructuresKHR",
             "vkCmdBuildAccelerationStructuresIndirectKHR", "vkBuildAccelerationStructuresKHR", "vkCopyAccelerationStructureKHR",
@@ -2967,7 +2997,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            458, 459
+            460, 461
         },
             "vkBindBufferMemory2KHR", "vkBindImageMemory2KHR"
         ) || reportMissing("VK", "VK_KHR_bind_memory2");
@@ -2979,7 +3009,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            460, 461, 462
+            462, 463, 464
         },
             "vkGetBufferDeviceAddressKHR", "vkGetBufferOpaqueCaptureAddressKHR", "vkGetDeviceMemoryOpaqueCaptureAddressKHR"
         ) || reportMissing("VK", "VK_KHR_buffer_device_address");
@@ -2991,7 +3021,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            463
+            465
         },
             "vkGetCalibratedTimestampsKHR"
         ) || reportMissing("VK", "VK_KHR_calibrated_timestamps");
@@ -3003,7 +3033,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            464, 465, 466, 467, 468, 469
+            466, 467, 468, 469, 470, 471
         },
             "vkCmdCopyBuffer2KHR", "vkCmdCopyImage2KHR", "vkCmdCopyBufferToImage2KHR", "vkCmdCopyImageToBuffer2KHR", "vkCmdBlitImage2KHR",
             "vkCmdResolveImage2KHR"
@@ -3016,7 +3046,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            470, 471
+            472, 473
         },
             "vkCmdCopyMemoryIndirectKHR", "vkCmdCopyMemoryToImageIndirectKHR"
         ) || reportMissing("VK", "VK_KHR_copy_memory_indirect");
@@ -3028,7 +3058,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            472, 473, 474, 475
+            474, 475, 476, 477
         },
             "vkCreateRenderPass2KHR", "vkCmdBeginRenderPass2KHR", "vkCmdNextSubpass2KHR", "vkCmdEndRenderPass2KHR"
         ) || reportMissing("VK", "VK_KHR_create_renderpass2");
@@ -3040,7 +3070,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            476, 477, 478, 479, 480
+            478, 479, 480, 481, 482
         },
             "vkCreateDeferredOperationKHR", "vkDestroyDeferredOperationKHR", "vkGetDeferredOperationMaxConcurrencyKHR", "vkGetDeferredOperationResultKHR",
             "vkDeferredOperationJoinKHR"
@@ -3055,7 +3085,7 @@ public final class VKCapabilitiesDevice {
         var flag0 = ext.contains("VK_KHR_push_descriptor") ? 0 : Integer.MIN_VALUE;
 
         var _ = checkFunctions(provider, caps, new int[] {
-            481, 482, 483, flag0 + 484
+            483, 484, 485, flag0 + 486
         },
             "vkCreateDescriptorUpdateTemplateKHR", "vkDestroyDescriptorUpdateTemplateKHR", "vkUpdateDescriptorSetWithTemplateKHR",
             "vkCmdPushDescriptorSetWithTemplateKHR"
@@ -3076,8 +3106,8 @@ public final class VKCapabilitiesDevice {
         var flag10 = ext.contains("VK_KHR_acceleration_structure") ? 0 : Integer.MIN_VALUE;
 
         var _ = checkFunctions(provider, caps, new int[] {
-            485, 486, 487, 488, 489, 490, 491, 492, 493, 494, 495, flag0 + 496, flag0 + 497, flag2 + 498, flag3 + 499, flag3 + 500, flag3 + 501, flag3 + 502,
-            flag7 + 503, flag8 + 504, flag9 + 505, flag10 + 506
+            487, 488, 489, 490, 491, 492, 493, 494, 495, 496, 497, flag0 + 498, flag0 + 499, flag2 + 500, flag3 + 501, flag3 + 502, flag3 + 503, flag3 + 504,
+            flag7 + 505, flag8 + 506, flag9 + 507, flag10 + 508
         },
             "vkCmdBindIndexBuffer3KHR", "vkCmdBindVertexBuffers3KHR", "vkCmdDrawIndirect2KHR", "vkCmdDrawIndexedIndirect2KHR", "vkCmdDispatchIndirect2KHR",
             "vkCmdCopyMemoryKHR", "vkCmdCopyMemoryToImageKHR", "vkCmdCopyImageToMemoryKHR", "vkCmdUpdateMemoryKHR", "vkCmdFillMemoryKHR",
@@ -3093,7 +3123,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            507, 508
+            509, 510
         },
             "vkGetDeviceFaultReportsKHR", "vkGetDeviceFaultDebugInfoKHR"
         ) || reportMissing("VK", "VK_KHR_device_fault");
@@ -3108,7 +3138,7 @@ public final class VKCapabilitiesDevice {
         var flag2 = ext.contains("VK_KHR_swapchain") ? 0 : Integer.MIN_VALUE;
 
         var _ = checkFunctions(provider, caps, new int[] {
-            509, 510, 511, flag0 + 512, flag0 + 513, flag2 + 514
+            511, 512, 513, flag0 + 514, flag0 + 515, flag2 + 516
         },
             "vkGetDeviceGroupPeerMemoryFeaturesKHR", "vkCmdSetDeviceMaskKHR", "vkCmdDispatchBaseKHR", "vkGetDeviceGroupPresentCapabilitiesKHR",
             "vkGetDeviceGroupSurfacePresentModesKHR", "vkAcquireNextImage2KHR"
@@ -3121,7 +3151,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            515
+            517
         },
             "vkCreateSharedSwapchainsKHR"
         ) || reportMissing("VK", "VK_KHR_display_swapchain");
@@ -3133,7 +3163,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            516, 517
+            518, 519
         },
             "vkCmdDrawIndirectCountKHR", "vkCmdDrawIndexedIndirectCountKHR"
         ) || reportMissing("VK", "VK_KHR_draw_indirect_count");
@@ -3145,7 +3175,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            518, 519
+            520, 521
         },
             "vkCmdBeginRenderingKHR", "vkCmdEndRenderingKHR"
         ) || reportMissing("VK", "VK_KHR_dynamic_rendering");
@@ -3157,7 +3187,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            520, 521
+            522, 523
         },
             "vkCmdSetRenderingAttachmentLocationsKHR", "vkCmdSetRenderingInputAttachmentIndicesKHR"
         ) || reportMissing("VK", "VK_KHR_dynamic_rendering_local_read");
@@ -3169,7 +3199,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            522, 523
+            524, 525
         },
             "vkImportFenceFdKHR", "vkGetFenceFdKHR"
         ) || reportMissing("VK", "VK_KHR_external_fence_fd");
@@ -3181,7 +3211,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            524, 525
+            526, 527
         },
             "vkImportFenceWin32HandleKHR", "vkGetFenceWin32HandleKHR"
         ) || reportMissing("VK", "VK_KHR_external_fence_win32");
@@ -3193,7 +3223,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            526, 527
+            528, 529
         },
             "vkGetMemoryFdKHR", "vkGetMemoryFdPropertiesKHR"
         ) || reportMissing("VK", "VK_KHR_external_memory_fd");
@@ -3205,7 +3235,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            528, 529
+            530, 531
         },
             "vkGetMemoryWin32HandleKHR", "vkGetMemoryWin32HandlePropertiesKHR"
         ) || reportMissing("VK", "VK_KHR_external_memory_win32");
@@ -3217,7 +3247,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            530, 531
+            532, 533
         },
             "vkImportSemaphoreFdKHR", "vkGetSemaphoreFdKHR"
         ) || reportMissing("VK", "VK_KHR_external_semaphore_fd");
@@ -3229,7 +3259,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            532, 533
+            534, 535
         },
             "vkImportSemaphoreWin32HandleKHR", "vkGetSemaphoreWin32HandleKHR"
         ) || reportMissing("VK", "VK_KHR_external_semaphore_win32");
@@ -3241,7 +3271,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            534
+            536
         },
             "vkCmdSetFragmentShadingRateKHR"
         ) || reportMissing("VK", "VK_KHR_fragment_shading_rate");
@@ -3253,7 +3283,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            535, 536, 537
+            537, 538, 539
         },
             "vkGetImageMemoryRequirements2KHR", "vkGetBufferMemoryRequirements2KHR", "vkGetImageSparseMemoryRequirements2KHR"
         ) || reportMissing("VK", "VK_KHR_get_memory_requirements2");
@@ -3265,7 +3295,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            538
+            540
         },
             "vkCmdSetLineStippleKHR"
         ) || reportMissing("VK", "VK_KHR_line_rasterization");
@@ -3277,7 +3307,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            539
+            541
         },
             "vkTrimCommandPoolKHR"
         ) || reportMissing("VK", "VK_KHR_maintenance1");
@@ -3289,7 +3319,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            540
+            542
         },
             "vkCmdEndRendering2KHR"
         ) || reportMissing("VK", "VK_KHR_maintenance10");
@@ -3301,7 +3331,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            541
+            543
         },
             "vkGetDescriptorSetLayoutSupportKHR"
         ) || reportMissing("VK", "VK_KHR_maintenance3");
@@ -3313,7 +3343,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            542, 543, 544
+            544, 545, 546
         },
             "vkGetDeviceBufferMemoryRequirementsKHR", "vkGetDeviceImageMemoryRequirementsKHR", "vkGetDeviceImageSparseMemoryRequirementsKHR"
         ) || reportMissing("VK", "VK_KHR_maintenance4");
@@ -3325,7 +3355,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            545, 546, 547, 548
+            547, 548, 549, 550
         },
             "vkCmdBindIndexBuffer2KHR", "vkGetRenderingAreaGranularityKHR", "vkGetDeviceImageSubresourceLayoutKHR", "vkGetImageSubresourceLayout2KHR"
         ) || reportMissing("VK", "VK_KHR_maintenance5");
@@ -3340,7 +3370,7 @@ public final class VKCapabilitiesDevice {
         var flag2 = ext.contains("VK_EXT_descriptor_buffer") ? 0 : Integer.MIN_VALUE;
 
         var _ = checkFunctions(provider, caps, new int[] {
-            549, 550, flag0 + 551, flag0 + 552, flag2 + 553, flag2 + 554
+            551, 552, flag0 + 553, flag0 + 554, flag2 + 555, flag2 + 556
         },
             "vkCmdBindDescriptorSets2KHR", "vkCmdPushConstants2KHR", "vkCmdPushDescriptorSet2KHR", "vkCmdPushDescriptorSetWithTemplate2KHR",
             "vkCmdSetDescriptorBufferOffsets2EXT", "vkCmdBindDescriptorBufferEmbeddedSamplers2EXT"
@@ -3353,7 +3383,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            555, 556
+            557, 558
         },
             "vkMapMemory2KHR", "vkUnmapMemory2KHR"
         ) || reportMissing("VK", "VK_KHR_map_memory2");
@@ -3365,7 +3395,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            557, 558
+            559, 560
         },
             "vkAcquireProfilingLockKHR", "vkReleaseProfilingLockKHR"
         ) || reportMissing("VK", "VK_KHR_performance_query");
@@ -3377,7 +3407,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            559, 560, 561, 562, 563
+            561, 562, 563, 564, 565
         },
             "vkCreatePipelineBinariesKHR", "vkDestroyPipelineBinaryKHR", "vkGetPipelineKeyKHR", "vkGetPipelineBinaryDataKHR",
             "vkReleaseCapturedPipelineDataKHR"
@@ -3390,7 +3420,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            564, 565, 566
+            566, 567, 568
         },
             "vkGetPipelineExecutablePropertiesKHR", "vkGetPipelineExecutableStatisticsKHR", "vkGetPipelineExecutableInternalRepresentationsKHR"
         ) || reportMissing("VK", "VK_KHR_pipeline_executable_properties");
@@ -3402,7 +3432,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            567
+            569
         },
             "vkWaitForPresentKHR"
         ) || reportMissing("VK", "VK_KHR_present_wait");
@@ -3414,7 +3444,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            568
+            570
         },
             "vkWaitForPresent2KHR"
         ) || reportMissing("VK", "VK_KHR_present_wait2");
@@ -3428,7 +3458,7 @@ public final class VKCapabilitiesDevice {
         var flag0 = ext.contains("Vulkan11") || ext.contains("VK_KHR_descriptor_update_template") ? 0 : Integer.MIN_VALUE;
 
         var _ = checkFunctions(provider, caps, new int[] {
-            569, flag0 + 484
+            571, flag0 + 486
         },
             "vkCmdPushDescriptorSetKHR", "vkCmdPushDescriptorSetWithTemplateKHR"
         ) || reportMissing("VK", "VK_KHR_push_descriptor");
@@ -3442,7 +3472,7 @@ public final class VKCapabilitiesDevice {
         var flag0 = ext.contains("VK_KHR_ray_tracing_pipeline") ? 0 : Integer.MIN_VALUE;
 
         var _ = checkFunctions(provider, caps, new int[] {
-            flag0 + 570
+            flag0 + 572
         },
             "vkCmdTraceRaysIndirect2KHR"
         ) || reportMissing("VK", "VK_KHR_ray_tracing_maintenance1");
@@ -3454,7 +3484,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            571, 572, 573, 574, 575, 576, 577
+            573, 574, 575, 576, 577, 578, 579
         },
             "vkCmdTraceRaysKHR", "vkCreateRayTracingPipelinesKHR", "vkGetRayTracingShaderGroupHandlesKHR", "vkGetRayTracingCaptureReplayShaderGroupHandlesKHR",
             "vkCmdTraceRaysIndirectKHR", "vkGetRayTracingShaderGroupStackSizeKHR", "vkCmdSetRayTracingPipelineStackSizeKHR"
@@ -3467,7 +3497,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            578, 579
+            580, 581
         },
             "vkCreateSamplerYcbcrConversionKHR", "vkDestroySamplerYcbcrConversionKHR"
         ) || reportMissing("VK", "VK_KHR_sampler_ycbcr_conversion");
@@ -3479,7 +3509,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            580
+            582
         },
             "vkGetSwapchainStatusKHR"
         ) || reportMissing("VK", "VK_KHR_shared_presentable_image");
@@ -3493,7 +3523,7 @@ public final class VKCapabilitiesDevice {
         var flag0 = ext.contains("Vulkan11") ? 0 : Integer.MIN_VALUE;
 
         var _ = checkFunctions(provider, caps, new int[] {
-            581, 582, 583, 584, 585, flag0 + 512, flag0 + 513, flag0 + 514
+            583, 584, 585, 586, 587, flag0 + 514, flag0 + 515, flag0 + 516
         },
             "vkCreateSwapchainKHR", "vkDestroySwapchainKHR", "vkGetSwapchainImagesKHR", "vkAcquireNextImageKHR", "vkQueuePresentKHR",
             "vkGetDeviceGroupPresentCapabilitiesKHR", "vkGetDeviceGroupSurfacePresentModesKHR", "vkAcquireNextImage2KHR"
@@ -3506,7 +3536,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            586
+            588
         },
             "vkReleaseSwapchainImagesKHR"
         ) || reportMissing("VK", "VK_KHR_swapchain_maintenance1");
@@ -3518,7 +3548,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            587, 588, 589, 590, 591, 592
+            589, 590, 591, 592, 593, 594
         },
             "vkCmdSetEvent2KHR", "vkCmdResetEvent2KHR", "vkCmdWaitEvents2KHR", "vkCmdPipelineBarrier2KHR", "vkCmdWriteTimestamp2KHR", "vkQueueSubmit2KHR"
         ) || reportMissing("VK", "VK_KHR_synchronization2");
@@ -3530,7 +3560,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            593, 594, 595
+            595, 596, 597
         },
             "vkGetSemaphoreCounterValueKHR", "vkWaitSemaphoresKHR", "vkSignalSemaphoreKHR"
         ) || reportMissing("VK", "VK_KHR_timeline_semaphore");
@@ -3542,7 +3572,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            596
+            598
         },
             "vkCmdDecodeVideoKHR"
         ) || reportMissing("VK", "VK_KHR_video_decode_queue");
@@ -3554,7 +3584,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            597, 598
+            599, 600
         },
             "vkGetEncodedVideoSessionParametersKHR", "vkCmdEncodeVideoKHR"
         ) || reportMissing("VK", "VK_KHR_video_encode_queue");
@@ -3566,7 +3596,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            599, 600, 601, 602, 603, 604, 605, 606, 607, 608
+            601, 602, 603, 604, 605, 606, 607, 608, 609, 610
         },
             "vkCreateVideoSessionKHR", "vkDestroyVideoSessionKHR", "vkGetVideoSessionMemoryRequirementsKHR", "vkBindVideoSessionMemoryKHR",
             "vkCreateVideoSessionParametersKHR", "vkUpdateVideoSessionParametersKHR", "vkDestroyVideoSessionParametersKHR", "vkCmdBeginVideoCodingKHR",
@@ -3580,7 +3610,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            609
+            611
         },
             "vkCmdSetViewportWScalingNV"
         ) || reportMissing("VK", "VK_NV_clip_space_w_scaling");
@@ -3592,7 +3622,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            610, 611
+            612, 613
         },
             "vkGetClusterAccelerationStructureBuildSizesNV", "vkCmdBuildClusterAccelerationStructureIndirectNV"
         ) || reportMissing("VK", "VK_NV_cluster_acceleration_structure");
@@ -3604,7 +3634,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            612
+            614
         },
             "vkCmdSetComputeOccupancyPriorityNV"
         ) || reportMissing("VK", "VK_NV_compute_occupancy_priority");
@@ -3616,7 +3646,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            613, 614
+            615, 616
         },
             "vkConvertCooperativeVectorMatrixNV", "vkCmdConvertCooperativeVectorMatrixNV"
         ) || reportMissing("VK", "VK_NV_cooperative_vector");
@@ -3628,7 +3658,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            615, 616
+            617, 618
         },
             "vkCmdCopyMemoryIndirectNV", "vkCmdCopyMemoryToImageIndirectNV"
         ) || reportMissing("VK", "VK_NV_copy_memory_indirect");
@@ -3640,7 +3670,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            617, 618, 619, 620, 621, 622
+            619, 620, 621, 622, 623, 624
         },
             "vkCreateCudaModuleNV", "vkGetCudaModuleCacheNV", "vkCreateCudaFunctionNV", "vkDestroyCudaModuleNV", "vkDestroyCudaFunctionNV",
             "vkCmdCudaLaunchKernelNV"
@@ -3655,7 +3685,7 @@ public final class VKCapabilitiesDevice {
         var flag0 = ext.contains("Vulkan13") || ext.contains("VK_KHR_synchronization2") ? 0 : Integer.MIN_VALUE;
 
         var _ = checkFunctions(provider, caps, new int[] {
-            623, 624, flag0 + 625
+            625, 626, flag0 + 627
         },
             "vkCmdSetCheckpointNV", "vkGetQueueCheckpointDataNV", "vkGetQueueCheckpointData2NV"
         ) || reportMissing("VK", "VK_NV_device_diagnostic_checkpoints");
@@ -3667,7 +3697,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            626, 627, 628, 629, 630, 631
+            628, 629, 630, 631, 632, 633
         },
             "vkGetGeneratedCommandsMemoryRequirementsNV", "vkCmdPreprocessGeneratedCommandsNV", "vkCmdExecuteGeneratedCommandsNV",
             "vkCmdBindPipelineShaderGroupNV", "vkCreateIndirectCommandsLayoutNV", "vkDestroyIndirectCommandsLayoutNV"
@@ -3680,7 +3710,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            632, 633, 634
+            634, 635, 636
         },
             "vkGetPipelineIndirectMemoryRequirementsNV", "vkCmdUpdatePipelineIndirectBufferNV", "vkGetPipelineIndirectDeviceAddressNV"
         ) || reportMissing("VK", "VK_NV_device_generated_commands_compute");
@@ -3692,7 +3722,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            635, 636, 637
+            637, 638, 639
         },
             "vkCreateExternalComputeQueueNV", "vkDestroyExternalComputeQueueNV", "vkGetExternalComputeQueueDataNV"
         ) || reportMissing("VK", "VK_NV_external_compute_queue");
@@ -3704,7 +3734,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            638
+            640
         },
             "vkGetMemoryRemoteAddressNV"
         ) || reportMissing("VK", "VK_NV_external_memory_rdma");
@@ -3716,7 +3746,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            639
+            641
         },
             "vkGetMemoryWin32HandleNV"
         ) || reportMissing("VK", "VK_NV_external_memory_win32");
@@ -3728,10 +3758,22 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            640
+            642
         },
             "vkCmdSetFragmentShadingRateEnumNV"
         ) || reportMissing("VK", "VK_NV_fragment_shading_rate_enums");
+    }
+
+    private static void check_NV_internal_handle(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
+        if (!ext.contains("VK_NV_internal_handle")) {
+            return;
+        }
+
+        var _ = checkFunctions(provider, caps, new int[] {
+            643, 644, 645
+        },
+            "vkGetDeviceInternalHandleNV", "vkGetQueueInternalHandleNV", "vkGetCommandBufferInternalHandleNV"
+        ) || reportMissing("VK", "VK_NV_internal_handle");
     }
 
     private static void check_NV_low_latency(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
@@ -3740,7 +3782,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            641, 642, 643, 644, 645, 646, 647
+            646, 647, 648, 649, 650, 651, 652
         },
             "vkSetLatencySleepModeLegacyNV", "vkLatencySleepLegacyNV", "vkSetLatencyMarkerLegacyNV", "vkGetLatencyTimingsLegacyNV",
             "vkQueueNotifyOutOfBandLegacyNV", "vkGetSleepStatusLegacyNV", "vkShutdownLatencyDeviceLegacyNV"
@@ -3753,7 +3795,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            648, 649, 650, 651, 652
+            653, 654, 655, 656, 657
         },
             "vkSetLatencySleepModeNV", "vkLatencySleepNV", "vkSetLatencyMarkerNV", "vkGetLatencyTimingsNV", "vkQueueNotifyOutOfBandNV"
         ) || reportMissing("VK", "VK_NV_low_latency2");
@@ -3765,7 +3807,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            653, 654
+            658, 659
         },
             "vkCmdDecompressMemoryNV", "vkCmdDecompressMemoryIndirectCountNV"
         ) || reportMissing("VK", "VK_NV_memory_decompression");
@@ -3779,7 +3821,7 @@ public final class VKCapabilitiesDevice {
         var flag0 = ext.contains("Vulkan12") || ext.contains("VK_KHR_draw_indirect_count") || ext.contains("VK_AMD_draw_indirect_count") ? 0 : Integer.MIN_VALUE;
 
         var _ = checkFunctions(provider, caps, new int[] {
-            655, 656, flag0 + 657
+            660, 661, flag0 + 662
         },
             "vkCmdDrawMeshTasksNV", "vkCmdDrawMeshTasksIndirectNV", "vkCmdDrawMeshTasksIndirectCountNV"
         ) || reportMissing("VK", "VK_NV_mesh_shader");
@@ -3791,7 +3833,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            658, 659, 660, 661
+            663, 664, 665, 666
         },
             "vkCreateOpticalFlowSessionNV", "vkDestroyOpticalFlowSessionNV", "vkBindOpticalFlowSessionImageNV", "vkCmdOpticalFlowExecuteNV"
         ) || reportMissing("VK", "VK_NV_optical_flow");
@@ -3803,7 +3845,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            662, 663
+            667, 668
         },
             "vkGetPartitionedAccelerationStructuresBuildSizesNV", "vkCmdBuildPartitionedAccelerationStructuresNV"
         ) || reportMissing("VK", "VK_NV_partitioned_acceleration_structure");
@@ -3815,7 +3857,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            664, 665, 666, 667, 668, 669, 670, 671, 672, 673, 674, 675
+            669, 670, 671, 672, 673, 674, 675, 676, 677, 678, 679, 680
         },
             "vkCreateAccelerationStructureNV", "vkDestroyAccelerationStructureNV", "vkGetAccelerationStructureMemoryRequirementsNV",
             "vkBindAccelerationStructureMemoryNV", "vkCmdBuildAccelerationStructureNV", "vkCmdCopyAccelerationStructureNV", "vkCmdTraceRaysNV",
@@ -3830,7 +3872,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            676, 677
+            681, 682
         },
             "vkCmdSetExclusiveScissorEnableNV", "vkCmdSetExclusiveScissorNV"
         ) || reportMissing("VK", "VK_NV_scissor_exclusive");
@@ -3842,7 +3884,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            678, 679, 680
+            683, 684, 685
         },
             "vkCmdBindShadingRateImageNV", "vkCmdSetViewportShadingRatePaletteNV", "vkCmdSetCoarseSampleOrderNV"
         ) || reportMissing("VK", "VK_NV_shading_rate_image");
@@ -3854,7 +3896,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            681, 682, 683, 684, 685
+            686, 687, 688, 689, 690
         },
             "vkCreateCuModuleNVX", "vkCreateCuFunctionNVX", "vkDestroyCuModuleNVX", "vkDestroyCuFunctionNVX", "vkCmdCuLaunchKernelNVX"
         ) || reportMissing("VK", "VK_NVX_binary_import");
@@ -3866,7 +3908,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            686, 687, 688, 689
+            691, 692, 693, 694
         },
             "vkGetImageViewHandleNVX", "vkGetImageViewHandle64NVX", "vkGetImageViewAddressNVX", "vkGetDeviceCombinedImageSamplerIndexNVX"
         ) || reportMissing("VK", "VK_NVX_image_view_handle");
@@ -3878,7 +3920,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            690
+            695
         },
             "vkQueueSetPerfHintQCOM"
         ) || reportMissing("VK", "VK_QCOM_queue_perf_hint");
@@ -3890,7 +3932,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            691
+            696
         },
             "vkCmdBindTileMemoryQCOM"
         ) || reportMissing("VK", "VK_QCOM_tile_memory_heap");
@@ -3902,7 +3944,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            692, 693
+            697, 698
         },
             "vkGetFramebufferTilePropertiesQCOM", "vkGetDynamicRenderingTilePropertiesQCOM"
         ) || reportMissing("VK", "VK_QCOM_tile_properties");
@@ -3914,7 +3956,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            694, 695, 696
+            699, 700, 701
         },
             "vkCmdDispatchTileQCOM", "vkCmdBeginPerTileExecutionQCOM", "vkCmdEndPerTileExecutionQCOM"
         ) || reportMissing("VK", "VK_QCOM_tile_shading");
@@ -3926,7 +3968,7 @@ public final class VKCapabilitiesDevice {
         }
 
         var _ = checkFunctions(provider, caps, new int[] {
-            697, 698
+            702, 703
         },
             "vkGetDescriptorSetLayoutHostMappingInfoVALVE", "vkGetDescriptorSetHostMappingVALVE"
         ) || reportMissing("VK", "VK_VALVE_descriptor_set_host_mapping");

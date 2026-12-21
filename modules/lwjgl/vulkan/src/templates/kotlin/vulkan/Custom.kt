@@ -58,7 +58,7 @@ fun templateCustomization() {
         )
 
         ints(
-            "HEADER_VERSION".."361"
+            "HEADER_VERSION".."372"
         )
 
         longs(

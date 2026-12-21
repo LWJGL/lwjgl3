@@ -93,6 +93,8 @@ public class VkMemoryAllocateInfo extends Struct<VkMemoryAllocateInfo> implement
     public VkMemoryAllocateInfo sType$Default() { return sType(VK10.VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO); }
     /** Sets the specified value to the {@code pNext} field. */
     public VkMemoryAllocateInfo pNext(@NativeType("void const *") long value) { npNext(address(), value); return this; }
+    /** Prepends the specified {@link VkBufferDeviceAddressAlignmentAllocateInfoVALVE} value to the {@code pNext} chain. */
+    public VkMemoryAllocateInfo pNext(VkBufferDeviceAddressAlignmentAllocateInfoVALVE value) { return this.pNext(value.pNext(this.pNext()).address()); }
     /** Prepends the specified {@link VkDedicatedAllocationMemoryAllocateInfoNV} value to the {@code pNext} chain. */
     public VkMemoryAllocateInfo pNext(VkDedicatedAllocationMemoryAllocateInfoNV value) { return this.pNext(value.pNext(this.pNext()).address()); }
     /** Prepends the specified {@link VkExportMemoryAllocateInfo} value to the {@code pNext} chain. */
@@ -355,6 +357,8 @@ public class VkMemoryAllocateInfo extends Struct<VkMemoryAllocateInfo> implement
         public VkMemoryAllocateInfo.Buffer sType$Default() { return sType(VK10.VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO); }
         /** Sets the specified value to the {@code pNext} field. */
         public VkMemoryAllocateInfo.Buffer pNext(@NativeType("void const *") long value) { VkMemoryAllocateInfo.npNext(address(), value); return this; }
+        /** Prepends the specified {@link VkBufferDeviceAddressAlignmentAllocateInfoVALVE} value to the {@code pNext} chain. */
+        public VkMemoryAllocateInfo.Buffer pNext(VkBufferDeviceAddressAlignmentAllocateInfoVALVE value) { return this.pNext(value.pNext(this.pNext()).address()); }
         /** Prepends the specified {@link VkDedicatedAllocationMemoryAllocateInfoNV} value to the {@code pNext} chain. */
         public VkMemoryAllocateInfo.Buffer pNext(VkDedicatedAllocationMemoryAllocateInfoNV value) { return this.pNext(value.pNext(this.pNext()).address()); }
         /** Prepends the specified {@link VkExportMemoryAllocateInfo} value to the {@code pNext} chain. */

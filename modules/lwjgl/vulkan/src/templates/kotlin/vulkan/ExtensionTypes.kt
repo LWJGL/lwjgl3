@@ -254,6 +254,7 @@ val VkPresentGravityFlagBitsKHR = "VkPresentGravityFlagBitsKHR".enum
 val VkRayTracingInvocationReorderModeNV = "VkRayTracingInvocationReorderModeNV".enum
 val VkRayTracingInvocationReorderModeEXT = "VkRayTracingInvocationReorderModeEXT".enum
 val VkComponentTypeKHR = "VkComponentTypeKHR".enum
+val VkCooperativeVectorMatrixLayoutEXT = "VkCooperativeVectorMatrixLayoutEXT".enum
 val VkCooperativeVectorMatrixLayoutNV = "VkCooperativeVectorMatrixLayoutNV".enum
 val VkLayerSettingTypeEXT = "VkLayerSettingTypeEXT".enum
 val VkLatencyMarkerNV = "VkLatencyMarkerNV".enum
@@ -322,6 +323,13 @@ val VkImageCreateFlagBits2KHR = "VkImageCreateFlagBits2KHR".enum(VkFlags64)
 val VkThrottleHintTypeSEC = "VkThrottleHintTypeSEC".enum
 val VkNeuralAcceleratorStatisticsModeARM = "VkNeuralAcceleratorStatisticsModeARM".enum
 val VkImageTilingControlEXT = "VkImageTilingControlEXT".enum
+val VkVideoEncodeDownsampledPicturesCapabilityFlagBitsNV = "VkVideoEncodeDownsampledPicturesCapabilityFlagBitsNV".enum
+val VkVideoEncodeDownsampledReferenceSourceFlagBitsNV = "VkVideoEncodeDownsampledReferenceSourceFlagBitsNV".enum
+val VkVideoEncodeDownsamplingFilterClassNV = "VkVideoEncodeDownsamplingFilterClassNV".enum
+val VkVideoEncodeDownsampleFactorFlagBitsNV = "VkVideoEncodeDownsampleFactorFlagBitsNV".enum
+val VkVideoEncodeDownsampledPictureComponentFlagBitsNV = "VkVideoEncodeDownsampledPictureComponentFlagBitsNV".enum
+val VkVideoEncodeRateLimitedQuantizationMapFlagBitsNV = "VkVideoEncodeRateLimitedQuantizationMapFlagBitsNV".enum
+val VkHdrSmpteSt209450PowerPreferenceGOOGLE = "VkHdrSmpteSt209450PowerPreferenceGOOGLE".enum
 
 // Bitmask types
 val VkSurfaceTransformFlagsKHR = typedef(VkFlags, "VkSurfaceTransformFlagsKHR")
@@ -498,6 +506,11 @@ val VkUbmSurfaceCreateFlagsSEC = typedef(VkFlags, "VkUbmSurfaceCreateFlagsSEC")
 val VkFormatFeatureFlags4KHR = typedef(VkFlags64, "VkFormatFeatureFlags4KHR")
 val VkImageUsageFlags2KHR = typedef(VkFlags64, "VkImageUsageFlags2KHR")
 val VkImageCreateFlags2KHR = typedef(VkFlags64, "VkImageCreateFlags2KHR")
+val VkVideoEncodeDownsampledPicturesCapabilityFlagsNV = typedef(VkFlags, "VkVideoEncodeDownsampledPicturesCapabilityFlagsNV")
+val VkVideoEncodeDownsampledReferenceSourceFlagsNV = typedef(VkFlags, "VkVideoEncodeDownsampledReferenceSourceFlagsNV")
+val VkVideoEncodeDownsampleFactorFlagsNV = typedef(VkFlags, "VkVideoEncodeDownsampleFactorFlagsNV")
+val VkVideoEncodeDownsampledPictureComponentFlagsNV = typedef(VkFlags, "VkVideoEncodeDownsampledPictureComponentFlagsNV")
+val VkVideoEncodeRateLimitedQuantizationMapFlagsNV = typedef(VkFlags, "VkVideoEncodeRateLimitedQuantizationMapFlagsNV")
 
 // Function pointer types
 val PFN_vkDebugReportCallbackEXT = Module.VULKAN.callback {
@@ -825,7 +838,7 @@ val VkVideoProfileListInfoKHR = struct(Module.VULKAN, "VkVideoProfileListInfoKHR
 val VkVideoCapabilitiesKHR = struct(Module.VULKAN, "VkVideoCapabilitiesKHR", mutable = false) {
     Expression("#STRUCTURE_TYPE_VIDEO_CAPABILITIES_KHR")..VkStructureType("sType").mutable()
     PointerSetter(
-        "VkVideoDecodeAV1CapabilitiesKHR", "VkVideoDecodeCapabilitiesKHR", "VkVideoDecodeH264CapabilitiesKHR", "VkVideoDecodeH265CapabilitiesKHR", "VkVideoDecodeVP9CapabilitiesKHR", "VkVideoEncodeAV1CapabilitiesKHR", "VkVideoEncodeAV1QuantizationMapCapabilitiesKHR", "VkVideoEncodeCapabilitiesKHR", "VkVideoEncodeFeedback2CapabilitiesKHR", "VkVideoEncodeH264CapabilitiesKHR", "VkVideoEncodeH264QuantizationMapCapabilitiesKHR", "VkVideoEncodeH265CapabilitiesKHR", "VkVideoEncodeH265QuantizationMapCapabilitiesKHR", "VkVideoEncodeIntraRefreshCapabilitiesKHR", "VkVideoEncodeQuantizationMapCapabilitiesKHR", "VkVideoEncodeRgbConversionCapabilitiesVALVE",
+        "VkVideoDecodeAV1CapabilitiesKHR", "VkVideoDecodeCapabilitiesKHR", "VkVideoDecodeH264CapabilitiesKHR", "VkVideoDecodeH265CapabilitiesKHR", "VkVideoDecodeVP9CapabilitiesKHR", "VkVideoEncodeAV1CapabilitiesKHR", "VkVideoEncodeAV1QuantizationMapCapabilitiesKHR", "VkVideoEncodeCapabilitiesKHR", "VkVideoEncodeDownsampledPicturesCapabilitiesNV", "VkVideoEncodeFeedback2CapabilitiesKHR", "VkVideoEncodeH264CapabilitiesKHR", "VkVideoEncodeH264QuantizationMapCapabilitiesKHR", "VkVideoEncodeH265CapabilitiesKHR", "VkVideoEncodeH265QuantizationMapCapabilitiesKHR", "VkVideoEncodeIntraRefreshCapabilitiesKHR", "VkVideoEncodeQuantizationMapCapabilitiesKHR", "VkVideoEncodeRateLimitedQuantizationMapCapabilitiesNV", "VkVideoEncodeRgbConversionCapabilitiesVALVE",
         prepend = true
     )..nullable..opaque_p("pNext").mutable()
     VkVideoCapabilityFlagsKHR("flags")
@@ -900,7 +913,7 @@ val VkBindVideoSessionMemoryInfoKHR = struct(Module.VULKAN, "VkBindVideoSessionM
 val VkVideoSessionCreateInfoKHR = struct(Module.VULKAN, "VkVideoSessionCreateInfoKHR") {
     Expression("#STRUCTURE_TYPE_VIDEO_SESSION_CREATE_INFO_KHR")..VkStructureType("sType")
     PointerSetter(
-        "VkVideoEncodeAV1SessionCreateInfoKHR", "VkVideoEncodeH264SessionCreateInfoKHR", "VkVideoEncodeH265SessionCreateInfoKHR", "VkVideoEncodeSessionIntraRefreshCreateInfoKHR", "VkVideoEncodeSessionRgbConversionCreateInfoVALVE",
+        "VkVideoEncodeAV1SessionCreateInfoKHR", "VkVideoEncodeDownsampledPicturesSessionCreateInfoNV", "VkVideoEncodeH264SessionCreateInfoKHR", "VkVideoEncodeH265SessionCreateInfoKHR", "VkVideoEncodeSessionIntraRefreshCreateInfoKHR", "VkVideoEncodeSessionRgbConversionCreateInfoVALVE",
         prepend = true
     )..nullable..opaque_const_p("pNext")
     uint32_t("queueFamilyIndex")
@@ -2223,7 +2236,7 @@ val VkXYColorEXT = struct(Module.VULKAN, "VkXYColorEXT") {
 val VkHdrMetadataEXT = struct(Module.VULKAN, "VkHdrMetadataEXT") {
     Expression("#STRUCTURE_TYPE_HDR_METADATA_EXT")..VkStructureType("sType")
     PointerSetter(
-        "VkHdrVividDynamicMetadataHUAWEI",
+        "VkHdrSmpteSt209450GOOGLE", "VkHdrVividDynamicMetadataHUAWEI",
         prepend = true
     )..nullable..opaque_const_p("pNext")
     VkXYColorEXT("displayPrimaryRed")
@@ -2524,7 +2537,7 @@ val VkPhysicalDeviceSurfaceInfo2KHR = struct(Module.VULKAN, "VkPhysicalDeviceSur
 val VkSurfaceCapabilities2KHR = struct(Module.VULKAN, "VkSurfaceCapabilities2KHR", mutable = false) {
     Expression("#STRUCTURE_TYPE_SURFACE_CAPABILITIES_2_KHR")..VkStructureType("sType").mutable()
     PointerSetter(
-        "VkDisplayNativeHdrSurfaceCapabilitiesAMD", "VkImageUsageFlags2CreateInfoKHR", "VkLatencySurfaceCapabilitiesNV", "VkPresentTimingSurfaceCapabilitiesEXT", "VkSharedPresentSurfaceCapabilities2KHR", "VkSharedPresentSurfaceCapabilitiesKHR", "VkSurfaceCapabilitiesFullScreenExclusiveEXT", "VkSurfaceCapabilitiesPresentBarrierNV", "VkSurfaceCapabilitiesPresentId2KHR", "VkSurfaceCapabilitiesPresentWait2KHR", "VkSurfacePresentModeCompatibilityEXT", "VkSurfacePresentModeCompatibilityKHR", "VkSurfacePresentScalingCapabilitiesEXT", "VkSurfacePresentScalingCapabilitiesKHR", "VkSurfaceProtectedCapabilitiesKHR", "VkSwapchainFlagsSurfaceCapabilitiesEXT",
+        "VkDisplayNativeHdrSurfaceCapabilitiesAMD", "VkImageUsageFlags2CreateInfoKHR", "VkLatencySurfaceCapabilitiesNV", "VkPresentTimingSurfaceCapabilitiesEXT", "VkSharedPresentSurfaceCapabilities2KHR", "VkSharedPresentSurfaceCapabilitiesKHR", "VkSurfaceCapabilitiesFullScreenExclusiveEXT", "VkSurfaceCapabilitiesHdrSmpteSt209450GOOGLE", "VkSurfaceCapabilitiesPresentBarrierNV", "VkSurfaceCapabilitiesPresentId2KHR", "VkSurfaceCapabilitiesPresentWait2KHR", "VkSurfacePresentModeCompatibilityEXT", "VkSurfacePresentModeCompatibilityKHR", "VkSurfacePresentScalingCapabilitiesEXT", "VkSurfacePresentScalingCapabilitiesKHR", "VkSurfaceProtectedCapabilitiesKHR", "VkSwapchainFlagsSurfaceCapabilitiesEXT",
         prepend = true
     )..nullable..opaque_p("pNext").mutable()
     VkSurfaceCapabilitiesKHR("surfaceCapabilities")
@@ -2802,9 +2815,9 @@ val VkGpaDeviceClockModeInfoAMD = struct(Module.VULKAN, "VkGpaDeviceClockModeInf
     float("engineClockRatioToPeak")
 }
 
-val VkGpaDeviceGetClockInfoAMD = struct(Module.VULKAN, "VkGpaDeviceGetClockInfoAMD") {
-    Expression("#STRUCTURE_TYPE_GPA_DEVICE_GET_CLOCK_INFO_AMD")..VkStructureType("sType")
-    nullable..opaque_p("pNext")
+val VkGpaDeviceGetClockInfoAMD = struct(Module.VULKAN, "VkGpaDeviceGetClockInfoAMD", mutable = false) {
+    Expression("#STRUCTURE_TYPE_GPA_DEVICE_GET_CLOCK_INFO_AMD")..VkStructureType("sType").mutable()
+    nullable..opaque_p("pNext").mutable()
     float("memoryClockRatioToPeak")
     float("engineClockRatioToPeak")
     uint32_t("memoryClockFrequency")
@@ -3823,32 +3836,6 @@ val VkDescriptorSetVariableDescriptorCountLayoutSupportEXT = struct(Module.VULKA
     uint32_t("maxVariableDescriptorCount")
 }
 
-val VkPhysicalDevicePortabilitySubsetFeaturesKHR = struct(Module.VULKAN, "VkPhysicalDevicePortabilitySubsetFeaturesKHR") {
-    Expression("#STRUCTURE_TYPE_PHYSICAL_DEVICE_PORTABILITY_SUBSET_FEATURES_KHR")..VkStructureType("sType")
-    nullable..opaque_p("pNext")
-    VkBool32("constantAlphaColorBlendFactors")
-    VkBool32("events")
-    VkBool32("imageViewFormatReinterpretation")
-    VkBool32("imageViewFormatSwizzle")
-    VkBool32("imageView2DOn3DImage")
-    VkBool32("multisampleArrayImage")
-    VkBool32("mutableComparisonSamplers")
-    VkBool32("pointPolygons")
-    VkBool32("samplerMipLodBias")
-    VkBool32("separateStencilMaskRef")
-    VkBool32("shaderSampleRateInterpolationFunctions")
-    VkBool32("tessellationIsolines")
-    VkBool32("tessellationPointMode")
-    VkBool32("triangleFans")
-    VkBool32("vertexAttributeAccessBeyondStride")
-}
-
-val VkPhysicalDevicePortabilitySubsetPropertiesKHR = struct(Module.VULKAN, "VkPhysicalDevicePortabilitySubsetPropertiesKHR", mutable = false) {
-    Expression("#STRUCTURE_TYPE_PHYSICAL_DEVICE_PORTABILITY_SUBSET_PROPERTIES_KHR")..VkStructureType("sType").mutable()
-    nullable..opaque_p("pNext").mutable()
-    uint32_t("minVertexInputBindingStrideAlignment")
-}
-
 val VkShadingRatePaletteNV = struct(Module.VULKAN, "VkShadingRatePaletteNV") {
     AutoSize("pShadingRatePaletteEntries")..uint32_t("shadingRatePaletteEntryCount")
     VkShadingRatePaletteEntryNV.const.p("pShadingRatePaletteEntries")
@@ -4466,9 +4453,9 @@ val VkTimelineSemaphoreSubmitInfoKHR = struct(Module.VULKAN, "VkTimelineSemaphor
     Expression("#STRUCTURE_TYPE_TIMELINE_SEMAPHORE_SUBMIT_INFO")..VkStructureType("sType")
     nullable..opaque_const_p("pNext")
     AutoSize("pWaitSemaphoreValues", optional = true)..uint32_t("waitSemaphoreValueCount")
-    nullable..uint64_t.const.p("pWaitSemaphoreValues")
+    uint64_t.const.p("pWaitSemaphoreValues")
     AutoSize("pSignalSemaphoreValues", optional = true)..uint32_t("signalSemaphoreValueCount")
-    nullable..uint64_t.const.p("pSignalSemaphoreValues")
+    uint64_t.const.p("pSignalSemaphoreValues")
 }
 
 val VkSemaphoreWaitInfoKHR = struct(Module.VULKAN, "VkSemaphoreWaitInfoKHR", alias = VkSemaphoreWaitInfo) {
@@ -4680,7 +4667,7 @@ val VkMetalSurfaceCreateInfoEXT = struct(Module.VULKAN, "VkMetalSurfaceCreateInf
     Expression("#STRUCTURE_TYPE_METAL_SURFACE_CREATE_INFO_EXT")..VkStructureType("sType")
     nullable..opaque_const_p("pNext")
     VkMetalSurfaceCreateFlagsEXT("flags")
-    nullable..CAMetalLayer.const.p("pLayer")
+    nullable..CAMetalLayer.p("pLayer")
 }
 
 val VkPhysicalDeviceFragmentDensityMapFeaturesEXT = struct(Module.VULKAN, "VkPhysicalDeviceFragmentDensityMapFeaturesEXT") {
@@ -5844,7 +5831,7 @@ val VkPhysicalDevicePipelineCreationCacheControlFeaturesEXT = struct(Module.VULK
 val VkVideoEncodeInfoKHR = struct(Module.VULKAN, "VkVideoEncodeInfoKHR") {
     Expression("#STRUCTURE_TYPE_VIDEO_ENCODE_INFO_KHR")..VkStructureType("sType")
     PointerSetter(
-        "VkVideoEncodeAV1PictureInfoKHR", "VkVideoEncodeH264PictureInfoKHR", "VkVideoEncodeH265PictureInfoKHR", "VkVideoEncodeIntraRefreshInfoKHR", "VkVideoEncodeQuantizationMapInfoKHR", "VkVideoInlineQueryInfoKHR",
+        "VkVideoEncodeAV1PictureInfoKHR", "VkVideoEncodeDownsampledPicturesInfoNV", "VkVideoEncodeH264PictureInfoKHR", "VkVideoEncodeH265PictureInfoKHR", "VkVideoEncodeIntraRefreshInfoKHR", "VkVideoEncodeQuantizationMapInfoKHR", "VkVideoEncodeRateLimitedQuantizationMapInfoNV", "VkVideoInlineQueryInfoKHR",
         prepend = true
     )..nullable..opaque_const_p("pNext")
     VkVideoEncodeFlagsKHR("flags")
@@ -5917,7 +5904,7 @@ val VkPhysicalDeviceVideoEncodeQualityLevelInfoKHR = struct(Module.VULKAN, "VkPh
 val VkVideoEncodeQualityLevelPropertiesKHR = struct(Module.VULKAN, "VkVideoEncodeQualityLevelPropertiesKHR", mutable = false) {
     Expression("#STRUCTURE_TYPE_VIDEO_ENCODE_QUALITY_LEVEL_PROPERTIES_KHR")..VkStructureType("sType").mutable()
     PointerSetter(
-        "VkVideoEncodeAV1QualityLevelPropertiesKHR", "VkVideoEncodeH264QualityLevelPropertiesKHR", "VkVideoEncodeH265QualityLevelPropertiesKHR",
+        "VkVideoEncodeAV1QualityLevelPropertiesKHR", "VkVideoEncodeH264QualityLevelPropertiesKHR", "VkVideoEncodeH265QualityLevelPropertiesKHR", "VkVideoEncodeQualityLevelDownsampledPicturesPropertiesNV",
         prepend = true
     )..nullable..opaque_p("pNext").mutable()
     VkVideoEncodeRateControlModeFlagBitsKHR("preferredRateControlMode")
@@ -6469,7 +6456,10 @@ val VkCopyDeviceMemoryImageInfoKHR = struct(Module.VULKAN, "VkCopyDeviceMemoryIm
 
 val VkMemoryRangeBarrierKHR = struct(Module.VULKAN, "VkMemoryRangeBarrierKHR") {
     Expression("#STRUCTURE_TYPE_MEMORY_RANGE_BARRIER_KHR")..VkStructureType("sType")
-    nullable..opaque_const_p("pNext")
+    PointerSetter(
+        "VkMemoryBarrierAccessFlags3KHR",
+        prepend = true
+    )..nullable..opaque_const_p("pNext")
     VkPipelineStageFlags2("srcStageMask")
     VkAccessFlags2("srcAccessMask")
     VkPipelineStageFlags2("dstStageMask")
@@ -6482,10 +6472,7 @@ val VkMemoryRangeBarrierKHR = struct(Module.VULKAN, "VkMemoryRangeBarrierKHR") {
 
 val VkMemoryRangeBarriersInfoKHR = struct(Module.VULKAN, "VkMemoryRangeBarriersInfoKHR") {
     Expression("#STRUCTURE_TYPE_MEMORY_RANGE_BARRIERS_INFO_KHR")..VkStructureType("sType")
-    PointerSetter(
-        "VkMemoryBarrierAccessFlags3KHR",
-        prepend = true
-    )..nullable..opaque_const_p("pNext")
+    nullable..opaque_const_p("pNext")
     AutoSize("pMemoryRangeBarriers", optional = true)..uint32_t("memoryRangeBarrierCount")
     VkMemoryRangeBarrierKHR.const.p("pMemoryRangeBarriers")
 }
@@ -7887,6 +7874,26 @@ val VkPhysicalDeviceLinearColorAttachmentFeaturesNV = struct(Module.VULKAN, "VkP
     VkBool32("linearColorAttachment")
 }
 
+val VkPhysicalDeviceApplicationDriverStateFeaturesNV = struct(Module.VULKAN, "VkPhysicalDeviceApplicationDriverStateFeaturesNV") {
+    Expression("#STRUCTURE_TYPE_PHYSICAL_DEVICE_APPLICATION_DRIVER_STATE_FEATURES_NV")..VkStructureType("sType")
+    nullable..opaque_p("pNext")
+    VkBool32("applicationDriverState")
+}
+
+val VkPhysicalDeviceApplicationDriverStatePropertiesNV = struct(Module.VULKAN, "VkPhysicalDeviceApplicationDriverStatePropertiesNV", mutable = false) {
+    javaImport("static org.lwjgl.vulkan.VK10.*")
+    Expression("#STRUCTURE_TYPE_PHYSICAL_DEVICE_APPLICATION_DRIVER_STATE_PROPERTIES_NV")..VkStructureType("sType").mutable()
+    nullable..opaque_p("pNext").mutable()
+    uint8_t("driverStateCompatUUID")["VK_UUID_SIZE"]
+}
+
+val VkApplicationDriverStateRestoreInfoNV = struct(Module.VULKAN, "VkApplicationDriverStateRestoreInfoNV") {
+    Expression("#STRUCTURE_TYPE_APPLICATION_DRIVER_STATE_RESTORE_INFO_NV")..VkStructureType("sType")
+    nullable..opaque_const_p("pNext")
+    AutoSize("pRestoreData", optional = true)..size_t("restoreDataSize")
+    nullable..void.const.p("pRestoreData")
+}
+
 val VkPhysicalDeviceShaderMaximalReconvergenceFeaturesKHR = struct(Module.VULKAN, "VkPhysicalDeviceShaderMaximalReconvergenceFeaturesKHR") {
     Expression("#STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_MAXIMAL_RECONVERGENCE_FEATURES_KHR")..VkStructureType("sType")
     nullable..opaque_p("pNext")
@@ -8551,7 +8558,7 @@ val VkShaderCreateInfoEXT = struct(Module.VULKAN, "VkShaderCreateInfoEXT") {
     AutoSize("pSetLayouts", optional = true)..uint32_t("setLayoutCount")
     nullable..VkDescriptorSetLayout.const.p("pSetLayouts")
     AutoSize("pPushConstantRanges", optional = true)..uint32_t("pushConstantRangeCount")
-    nullable..VkPushConstantRange.const.p("pPushConstantRanges")
+    VkPushConstantRange.const.p("pPushConstantRanges")
     nullable..VkSpecializationInfo.const.p("pSpecializationInfo")
 }
 
@@ -8592,7 +8599,7 @@ val VkPipelineBinaryKeyKHR = struct(Module.VULKAN, "VkPipelineBinaryKeyKHR") {
     javaImport("static org.lwjgl.vulkan.KHRPipelineBinary.*")
     Expression("#STRUCTURE_TYPE_PIPELINE_BINARY_KEY_KHR")..VkStructureType("sType")
     nullable..opaque_p("pNext")
-    uint32_t("keySize")
+    AutoSize("key")..uint32_t("keySize")
     uint8_t("key")["VK_MAX_PIPELINE_BINARY_KEY_SIZE_KHR"]
 }
 
@@ -8609,7 +8616,10 @@ val VkPipelineBinaryKeysAndDataKHR = struct(Module.VULKAN, "VkPipelineBinaryKeys
 
 val VkPipelineCreateInfoKHR = struct(Module.VULKAN, "VkPipelineCreateInfoKHR") {
     Expression("#STRUCTURE_TYPE_PIPELINE_CREATE_INFO_KHR")..VkStructureType("sType")
-    nullable..opaque_p("pNext")
+    PointerSetter(
+        "VkComputePipelineCreateInfo", "VkExecutionGraphPipelineCreateInfoAMDX", "VkGraphicsPipelineCreateInfo", "VkRayTracingPipelineCreateInfoKHR",
+        prepend = true
+    )..nullable..opaque_p("pNext")
 }
 
 val VkPipelineBinaryCreateInfoKHR = struct(Module.VULKAN, "VkPipelineBinaryCreateInfoKHR") {
@@ -8749,8 +8759,9 @@ val VkPhysicalDeviceRayTracingInvocationReorderFeaturesNV = struct(Module.VULKAN
     VkBool32("rayTracingInvocationReorder")
 }
 
-val VkPhysicalDeviceCooperativeVectorPropertiesNV = struct(Module.VULKAN, "VkPhysicalDeviceCooperativeVectorPropertiesNV", mutable = false) {
-    Expression("#STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_NV")..VkStructureType("sType").mutable()
+val _VkPhysicalDeviceCooperativeVectorPropertiesEXT = struct(Module.VULKAN, "VkPhysicalDeviceCooperativeVectorPropertiesEXT")
+val VkPhysicalDeviceCooperativeVectorPropertiesNV = struct(Module.VULKAN, "VkPhysicalDeviceCooperativeVectorPropertiesNV", mutable = false, alias = _VkPhysicalDeviceCooperativeVectorPropertiesEXT) {
+    Expression("#STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_EXT")..VkStructureType("sType").mutable()
     nullable..opaque_p("pNext").mutable()
     VkShaderStageFlags("cooperativeVectorSupportedStages")
     VkBool32("cooperativeVectorTrainingFloat16Accumulation")
@@ -8765,8 +8776,9 @@ val VkPhysicalDeviceCooperativeVectorFeaturesNV = struct(Module.VULKAN, "VkPhysi
     VkBool32("cooperativeVectorTraining")
 }
 
-val VkCooperativeVectorPropertiesNV = struct(Module.VULKAN, "VkCooperativeVectorPropertiesNV") {
-    Expression("#STRUCTURE_TYPE_COOPERATIVE_VECTOR_PROPERTIES_NV")..VkStructureType("sType")
+val _VkCooperativeVectorPropertiesEXT = struct(Module.VULKAN, "VkCooperativeVectorPropertiesEXT")
+val VkCooperativeVectorPropertiesNV = struct(Module.VULKAN, "VkCooperativeVectorPropertiesNV", alias = _VkCooperativeVectorPropertiesEXT) {
+    Expression("#STRUCTURE_TYPE_COOPERATIVE_VECTOR_PROPERTIES_EXT")..VkStructureType("sType")
     nullable..opaque_p("pNext")
     VkComponentTypeKHR("inputType")
     VkComponentTypeKHR("inputInterpretation")
@@ -8776,8 +8788,9 @@ val VkCooperativeVectorPropertiesNV = struct(Module.VULKAN, "VkCooperativeVector
     VkBool32("transpose")
 }
 
-val VkConvertCooperativeVectorMatrixInfoNV = struct(Module.VULKAN, "VkConvertCooperativeVectorMatrixInfoNV") {
-    Expression("#STRUCTURE_TYPE_CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_NV")..VkStructureType("sType")
+val _VkConvertCooperativeVectorMatrixInfoEXT = struct(Module.VULKAN, "VkConvertCooperativeVectorMatrixInfoEXT")
+val VkConvertCooperativeVectorMatrixInfoNV = struct(Module.VULKAN, "VkConvertCooperativeVectorMatrixInfoNV", alias = _VkConvertCooperativeVectorMatrixInfoEXT) {
+    Expression("#STRUCTURE_TYPE_CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_EXT")..VkStructureType("sType")
     nullable..opaque_const_p("pNext")
     size_t("srcSize")
     VkDeviceOrHostAddressConstKHR("srcData")
@@ -8787,9 +8800,37 @@ val VkConvertCooperativeVectorMatrixInfoNV = struct(Module.VULKAN, "VkConvertCoo
     VkComponentTypeKHR("dstComponentType")
     uint32_t("numRows")
     uint32_t("numColumns")
-    VkCooperativeVectorMatrixLayoutNV("srcLayout")
+    VkCooperativeVectorMatrixLayoutEXT("srcLayout")
     size_t("srcStride")
-    VkCooperativeVectorMatrixLayoutNV("dstLayout")
+    VkCooperativeVectorMatrixLayoutEXT("dstLayout")
+    size_t("dstStride")
+}
+
+val VkCooperativeVectorPropertiesEXT = struct(Module.VULKAN, "VkCooperativeVectorPropertiesEXT") {
+    Expression("#STRUCTURE_TYPE_COOPERATIVE_VECTOR_PROPERTIES_EXT")..VkStructureType("sType")
+    nullable..opaque_p("pNext")
+    VkComponentTypeKHR("inputType")
+    VkComponentTypeKHR("inputInterpretation")
+    VkComponentTypeKHR("matrixInterpretation")
+    VkComponentTypeKHR("biasInterpretation")
+    VkComponentTypeKHR("resultType")
+    VkBool32("transpose")
+}
+
+val VkConvertCooperativeVectorMatrixInfoEXT = struct(Module.VULKAN, "VkConvertCooperativeVectorMatrixInfoEXT") {
+    Expression("#STRUCTURE_TYPE_CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_EXT")..VkStructureType("sType")
+    nullable..opaque_const_p("pNext")
+    size_t("srcSize")
+    VkDeviceOrHostAddressConstKHR("srcData")
+    nullable..size_t.p("pDstSize")
+    VkDeviceOrHostAddressKHR("dstData")
+    VkComponentTypeKHR("srcComponentType")
+    VkComponentTypeKHR("dstComponentType")
+    uint32_t("numRows")
+    uint32_t("numColumns")
+    VkCooperativeVectorMatrixLayoutEXT("srcLayout")
+    size_t("srcStride")
+    VkCooperativeVectorMatrixLayoutEXT("dstLayout")
     size_t("dstStride")
 }
 
@@ -8861,8 +8902,9 @@ val VkPhysicalDeviceShaderCoreBuiltinsPropertiesARM = struct(Module.VULKAN, "VkP
     uint32_t("shaderWarpsPerCore")
 }
 
-val VkPhysicalDevicePipelineLibraryGroupHandlesFeaturesEXT = struct(Module.VULKAN, "VkPhysicalDevicePipelineLibraryGroupHandlesFeaturesEXT") {
-    Expression("#STRUCTURE_TYPE_PHYSICAL_DEVICE_PIPELINE_LIBRARY_GROUP_HANDLES_FEATURES_EXT")..VkStructureType("sType")
+val _VkPhysicalDevicePipelineLibraryGroupHandlesFeaturesKHR = struct(Module.VULKAN, "VkPhysicalDevicePipelineLibraryGroupHandlesFeaturesKHR")
+val VkPhysicalDevicePipelineLibraryGroupHandlesFeaturesEXT = struct(Module.VULKAN, "VkPhysicalDevicePipelineLibraryGroupHandlesFeaturesEXT", alias = _VkPhysicalDevicePipelineLibraryGroupHandlesFeaturesKHR) {
+    Expression("#STRUCTURE_TYPE_PHYSICAL_DEVICE_PIPELINE_LIBRARY_GROUP_HANDLES_FEATURES_KHR")..VkStructureType("sType")
     nullable..opaque_p("pNext")
     VkBool32("pipelineLibraryGroupHandles")
 }
@@ -9123,9 +9165,9 @@ val VkPhysicalDeviceDataGraphOperationSupportARM = struct(Module.VULKAN, "VkPhys
     uint32_t("version")
 }
 
-val VkQueueFamilyDataGraphPropertiesARM = struct(Module.VULKAN, "VkQueueFamilyDataGraphPropertiesARM", mutable = false) {
-    Expression("#STRUCTURE_TYPE_QUEUE_FAMILY_DATA_GRAPH_PROPERTIES_ARM")..VkStructureType("sType").mutable()
-    nullable..opaque_p("pNext").mutable()
+val VkQueueFamilyDataGraphPropertiesARM = struct(Module.VULKAN, "VkQueueFamilyDataGraphPropertiesARM") {
+    Expression("#STRUCTURE_TYPE_QUEUE_FAMILY_DATA_GRAPH_PROPERTIES_ARM")..VkStructureType("sType")
+    nullable..opaque_p("pNext")
     VkPhysicalDeviceDataGraphProcessingEngineARM("engine")
     VkPhysicalDeviceDataGraphOperationSupportARM("operation")
 }
@@ -9613,7 +9655,7 @@ val VkBindDescriptorSetsInfoKHR = struct(Module.VULKAN, "VkBindDescriptorSetsInf
     AutoSize("pDescriptorSets")..uint32_t("descriptorSetCount")
     VkDescriptorSet.const.p("pDescriptorSets")
     AutoSize("pDynamicOffsets", optional = true)..uint32_t("dynamicOffsetCount")
-    nullable..uint32_t.const.p("pDynamicOffsets")
+    uint32_t.const.p("pDynamicOffsets")
 }
 
 val VkPushConstantsInfoKHR = struct(Module.VULKAN, "VkPushConstantsInfoKHR", alias = VkPushConstantsInfo) {
@@ -11154,6 +11196,18 @@ val VkPhysicalDeviceComputeOccupancyPriorityFeaturesNV = struct(Module.VULKAN, "
     VkBool32("computeOccupancyPriority")
 }
 
+val VkPhysicalDeviceMultiLevelAccelerationStructureFeaturesAMDX = struct(Module.VULKAN, "VkPhysicalDeviceMultiLevelAccelerationStructureFeaturesAMDX") {
+    Expression("#STRUCTURE_TYPE_PHYSICAL_DEVICE_MULTI_LEVEL_ACCELERATION_STRUCTURE_FEATURES_AMDX")..VkStructureType("sType")
+    nullable..opaque_p("pNext")
+    VkBool32("multiLevelAccelerationStructure")
+}
+
+val VkPhysicalDevicePipelineLibraryGroupHandlesFeaturesKHR = struct(Module.VULKAN, "VkPhysicalDevicePipelineLibraryGroupHandlesFeaturesKHR") {
+    Expression("#STRUCTURE_TYPE_PHYSICAL_DEVICE_PIPELINE_LIBRARY_GROUP_HANDLES_FEATURES_KHR")..VkStructureType("sType")
+    nullable..opaque_p("pNext")
+    VkBool32("pipelineLibraryGroupHandles")
+}
+
 val VkPhysicalDeviceMaintenance11FeaturesKHR = struct(Module.VULKAN, "VkPhysicalDeviceMaintenance11FeaturesKHR") {
     Expression("#STRUCTURE_TYPE_PHYSICAL_DEVICE_MAINTENANCE_11_FEATURES_KHR")..VkStructureType("sType")
     nullable..opaque_p("pNext")
@@ -11255,6 +11309,12 @@ val VkSharedPresentSurfaceCapabilities2KHR = struct(Module.VULKAN, "VkSharedPres
     VkImageUsageFlags2KHR("sharedPresentSupportedUsageFlags")
 }
 
+val VkPhysicalDeviceCooperativeMatrixLayoutsFeaturesARM = struct(Module.VULKAN, "VkPhysicalDeviceCooperativeMatrixLayoutsFeaturesARM") {
+    Expression("#STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_MATRIX_LAYOUTS_FEATURES_ARM")..VkStructureType("sType")
+    nullable..opaque_p("pNext")
+    VkBool32("cooperativeMatrixArmLayouts")
+}
+
 val VkPhysicalDeviceShaderOCPMicroscalingTypesFeaturesEXT = struct(Module.VULKAN, "VkPhysicalDeviceShaderOCPMicroscalingTypesFeaturesEXT") {
     Expression("#STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_OCP_MICROSCALING_TYPES_FEATURES_EXT")..VkStructureType("sType")
     nullable..opaque_p("pNext")
@@ -11303,10 +11363,34 @@ val VkDataGraphPipelineSessionNeuralStatisticsCreateInfoARM = struct(Module.VULK
     VkNeuralAcceleratorStatisticsModeARM("mode")
 }
 
+val VkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT = struct(Module.VULKAN, "VkPhysicalDeviceExternalSemaphoreDrmSyncobjFeaturesEXT") {
+    Expression("#STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTERNAL_SEMAPHORE_DRM_SYNCOBJ_FEATURES_EXT")..VkStructureType("sType")
+    nullable..opaque_p("pNext")
+    VkBool32("externalSemaphoreDrmSyncobj")
+}
+
 val VkPhysicalDevicePrimitiveRestartIndexFeaturesEXT = struct(Module.VULKAN, "VkPhysicalDevicePrimitiveRestartIndexFeaturesEXT") {
     Expression("#STRUCTURE_TYPE_PHYSICAL_DEVICE_PRIMITIVE_RESTART_INDEX_FEATURES_EXT")..VkStructureType("sType")
     nullable..opaque_p("pNext")
     VkBool32("primitiveRestartIndex")
+}
+
+val VkPhysicalDeviceVertexAddressBindingUnrestrictedFeaturesEXT = struct(Module.VULKAN, "VkPhysicalDeviceVertexAddressBindingUnrestrictedFeaturesEXT") {
+    Expression("#STRUCTURE_TYPE_PHYSICAL_DEVICE_VERTEX_ADDRESS_BINDING_UNRESTRICTED_FEATURES_EXT")..VkStructureType("sType")
+    nullable..opaque_p("pNext")
+    VkBool32("vertexAddressBindingUnrestricted")
+}
+
+val VkPhysicalDeviceMaintenance12FeaturesKHR = struct(Module.VULKAN, "VkPhysicalDeviceMaintenance12FeaturesKHR") {
+    Expression("#STRUCTURE_TYPE_PHYSICAL_DEVICE_MAINTENANCE_12_FEATURES_KHR")..VkStructureType("sType")
+    nullable..opaque_p("pNext")
+    VkBool32("maintenance12")
+}
+
+val VkPhysicalDeviceMaintenance12PropertiesKHR = struct(Module.VULKAN, "VkPhysicalDeviceMaintenance12PropertiesKHR", mutable = false) {
+    Expression("#STRUCTURE_TYPE_PHYSICAL_DEVICE_MAINTENANCE_12_PROPERTIES_KHR")..VkStructureType("sType").mutable()
+    nullable..opaque_p("pNext").mutable()
+    uint32_t("maxInputAttachmentIndex")
 }
 
 val VkPhysicalDeviceImageTilingControlFeaturesEXT = struct(Module.VULKAN, "VkPhysicalDeviceImageTilingControlFeaturesEXT") {
@@ -11327,8 +11411,157 @@ val VkPhysicalDeviceCooperativeMatrixDecodeVectorFeaturesNV = struct(Module.VULK
     VkBool32("cooperativeMatrixDecodeVector")
 }
 
+val VkPhysicalDeviceCooperativeVectorPropertiesEXT = struct(Module.VULKAN, "VkPhysicalDeviceCooperativeVectorPropertiesEXT", mutable = false) {
+    Expression("#STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_EXT")..VkStructureType("sType").mutable()
+    nullable..opaque_p("pNext").mutable()
+    VkShaderStageFlags("cooperativeVectorSupportedStages")
+    VkBool32("cooperativeVectorTrainingFloat16Accumulation")
+    VkBool32("cooperativeVectorTrainingFloat32Accumulation")
+    uint32_t("maxCooperativeVectorComponents")
+}
+
+val VkPhysicalDeviceCooperativeVectorFeaturesEXT = struct(Module.VULKAN, "VkPhysicalDeviceCooperativeVectorFeaturesEXT") {
+    Expression("#STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_FEATURES_EXT")..VkStructureType("sType")
+    nullable..opaque_p("pNext")
+    VkBool32("cooperativeVector")
+    VkBool32("cooperativeVectorTraining")
+    VkBool32("cooperativeVectorRobustBufferAccess")
+}
+
+val VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT = struct(Module.VULKAN, "VkPhysicalDeviceShaderEarlyAndLateFragmentTestsFeaturesEXT") {
+    Expression("#STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_EARLY_AND_LATE_FRAGMENT_TESTS_FEATURES_EXT")..VkStructureType("sType")
+    nullable..opaque_p("pNext")
+    VkBool32("shaderEarlyAndLateFragmentTests")
+}
+
 val VkPhysicalDevicePrivateDataBaseHandleFeaturesNV = struct(Module.VULKAN, "VkPhysicalDevicePrivateDataBaseHandleFeaturesNV") {
     Expression("#STRUCTURE_TYPE_PHYSICAL_DEVICE_PRIVATE_DATA_BASE_HANDLE_FEATURES_NV")..VkStructureType("sType")
     nullable..opaque_p("pNext")
     VkBool32("privateDataBaseHandle")
+}
+
+val VkPhysicalDeviceInfoPropertiesINTEL = struct(Module.VULKAN, "VkPhysicalDeviceInfoPropertiesINTEL", mutable = false) {
+    Expression("#STRUCTURE_TYPE_PHYSICAL_DEVICE_INFO_PROPERTIES_INTEL")..VkStructureType("sType").mutable()
+    nullable..opaque_p("pNext").mutable()
+    uint32_t("deviceIpVersionArch")
+    uint32_t("deviceIpVersionRelease")
+    uint32_t("deviceIpVersionRevision")
+}
+
+val VkPhysicalDeviceBufferDeviceAddressAllocationAlignmentFeaturesVALVE = struct(Module.VULKAN, "VkPhysicalDeviceBufferDeviceAddressAllocationAlignmentFeaturesVALVE") {
+    Expression("#STRUCTURE_TYPE_PHYSICAL_DEVICE_BUFFER_DEVICE_ADDRESS_ALLOCATION_ALIGNMENT_FEATURES_VALVE")..VkStructureType("sType")
+    nullable..opaque_p("pNext")
+    VkBool32("bufferDeviceAddressAllocationAlignment")
+}
+
+val VkPhysicalDeviceBufferDeviceAddressAllocationAlignmentPropertiesVALVE = struct(Module.VULKAN, "VkPhysicalDeviceBufferDeviceAddressAllocationAlignmentPropertiesVALVE") {
+    Expression("#STRUCTURE_TYPE_PHYSICAL_DEVICE_BUFFER_DEVICE_ADDRESS_ALLOCATION_ALIGNMENT_PROPERTIES_VALVE")..VkStructureType("sType")
+    nullable..opaque_p("pNext")
+    uint32_t("maxBufferDeviceAddressAllocationAlignment")
+}
+
+val VkBufferDeviceAddressAlignmentAllocateInfoVALVE = struct(Module.VULKAN, "VkBufferDeviceAddressAlignmentAllocateInfoVALVE") {
+    Expression("#STRUCTURE_TYPE_BUFFER_DEVICE_ADDRESS_ALIGNMENT_ALLOCATE_INFO_VALVE")..VkStructureType("sType")
+    nullable..opaque_p("pNext")
+    uint32_t("alignment")
+}
+
+val VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV = struct(Module.VULKAN, "VkPhysicalDeviceYcbcrImageMipmapsFeaturesNV") {
+    Expression("#STRUCTURE_TYPE_PHYSICAL_DEVICE_YCBCR_IMAGE_MIPMAPS_FEATURES_NV")..VkStructureType("sType")
+    nullable..opaque_p("pNext")
+    VkBool32("ycbcrImageMipmaps")
+}
+
+val VkYcbcrImageMipmapsImageFormatPropertiesNV = struct(Module.VULKAN, "VkYcbcrImageMipmapsImageFormatPropertiesNV", mutable = false) {
+    Expression("#STRUCTURE_TYPE_YCBCR_IMAGE_MIPMAPS_IMAGE_FORMAT_PROPERTIES_NV")..VkStructureType("sType").mutable()
+    nullable..opaque_p("pNext").mutable()
+    VkBool32("multiLevelViews")
+    VkBool32("multiLevelYcbcrConversion")
+    VkBool32("preciseLevelDimensions")
+}
+
+val VkPhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV = struct(Module.VULKAN, "VkPhysicalDeviceVideoEncodeDownsampledPicturesFeaturesNV") {
+    Expression("#STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_FEATURES_NV")..VkStructureType("sType")
+    nullable..opaque_p("pNext")
+    VkBool32("videoEncodeDownsampledPictures")
+}
+
+val VkVideoEncodeDownsampledPicturesCapabilitiesNV = struct(Module.VULKAN, "VkVideoEncodeDownsampledPicturesCapabilitiesNV", mutable = false) {
+    Expression("#STRUCTURE_TYPE_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_CAPABILITIES_NV")..VkStructureType("sType").mutable()
+    nullable..opaque_p("pNext").mutable()
+    VkVideoEncodeDownsampledPicturesCapabilityFlagsNV("flags")
+    VkVideoEncodeDownsampledReferenceSourceFlagsNV("supportedReferenceSources")
+    VkExtent2D("minEncodeInputCodedExtent")
+    VkVideoEncodeDownsampleFactorFlagsNV("supportedDownsampleFactors")
+    VkVideoEncodeDownsampledPictureComponentFlagsNV("requiredComponents")
+    VkExtent2D("downsampledPictureGranularity")
+}
+
+val VkVideoEncodeQualityLevelDownsampledPicturesPropertiesNV = struct(Module.VULKAN, "VkVideoEncodeQualityLevelDownsampledPicturesPropertiesNV", mutable = false) {
+    Expression("#STRUCTURE_TYPE_VIDEO_ENCODE_QUALITY_LEVEL_DOWNSAMPLED_PICTURES_PROPERTIES_NV")..VkStructureType("sType").mutable()
+    nullable..opaque_p("pNext").mutable()
+    VkBool32("prefersDownsampledPictures")
+    VkVideoEncodeDownsampledReferenceSourceFlagBitsNV("preferredReferenceSource")
+    VkVideoEncodeDownsampleFactorFlagsNV("usedDownsampleFactors")
+}
+
+val VkVideoEncodeDownsampledPicturesInfoNV = struct(Module.VULKAN, "VkVideoEncodeDownsampledPicturesInfoNV") {
+    Expression("#STRUCTURE_TYPE_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_INFO_NV")..VkStructureType("sType")
+    nullable..opaque_const_p("pNext")
+    VkVideoEncodeDownsampleFactorFlagsNV("downsampleFactors")
+    AutoSize("pDownsampledInputPictures")..uint32_t("downsampledInputPictureCount")
+    VkVideoPictureResourceInfoKHR.const.p("pDownsampledInputPictures")
+    VkVideoEncodeDownsamplingFilterClassNV("filterClass")
+    VkVideoEncodeDownsampledReferenceSourceFlagBitsNV("referenceSource")
+    VkVideoEncodeDownsampledPictureComponentFlagsNV("components")
+}
+
+val VkVideoEncodeDownsampledPicturesSessionCreateInfoNV = struct(Module.VULKAN, "VkVideoEncodeDownsampledPicturesSessionCreateInfoNV") {
+    Expression("#STRUCTURE_TYPE_VIDEO_ENCODE_DOWNSAMPLED_PICTURES_SESSION_CREATE_INFO_NV")..VkStructureType("sType")
+    nullable..opaque_const_p("pNext")
+    VkVideoEncodeDownsampleFactorFlagsNV("downsampleFactors")
+}
+
+val VkVideoEncodeDownsampledPictureImageCreateInfoNV = struct(Module.VULKAN, "VkVideoEncodeDownsampledPictureImageCreateInfoNV") {
+    Expression("#STRUCTURE_TYPE_VIDEO_ENCODE_DOWNSAMPLED_PICTURE_IMAGE_CREATE_INFO_NV")..VkStructureType("sType")
+    nullable..opaque_const_p("pNext")
+    VkVideoEncodeDownsampleFactorFlagsNV("downsampleFactors")
+}
+
+val VkPhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV = struct(Module.VULKAN, "VkPhysicalDeviceVideoEncodeRateLimitedQuantizationMapFeaturesNV") {
+    Expression("#STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_FEATURES_NV")..VkStructureType("sType")
+    nullable..opaque_p("pNext")
+    VkBool32("videoEncodeRateLimitedQuantizationMap")
+}
+
+val VkVideoEncodeRateLimitedQuantizationMapCapabilitiesNV = struct(Module.VULKAN, "VkVideoEncodeRateLimitedQuantizationMapCapabilitiesNV", mutable = false) {
+    Expression("#STRUCTURE_TYPE_VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_CAPABILITIES_NV")..VkStructureType("sType").mutable()
+    nullable..opaque_p("pNext").mutable()
+    VkVideoEncodeRateLimitedQuantizationMapFlagsNV("rateLimitedDeltaFlags")
+}
+
+val VkVideoEncodeRateLimitedQuantizationMapInfoNV = struct(Module.VULKAN, "VkVideoEncodeRateLimitedQuantizationMapInfoNV") {
+    Expression("#STRUCTURE_TYPE_VIDEO_ENCODE_RATE_LIMITED_QUANTIZATION_MAP_INFO_NV")..VkStructureType("sType")
+    nullable..opaque_const_p("pNext")
+    VkBool32("rateLimited")
+}
+
+val VkPhysicalDeviceHdrSmpteSt209450FeaturesGOOGLE = struct(Module.VULKAN, "VkPhysicalDeviceHdrSmpteSt209450FeaturesGOOGLE") {
+    Expression("#STRUCTURE_TYPE_PHYSICAL_DEVICE_HDR_SMPTE_ST_209450_FEATURES_GOOGLE")..VkStructureType("sType")
+    nullable..opaque_p("pNext")
+    VkBool32("hdrSmpteSt209450")
+}
+
+val VkHdrSmpteSt209450GOOGLE = struct(Module.VULKAN, "VkHdrSmpteSt209450GOOGLE") {
+    Expression("#STRUCTURE_TYPE_HDR_SMPTE_ST_209450_GOOGLE")..VkStructureType("sType")
+    nullable..opaque_const_p("pNext")
+    AutoSize("pMetadata")..size_t("metadataSize")
+    void.const.p("pMetadata")
+    VkHdrSmpteSt209450PowerPreferenceGOOGLE("powerPreference")
+}
+
+val VkSurfaceCapabilitiesHdrSmpteSt209450GOOGLE = struct(Module.VULKAN, "VkSurfaceCapabilitiesHdrSmpteSt209450GOOGLE", mutable = false) {
+    Expression("#STRUCTURE_TYPE_SURFACE_CAPABILITIES_HDR_SMPTE_ST_209450_GOOGLE")..VkStructureType("sType").mutable()
+    nullable..opaque_p("pNext").mutable()
+    VkBool32("hdrSmpteSt209450Supported")
 }

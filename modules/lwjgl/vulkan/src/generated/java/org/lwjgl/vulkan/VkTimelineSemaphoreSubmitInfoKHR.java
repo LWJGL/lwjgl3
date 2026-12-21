@@ -55,15 +55,9 @@ public class VkTimelineSemaphoreSubmitInfoKHR extends VkTimelineSemaphoreSubmitI
     /** Sets the specified value to the {@code pNext} field. */
     @Override
     public VkTimelineSemaphoreSubmitInfoKHR pNext(@NativeType("void const *") long value) { npNext(address(), value); return this; }
-    /** Sets the specified value to the {@code waitSemaphoreValueCount} field. */
-    @Override
-    public VkTimelineSemaphoreSubmitInfoKHR waitSemaphoreValueCount(@NativeType("uint32_t") int value) { nwaitSemaphoreValueCount(address(), value); return this; }
     /** Sets the address of the specified {@link LongBuffer} to the {@code pWaitSemaphoreValues} field. */
     @Override
     public VkTimelineSemaphoreSubmitInfoKHR pWaitSemaphoreValues(@Nullable @NativeType("uint64_t const *") LongBuffer value) { npWaitSemaphoreValues(address(), value); return this; }
-    /** Sets the specified value to the {@code signalSemaphoreValueCount} field. */
-    @Override
-    public VkTimelineSemaphoreSubmitInfoKHR signalSemaphoreValueCount(@NativeType("uint32_t") int value) { nsignalSemaphoreValueCount(address(), value); return this; }
     /** Sets the address of the specified {@link LongBuffer} to the {@code pSignalSemaphoreValues} field. */
     @Override
     public VkTimelineSemaphoreSubmitInfoKHR pSignalSemaphoreValues(@Nullable @NativeType("uint64_t const *") LongBuffer value) { npSignalSemaphoreValues(address(), value); return this; }
@@ -73,16 +67,12 @@ public class VkTimelineSemaphoreSubmitInfoKHR extends VkTimelineSemaphoreSubmitI
     public VkTimelineSemaphoreSubmitInfoKHR set(
         int sType,
         long pNext,
-        int waitSemaphoreValueCount,
         @Nullable LongBuffer pWaitSemaphoreValues,
-        int signalSemaphoreValueCount,
         @Nullable LongBuffer pSignalSemaphoreValues
     ) {
         sType(sType);
         pNext(pNext);
-        waitSemaphoreValueCount(waitSemaphoreValueCount);
         pWaitSemaphoreValues(pWaitSemaphoreValues);
-        signalSemaphoreValueCount(signalSemaphoreValueCount);
         pSignalSemaphoreValues(pSignalSemaphoreValues);
         return this;
     }
@@ -260,15 +250,9 @@ public class VkTimelineSemaphoreSubmitInfoKHR extends VkTimelineSemaphoreSubmitI
         /** Sets the specified value to the {@code pNext} field. */
         @Override
         public VkTimelineSemaphoreSubmitInfoKHR.Buffer pNext(@NativeType("void const *") long value) { VkTimelineSemaphoreSubmitInfoKHR.npNext(address(), value); return this; }
-        /** Sets the specified value to the {@code waitSemaphoreValueCount} field. */
-        @Override
-        public VkTimelineSemaphoreSubmitInfoKHR.Buffer waitSemaphoreValueCount(@NativeType("uint32_t") int value) { VkTimelineSemaphoreSubmitInfoKHR.nwaitSemaphoreValueCount(address(), value); return this; }
         /** Sets the address of the specified {@link LongBuffer} to the {@code pWaitSemaphoreValues} field. */
         @Override
         public VkTimelineSemaphoreSubmitInfoKHR.Buffer pWaitSemaphoreValues(@Nullable @NativeType("uint64_t const *") LongBuffer value) { VkTimelineSemaphoreSubmitInfoKHR.npWaitSemaphoreValues(address(), value); return this; }
-        /** Sets the specified value to the {@code signalSemaphoreValueCount} field. */
-        @Override
-        public VkTimelineSemaphoreSubmitInfoKHR.Buffer signalSemaphoreValueCount(@NativeType("uint32_t") int value) { VkTimelineSemaphoreSubmitInfoKHR.nsignalSemaphoreValueCount(address(), value); return this; }
         /** Sets the address of the specified {@link LongBuffer} to the {@code pSignalSemaphoreValues} field. */
         @Override
         public VkTimelineSemaphoreSubmitInfoKHR.Buffer pSignalSemaphoreValues(@Nullable @NativeType("uint64_t const *") LongBuffer value) { VkTimelineSemaphoreSubmitInfoKHR.npSignalSemaphoreValues(address(), value); return this; }

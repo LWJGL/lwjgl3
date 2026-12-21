@@ -140,7 +140,13 @@ val VK12 = "VK12".nativeClass(Module.VULKAN, "VK12", prefix = "VK", binding = VK
         "DRIVER_ID_MESA_KOSMICKRISP".."28",
         "DRIVER_ID_MESA_GFXSTREAM".."29",
         "DRIVER_ID_APE_SOFT".."30",
-        "DRIVER_ID_RESERVED_31".."31"
+        "DRIVER_ID_RESERVED_31".."31",
+        "DRIVER_ID_APEX".."32",
+        "DRIVER_ID_NIKKI".."33",
+        "DRIVER_ID_MOMOTEN".."34",
+        "DRIVER_ID_AURORA_BOREALIS".."35",
+        "DRIVER_ID_MESA_DORAJI".."36",
+        "DRIVER_ID_MESA_ETNAVK".."37"
     )
 
     VkShaderFloatControlsIndependence.values(
