@@ -56,6 +56,8 @@ public class KTX {
         boolean Texture1_IsTranscodable(@FFMPointer long This);
         long Texture1_GetDataSizeUncompressed(@FFMPointer long This);
         long Texture1_GetImageSize(@FFMPointer long This, @FFMUnsigned int level);
+        void Texture1_SetRgbaAstcMapping(@FFMPointer long This, @FFMUnsigned int mapping);
+        int Texture1_GetRgbaAstcMapping(@FFMPointer long This);
         int Texture1_LoadImageData(@FFMPointer long This, @FFMPointer long pBuffer, long bufSize);
         int Texture1_WriteToNamedFile(@FFMPointer long This, @FFMPointer long dstname);
         int Texture1_WriteToMemory(@FFMPointer long This, @FFMPointer long bytes, @FFMPointer long size);
@@ -261,13 +263,17 @@ public class KTX {
         eStreamTypeCustom = 3;
 
     public static final int
+        KTX_MAP_RGBA_ASTC_TO_HDR = 0,
+        KTX_MAP_RGBA_ASTC_TO_LDR = 1;
+
+    public static final int
         KTX_PACK_UASTC_LEVEL_FASTEST                     = 0,
         KTX_PACK_UASTC_LEVEL_FASTER                      = 1,
         KTX_PACK_UASTC_LEVEL_DEFAULT                     = 2,
         KTX_PACK_UASTC_LEVEL_SLOWER                      = 3,
         KTX_PACK_UASTC_LEVEL_VERYSLOW                    = 4,
         KTX_PACK_UASTC_MAX_LEVEL                         = KTX_PACK_UASTC_LEVEL_VERYSLOW,
-        KTX_PACK_UASTC_LEVEL_MASK                        = 0xF,
+        KTX_PACK_UASTC_LEVEL_MASK                        = 0x7,
         KTX_PACK_UASTC_FAVOR_UASTC_ERROR                 = 8,
         KTX_PACK_UASTC_FAVOR_BC7_ERROR                   = 16,
         KTX_PACK_UASTC_ETC1_FASTER_HINTS                 = 64,
@@ -576,6 +582,20 @@ public class KTX {
     /** {@code ktx_size_t ktxTexture1_GetImageSize(ktxTexture1 * This, ktx_uint32_t level)} */
     public static @NativeType("ktx_size_t") long ktxTexture1_GetImageSize(@NativeType("ktxTexture1 *") ktxTexture1 This, @NativeType("ktx_uint32_t") int level) {
         return $.Texture1_GetImageSize(This.address(), level);
+    }
+
+    // --- [ ktxTexture1_SetRgbaAstcMapping ] ---
+
+    /** {@code void ktxTexture1_SetRgbaAstcMapping(ktxTexture1 * This, ktx_rgba_astc_mapping_e mapping)} */
+    public static void ktxTexture1_SetRgbaAstcMapping(@NativeType("ktxTexture1 *") ktxTexture1 This, @NativeType("ktx_rgba_astc_mapping_e") int mapping) {
+        $.Texture1_SetRgbaAstcMapping(This.address(), mapping);
+    }
+
+    // --- [ ktxTexture1_GetRgbaAstcMapping ] ---
+
+    /** {@code ktx_rgba_astc_mapping_e ktxTexture1_GetRgbaAstcMapping(ktxTexture1 * This)} */
+    public static @NativeType("ktx_rgba_astc_mapping_e") int ktxTexture1_GetRgbaAstcMapping(@NativeType("ktxTexture1 *") ktxTexture1 This) {
+        return $.Texture1_GetRgbaAstcMapping(This.address());
     }
 
     // --- [ ktxTexture1_LoadImageData ] ---

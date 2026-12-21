@@ -111,6 +111,11 @@ val ktx = "KTX".nativeClass(Module.KTX, prefix = "KTX", binding = KTX_BINDING) {
         "eStreamTypeCustom"
     ).noPrefix()
 
+    ktx_rgba_astc_mapping_e.values(
+        "MAP_RGBA_ASTC_TO_HDR".."0",
+        "MAP_RGBA_ASTC_TO_LDR"
+    )
+
     ktx_pack_uastc_flag_bits_e.values(
         "PACK_UASTC_LEVEL_FASTEST".."0",
         "PACK_UASTC_LEVEL_FASTER",
@@ -118,7 +123,7 @@ val ktx = "KTX".nativeClass(Module.KTX, prefix = "KTX", binding = KTX_BINDING) {
         "PACK_UASTC_LEVEL_SLOWER",
         "PACK_UASTC_LEVEL_VERYSLOW",
         "PACK_UASTC_MAX_LEVEL".."KTX_PACK_UASTC_LEVEL_VERYSLOW",
-        "PACK_UASTC_LEVEL_MASK".."0xF",
+        "PACK_UASTC_LEVEL_MASK".."0x7",
         "PACK_UASTC_FAVOR_UASTC_ERROR".."8",
         "PACK_UASTC_FAVOR_BC7_ERROR".."16",
         "PACK_UASTC_ETC1_FASTER_HINTS".."64",
@@ -384,6 +389,19 @@ val ktx = "KTX".nativeClass(Module.KTX, prefix = "KTX", binding = KTX_BINDING) {
 
         ktxTexture1.p("This"),
         ktx_uint32_t("level")
+    )
+
+    void(
+        "Texture1_SetRgbaAstcMapping",
+
+        ktxTexture1.p("This"),
+        ktx_rgba_astc_mapping_e("mapping")
+    )
+
+    ktx_rgba_astc_mapping_e(
+        "Texture1_GetRgbaAstcMapping",
+
+        ktxTexture1.p("This")
     )
 
     ktx_error_code_e(

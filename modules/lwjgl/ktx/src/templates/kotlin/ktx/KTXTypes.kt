@@ -53,6 +53,7 @@ val ktx_error_code_e = "KTX_error_code".enum
 val ktx_pack_astc_block_dimension_e = "ktx_pack_astc_block_dimension_e".enum
 val ktx_pack_astc_encoder_mode_e = "ktx_pack_astc_encoder_mode_e".enum
 val ktx_pack_uastc_flag_bits_e = "ktx_pack_uastc_flag_bits_e".enum
+val ktx_rgba_astc_mapping_e = "ktx_rgba_astc_mapping_e".enum
 val ktx_transcode_flag_bits_e = "ktx_transcode_flag_bits_e".enum
 val ktx_transcode_fmt_e = "ktx_transcode_fmt_e".enum
 val streamType = "enum streamType".enum
