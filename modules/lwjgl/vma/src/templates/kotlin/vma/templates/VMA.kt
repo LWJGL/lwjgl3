@@ -12,7 +12,7 @@ val VMA = "Vma".nativeClass(Module.VMA, "Vma", prefix = "VMA", binding = VMA_BIN
     javaImport("org.lwjgl.vulkan.*")
 
     ints(
-        "VERSION".."VK10.VK_MAKE_VERSION(3, 4, 0)"
+        "VERSION".."VK10.VK_MAKE_VERSION(3, 5, 0)"
     )
 
     VmaAllocatorCreateFlags.values(
@@ -25,7 +25,8 @@ val VMA = "Vma".nativeClass(Module.VMA, "Vma", prefix = "VMA", binding = VMA_BIN
         "ALLOCATOR_CREATE_EXT_MEMORY_PRIORITY_BIT"..0x00000040,
         "ALLOCATOR_CREATE_KHR_MAINTENANCE4_BIT"..0x00000080,
         "ALLOCATOR_CREATE_KHR_MAINTENANCE5_BIT"..0x00000100,
-        "ALLOCATOR_CREATE_KHR_EXTERNAL_MEMORY_WIN32_BIT"..0x00000200
+        "ALLOCATOR_CREATE_KHR_EXTERNAL_MEMORY_WIN32_BIT"..0x00000200,
+        "ALLOCATOR_CREATE_KHR_EXTENDED_FLAGS_BIT"..0x00000400
     )
 
     VmaMemoryUsage.values(

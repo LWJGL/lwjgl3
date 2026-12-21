@@ -118,7 +118,7 @@ public class Vma {
         return VMA;
     }
 
-    public static final int VMA_VERSION = VK10.VK_MAKE_VERSION(3, 4, 0);
+    public static final int VMA_VERSION = VK10.VK_MAKE_VERSION(3, 5, 0);
 
     public static final int
         VMA_ALLOCATOR_CREATE_EXTERNALLY_SYNCHRONIZED_BIT    = 0x1,
@@ -130,7 +130,8 @@ public class Vma {
         VMA_ALLOCATOR_CREATE_EXT_MEMORY_PRIORITY_BIT        = 0x40,
         VMA_ALLOCATOR_CREATE_KHR_MAINTENANCE4_BIT           = 0x80,
         VMA_ALLOCATOR_CREATE_KHR_MAINTENANCE5_BIT           = 0x100,
-        VMA_ALLOCATOR_CREATE_KHR_EXTERNAL_MEMORY_WIN32_BIT  = 0x200;
+        VMA_ALLOCATOR_CREATE_KHR_EXTERNAL_MEMORY_WIN32_BIT  = 0x200,
+        VMA_ALLOCATOR_CREATE_KHR_EXTENDED_FLAGS_BIT         = 0x400;
 
     public static final int
         VMA_MEMORY_USAGE_UNKNOWN              = 0,
