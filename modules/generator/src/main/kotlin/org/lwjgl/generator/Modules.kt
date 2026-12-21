@@ -760,7 +760,18 @@ git branch -D @{-1}""")}"""}()}
     TINYFD(
         "tinyfd",
         "org.lwjgl.util.tinyfd",
-        "Contains bindings to ${url("https://sourceforge.net/projects/tinyfiledialogs/", "tiny file dialogs")}."
+        """
+        Contains bindings to ${url("https://sourceforge.net/projects/tinyfiledialogs/", "tiny file dialogs")}.
+
+        <h3>Security warning</h3>
+        Pass only trusted data to these dialogs. TinyFD builds shell commands from dialog arguments on Unix-like systems (including macOS) and in
+        some Windows console fallbacks. Untrusted titles, messages, default paths or file filters may lead to command injection. Some backends write
+        dialog results to predictable temporary files. Avoid using these dialogs to collect passwords or other sensitive information.
+
+        <h3>Alternatives</h3>
+        These bindings may be deprecated in a future LWJGL release. For file and folder selection, prefer the
+        ${url("https://javadoc.lwjgl.org/org/lwjgl/util/nfd/NativeFileDialog.html", "Native File Dialog Extended")} bindings in {@code lwjgl-nfd}.
+        """
     ),
     VMA(
         "vma",

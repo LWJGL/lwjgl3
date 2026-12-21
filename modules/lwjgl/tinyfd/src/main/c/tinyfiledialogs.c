@@ -1,13 +1,17 @@
 /* SPDX-License-Identifier: Zlib
-Copyright (c) 2014 - 2024 Guillaume Vareille http://ysengrin.com
+Copyright (c) 2014 - 2025 Guillaume Vareille http://ysengrin.com
 	 ________________________________________________________________
 	|                                                                |
+	| 100% compatible C C++  ->  You can rename this .c file as .cpp |
+	| 100% compatible C C++  ->  You can rename this .c file as .cpp |
+	| 100% compatible C C++  ->  You can rename this .c file as .cpp |
+	| 100% compatible C C++  ->  You can rename this .c file as .cpp |
 	| 100% compatible C C++  ->  You can rename this .c file as .cpp |
 	|________________________________________________________________|
 
 ********* TINY FILE DIALOGS OFFICIAL WEBSITE IS ON SOURCEFORGE *********
   _________
- /         \ tinyfiledialogs.c v3.19.3 [Jul 28, 2025] zlib licence
+ /         \ tinyfiledialogs.c v3.22.2 [Nov 20, 2026] zlib licence
  |tiny file| Unique code file created [November 9, 2014]
  | dialogs |
  \____  ___/ http://tinyfiledialogs.sourceforge.net
@@ -53,21 +57,32 @@ misrepresented as being the original software.
     |__________________________________________|
 */
 
+#define STR_(x) #x
+#define STR(x) STR_(x)
 
 #if defined(__GNUC__) || defined(__clang__)
 #ifndef _GNU_SOURCE
  #define _GNU_SOURCE /* used only to resolve symbolic links. Can be commented out */
  #ifndef _POSIX_C_SOURCE
-  #ifdef __FreeBSD__
+  #ifdef __NetBSD__
+    #define _POSIX_C_SOURCE 200112L
+    #define _XOPEN_SOURCE 600 /* https://pubs.opengroup.org/onlinepubs/007904875/functions/xsh_chap02_02.html */
+  #elif defined(__FreeBSD__)
     #define _POSIX_C_SOURCE 199506L /* 199506L is enough for freebsd for realpath() */
   #elif defined(__illumos__) || defined(__solaris__)
     #define _POSIX_C_SOURCE 200112L /* illumos/solaris needs 200112L for realpath() */
+  #elif defined(__clang__) && (__clang_major__ >= 21)
+    #define _POSIX_C_SOURCE 199506L /* to define strtok_r */
   #else
-    #define _POSIX_C_SOURCE 2 /* to accept POSIX 2 in old ANSI C standards */
+    #define _POSIX_C_SOURCE 2 /* to accept POSIX 2 in old ANSI C standards (equivalent 199209L) */
   #endif
  #endif
 #endif
 #endif
+
+/*
+#pragma message("_POSIX_C_SOURCE = " STR(_POSIX_C_SOURCE)) // asking value set by me before including the headers
+*/
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -79,14 +94,22 @@ misrepresented as being the original software.
  #ifdef __BORLANDC__
   #define _getch getch
  #endif
+
+ #define WIN32_LEAN_AND_MEAN
  #ifndef _WIN32_WINNT
   #define _WIN32_WINNT 0x0500
  #endif
+
  #include <windows.h>
  #include <commdlg.h>
  #include <shlobj.h>
  #include <conio.h>
  #include <direct.h>
+
+ #include <shellapi.h>
+ #include <wchar.h>
+ #include <stddef.h>
+
  #define TINYFD_NOCCSUNICODE
  #define TINYFD_SLASH "\\"
 #else
@@ -108,7 +131,11 @@ misrepresented as being the original software.
 #endif
 #define LOW_MULTIPLE_FILES 32
 
-char tinyfd_version[8] = "3.19.3";
+char tinyfd_version[8] = "3.22.2";
+
+/*
+#pragma message("_POSIX_VERSION = " STR(_POSIX_VERSION)) // what the compiler can do (read in the headers)
+*/
 
 /******************************************************************************************************/
 /**************************************** UTF-8 on Windows ********************************************/
@@ -148,7 +175,7 @@ tinyfd_response is then filled with the retain solution.
 possible values for tinyfd_response are (all lowercase)
 for graphic mode:
   windows_wchar windows applescript kdialog zenity zenity3 yad matedialog
-  shellementary qarma python2-tkinter python3-tkinter python-dbus
+  shellementary qarma shanty boxer python2-tkinter python3-tkinter python-dbus
   perl-dbus gxmessage gmessage xmessage xdialog gdialog dunst
 for console mode:
   dialog whiptail basicinput no_solution */
@@ -178,7 +205,7 @@ char tinyfd_needs[] = "\
       \\|\
 \ntiny file dialogs on UNIX needs:\
 \n   applescript or kdialog or yad or Xdialog\
-\nor zenity (or matedialog or shellementary or qarma)\
+\nor zenity (or matedialog, shellementary, qarma, shanty, boxer)\
 \nor python (2 or 3) + tkinter + python-dbus (optional)\
 \nor dialog (opens console if needed) ** Disabled by default **\
 \nor xterm + bash (opens console for basic input)\
@@ -196,7 +223,7 @@ char tinyfd_needs[] = "\
 
 static int getenvDISPLAY(void)
 {
-		/* return tinyfd_assumeGraphicDisplay || getenv("DISPLAY") || getenv("WAYLAND_DISPLAY") ; */
+	/* return tinyfd_assumeGraphicDisplay || getenv("DISPLAY") || getenv("WAYLAND_DISPLAY") ; */
 	static int lReturnValue = -1 ;
 
 	if ( lReturnValue < 0 )
@@ -317,88 +344,88 @@ static void Hex2RGB( char const aHexRGB[8] , unsigned char aoResultRGB[3] )
 
 static void RGB2Hex( unsigned char const aRGB[3], char aoResultHexRGB[8] )
 {
-		if ( aoResultHexRGB )
+	if ( aoResultHexRGB )
+	{
+		if ( aRGB )
 		{
-				if ( aRGB )
-				{
 #if (defined(__cplusplus ) && __cplusplus >= 201103L) || (defined(__STDC_VERSION__) && __STDC_VERSION__ >= 199901L) || defined(__clang__)
-	sprintf(aoResultHexRGB, "#%02hhx%02hhx%02hhx", aRGB[0], aRGB[1], aRGB[2]);
+			sprintf(aoResultHexRGB, "#%02hhx%02hhx%02hhx", aRGB[0], aRGB[1], aRGB[2]);
 #else
-	sprintf(aoResultHexRGB, "#%02hx%02hx%02hx", aRGB[0], aRGB[1], aRGB[2]);
+			sprintf(aoResultHexRGB, "#%02hx%02hx%02hx", aRGB[0], aRGB[1], aRGB[2]);
 #endif
-						 /*printf("aoResultHexRGB %s\n", aoResultHexRGB);*/
-				}
-				else
-				{
-						aoResultHexRGB[0]=0;
-						aoResultHexRGB[1]=0;
-						aoResultHexRGB[2]=0;
-				}
+		 /*printf("aoResultHexRGB %s\n", aoResultHexRGB);*/
 		}
+		else
+		{
+			aoResultHexRGB[0]=0;
+			aoResultHexRGB[1]=0;
+			aoResultHexRGB[2]=0;
+		}
+	}
 }
 
 
 void tfd_replaceSubStr( char const * aSource, char const * aOldSubStr,
 						char const * aNewSubStr, char * aoDestination )
 {
-		char const * pOccurence ;
-		char const * p ;
-		char const * lNewSubStr = "" ;
-		size_t lOldSubLen = strlen( aOldSubStr ) ;
+	char const * pOccurence ;
+	char const * p ;
+	char const * lNewSubStr = "" ;
+	size_t lOldSubLen = strlen( aOldSubStr ) ;
 
-		if ( ! aSource )
-		{
-				* aoDestination = '\0' ;
-				return ;
-		}
-		if ( ! aOldSubStr )
-		{
-				strcpy( aoDestination , aSource ) ;
-				return ;
-		}
-		if ( aNewSubStr )
-		{
-				lNewSubStr = aNewSubStr ;
-		}
-		p = aSource ;
+	if ( ! aSource )
+	{
 		* aoDestination = '\0' ;
-		while ( ( pOccurence = strstr( p , aOldSubStr ) ) != NULL )
-		{
-				strncat( aoDestination , p , pOccurence - p ) ;
-				strcat( aoDestination , lNewSubStr ) ;
-				p = pOccurence + lOldSubLen ;
-		}
-		strcat( aoDestination , p ) ;
+		return ;
+	}
+	if ( ! aOldSubStr )
+	{
+		strcpy( aoDestination , aSource ) ;
+		return ;
+	}
+	if ( aNewSubStr )
+	{
+		lNewSubStr = aNewSubStr ;
+	}
+	p = aSource ;
+	* aoDestination = '\0' ;
+	while ( ( pOccurence = strstr( p , aOldSubStr ) ) != NULL )
+	{
+		strncat( aoDestination , p , pOccurence - p ) ;
+		strcat( aoDestination , lNewSubStr ) ;
+		p = pOccurence + lOldSubLen ;
+	}
+	strcat( aoDestination , p ) ;
 }
 
 
 static int filenameValid( char const * aFileNameWithoutPath )
 {
-		if ( ! aFileNameWithoutPath
-		  || ! strlen(aFileNameWithoutPath)
-		  || strpbrk(aFileNameWithoutPath , "\\/:*?\"<>|") )
-		{
-				return 0 ;
-		}
-		return 1 ;
+	if ( ! aFileNameWithoutPath
+	  || ! strlen(aFileNameWithoutPath)
+	  || strpbrk(aFileNameWithoutPath , "\\/:*?\"<>|") )
+	{
+		return 0 ;
+	}
+	return 1 ;
 }
 
 #ifndef _WIN32
 
 static int fileExists( char const * aFilePathAndName )
 {
-		FILE * lIn ;
-		if ( ! aFilePathAndName || ! strlen(aFilePathAndName) )
-		{
-				return 0 ;
-		}
-		lIn = fopen( aFilePathAndName , "r" ) ;
-		if ( ! lIn )
-		{
-				return 0 ;
-		}
-		fclose( lIn ) ;
-		return 1 ;
+	FILE * lIn ;
+	if ( ! aFilePathAndName || ! strlen(aFilePathAndName) )
+	{
+			return 0 ;
+	}
+	lIn = ( FILE * ) fopen( aFilePathAndName , "r" ) ;
+	if ( ! lIn )
+	{
+			return 0 ;
+	}
+	fclose( lIn ) ;
+	return 1 ;
 }
 
 #endif
@@ -406,21 +433,22 @@ static int fileExists( char const * aFilePathAndName )
 
 static void wipefile(char const * aFilename)
 {
-		int i;
-		struct stat st;
-		FILE * lIn;
+	int i;
+	struct stat st;
+	FILE * lIn;
 
-		if (stat(aFilename, &st) == 0)
+	if (stat(aFilename, &st) == 0)
+	{
+		lIn = ( FILE * ) fopen(aFilename, "w") ;
+		if ( lIn )
 		{
-				if ((lIn = fopen(aFilename, "w")))
-				{
-						for (i = 0; i < st.st_size; i++)
-						{
-								fputc('A', lIn);
-						}
-						fclose(lIn);
-				}
+			for (i = 0; i < st.st_size; i++)
+			{
+					fputc('A', lIn);
+			}
+			fclose(lIn);
 		}
+	}
 }
 
 
@@ -459,41 +487,41 @@ int tfd_quoteDetected(char const * aString)
 
 char const * tinyfd_getGlobalChar(char const * aCharVariableName) /* to be called from C# (you don't need this in C or C++) */
 {
-		if (!aCharVariableName || !strlen(aCharVariableName)) return NULL;
-		else if (!strcmp(aCharVariableName, "tinyfd_version")) return tinyfd_version;
-		else if (!strcmp(aCharVariableName, "tinyfd_needs")) return tinyfd_needs;
-		else if (!strcmp(aCharVariableName, "tinyfd_response")) return tinyfd_response;
-		else return NULL ;
+	if (!aCharVariableName || !strlen(aCharVariableName)) return NULL;
+	else if (!strcmp(aCharVariableName, "tinyfd_version")) return tinyfd_version;
+	else if (!strcmp(aCharVariableName, "tinyfd_needs")) return tinyfd_needs;
+	else if (!strcmp(aCharVariableName, "tinyfd_response")) return tinyfd_response;
+	else return NULL ;
 }
 
 
 int tinyfd_getGlobalInt(char const * aIntVariableName) /* to be called from C# (you don't need this in C or C++) */
 {
-		if ( !aIntVariableName || !strlen(aIntVariableName) ) return -1 ;
-		else if ( !strcmp(aIntVariableName, "tinyfd_verbose") ) return tinyfd_verbose ;
-		else if ( !strcmp(aIntVariableName, "tinyfd_silent") ) return tinyfd_silent ;
-		else if ( !strcmp(aIntVariableName, "tinyfd_allowCursesDialogs") ) return tinyfd_allowCursesDialogs ;
-		else if ( !strcmp(aIntVariableName, "tinyfd_forceConsole") ) return tinyfd_forceConsole ;
-		/* else if ( !strcmp(aIntVariableName, "tinyfd_assumeGraphicDisplay") ) return tinyfd_assumeGraphicDisplay ; */
+	if ( !aIntVariableName || !strlen(aIntVariableName) ) return -1 ;
+	else if ( !strcmp(aIntVariableName, "tinyfd_verbose") ) return tinyfd_verbose ;
+	else if ( !strcmp(aIntVariableName, "tinyfd_silent") ) return tinyfd_silent ;
+	else if ( !strcmp(aIntVariableName, "tinyfd_allowCursesDialogs") ) return tinyfd_allowCursesDialogs ;
+	else if ( !strcmp(aIntVariableName, "tinyfd_forceConsole") ) return tinyfd_forceConsole ;
+	/* else if ( !strcmp(aIntVariableName, "tinyfd_assumeGraphicDisplay") ) return tinyfd_assumeGraphicDisplay ; */
 #ifdef _WIN32
-		else if ( !strcmp(aIntVariableName, "tinyfd_winUtf8") ) return tinyfd_winUtf8 ;
+	else if ( !strcmp(aIntVariableName, "tinyfd_winUtf8") ) return tinyfd_winUtf8 ;
 #endif
-		else return -1;
+	else return -1;
 }
 
 
 int tinyfd_setGlobalInt(char const * aIntVariableName, int aValue) /* to be called from C# (you don't need this in C or C++) */
 {
-		if (!aIntVariableName || !strlen(aIntVariableName)) return -1 ;
-		else if (!strcmp(aIntVariableName, "tinyfd_verbose")) { tinyfd_verbose = aValue; return tinyfd_verbose; }
-		else if (!strcmp(aIntVariableName, "tinyfd_silent")) { tinyfd_silent = aValue; return tinyfd_silent; }
-		else if (!strcmp(aIntVariableName, "tinyfd_allowCursesDialogs")) { tinyfd_allowCursesDialogs = aValue; return tinyfd_allowCursesDialogs; }
-		else if (!strcmp(aIntVariableName, "tinyfd_forceConsole")) { tinyfd_forceConsole = aValue; return tinyfd_forceConsole; }
-		/* else if (!strcmp(aIntVariableName, "tinyfd_assumeGraphicDisplay")) { tinyfd_assumeGraphicDisplay = aValue; return tinyfd_assumeGraphicDisplay; } */
+	if (!aIntVariableName || !strlen(aIntVariableName)) return -1 ;
+	else if (!strcmp(aIntVariableName, "tinyfd_verbose")) { tinyfd_verbose = aValue; return tinyfd_verbose; }
+	else if (!strcmp(aIntVariableName, "tinyfd_silent")) { tinyfd_silent = aValue; return tinyfd_silent; }
+	else if (!strcmp(aIntVariableName, "tinyfd_allowCursesDialogs")) { tinyfd_allowCursesDialogs = aValue; return tinyfd_allowCursesDialogs; }
+	else if (!strcmp(aIntVariableName, "tinyfd_forceConsole")) { tinyfd_forceConsole = aValue; return tinyfd_forceConsole; }
+	/* else if (!strcmp(aIntVariableName, "tinyfd_assumeGraphicDisplay")) { tinyfd_assumeGraphicDisplay = aValue; return tinyfd_assumeGraphicDisplay; } */
 #ifdef _WIN32
-		else if (!strcmp(aIntVariableName, "tinyfd_winUtf8")) { tinyfd_winUtf8 = aValue; return tinyfd_winUtf8; }
+	else if (!strcmp(aIntVariableName, "tinyfd_winUtf8")) { tinyfd_winUtf8 = aValue; return tinyfd_winUtf8; }
 #endif
-		else return -1;
+	else return -1;
 }
 
 
@@ -508,7 +536,8 @@ static int powershellPresent(void)
 
 	if (lPowershellPresent < 0)
 	{
-		if (!(lIn = _popen("where powershell.exe", "r")))
+		lIn = ( FILE * ) _popen("where powershell.exe", "r") ;
+		if (! lIn )
 		{
 			lPowershellPresent = 0;
 			return 0;
@@ -535,7 +564,7 @@ static int powershellPresent(void)
 
 static int windowsVersion(void)
 {
-#if !defined(__MINGW32__) || defined(__MINGW64_VERSION_MAJOR)
+#if ( !defined(__MINGW32__) || defined(__MINGW64_VERSION_MAJOR) ) && !defined(__DMC__)
 	typedef LONG NTSTATUS  ;
 	typedef NTSTATUS(WINAPI* RtlGetVersionPtr)(PRTL_OSVERSIONINFOW);
 	HMODULE hMod;
@@ -562,18 +591,18 @@ static int windowsVersion(void)
 
 static void replaceChr(char * aString, char aOldChr, char aNewChr)
 {
-		char * p;
+	char * p;
 
-		if (!aString) return;
-		if (aOldChr == aNewChr) return;
+	if (!aString) return;
+	if (aOldChr == aNewChr) return;
 
-		p = aString;
-		while ((p = strchr(p, aOldChr)))
-		{
-				*p = aNewChr;
-				p++;
-		}
-		return;
+	p = aString;
+	while ((p = strchr(p, aOldChr)))
+	{
+		*p = aNewChr;
+		p++;
+	}
+	return;
 }
 
 
@@ -584,31 +613,31 @@ static void replaceChr(char * aString, char aOldChr, char aNewChr)
 
 static int sizeUtf16From8(char const * aUtf8string)
 {
-		return MultiByteToWideChar(CP_UTF8, MB_ERR_INVALID_CHARS,
-				aUtf8string, -1, NULL, 0);
+	return MultiByteToWideChar(CP_UTF8, MB_ERR_INVALID_CHARS,
+			aUtf8string, -1, NULL, 0);
 }
 
 
 static int sizeUtf16FromMbcs(char const * aMbcsString)
 {
-		return MultiByteToWideChar(CP_ACP, MB_ERR_INVALID_CHARS,
-				aMbcsString, -1, NULL, 0);
+	return MultiByteToWideChar(CP_ACP, MB_ERR_INVALID_CHARS,
+			aMbcsString, -1, NULL, 0);
 }
 
 
 static int sizeUtf8(wchar_t const * aUtf16string)
 {
-		return WideCharToMultiByte(CP_UTF8, WC_ERR_INVALID_CHARS,
-				aUtf16string, -1, NULL, 0, NULL, NULL);
+	return WideCharToMultiByte(CP_UTF8, WC_ERR_INVALID_CHARS,
+			aUtf16string, -1, NULL, 0, NULL, NULL);
 }
 
 
 static int sizeMbcs(wchar_t const * aMbcsString)
 {
-		int lRes = WideCharToMultiByte(CP_ACP, 0,
-				aMbcsString, -1, NULL, 0, NULL, NULL);
-		/* DWORD licic = GetLastError(); */
-		return lRes;
+	int lRes = WideCharToMultiByte(CP_ACP, 0,
+			aMbcsString, -1, NULL, 0, NULL, NULL);
+	/* DWORD licic = GetLastError(); */
+	return lRes;
 }
 
 
@@ -632,12 +661,12 @@ wchar_t* tinyfd_mbcsTo16(char const* aMbcsString)
 
 wchar_t * tinyfd_utf8to16(char const * aUtf8string)
 {
-		static wchar_t * lUtf16string = NULL;
-		int lSize;
+	static wchar_t * lUtf16string = NULL;
+	int lSize;
 
-		free(lUtf16string);
-		if (!aUtf8string) {lUtf16string = NULL; return NULL;}
-		lSize = sizeUtf16From8(aUtf8string);
+	free(lUtf16string);
+	if (!aUtf8string) {lUtf16string = NULL; return NULL;}
+	lSize = sizeUtf16From8(aUtf8string);
 	if (lSize)
 	{
 		lUtf16string = (wchar_t*) malloc(lSize * sizeof(wchar_t));
@@ -656,12 +685,12 @@ wchar_t * tinyfd_utf8to16(char const * aUtf8string)
 
 char * tinyfd_utf16toMbcs(wchar_t const * aUtf16string)
 {
-		static char * lMbcsString = NULL;
-		int lSize;
+	static char * lMbcsString = NULL;
+	int lSize;
 
-		free(lMbcsString);
-		if (!aUtf16string) { lMbcsString = NULL; return NULL; }
-		lSize = sizeMbcs(aUtf16string);
+	free(lMbcsString);
+	if (!aUtf16string) { lMbcsString = NULL; return NULL; }
+	lSize = sizeMbcs(aUtf16string);
 	if (lSize)
 	{
 		lMbcsString = (char*) malloc(lSize);
@@ -674,35 +703,35 @@ char * tinyfd_utf16toMbcs(wchar_t const * aUtf16string)
 
 char * tinyfd_utf8toMbcs(char const * aUtf8string)
 {
-		wchar_t const * lUtf16string;
-		lUtf16string = tinyfd_utf8to16(aUtf8string);
-		return tinyfd_utf16toMbcs(lUtf16string);
+	wchar_t const * lUtf16string;
+	lUtf16string = tinyfd_utf8to16(aUtf8string);
+	return tinyfd_utf16toMbcs(lUtf16string);
 }
 
 
 char * tinyfd_utf16to8(wchar_t const * aUtf16string)
 {
-		static char * lUtf8string = NULL;
-		int lSize;
+	static char * lUtf8string = NULL;
+	int lSize;
 
-		free(lUtf8string);
-		if (!aUtf16string) { lUtf8string = NULL; return NULL; }
-		lSize = sizeUtf8(aUtf16string);
+	free(lUtf8string);
+	if (!aUtf16string) { lUtf8string = NULL; return NULL; }
+	lSize = sizeUtf8(aUtf16string);
 	if (lSize)
 	{
 		lUtf8string = (char*) malloc(lSize);
 		lSize = WideCharToMultiByte(CP_UTF8, WC_ERR_INVALID_CHARS, aUtf16string, -1, lUtf8string, lSize, NULL, NULL);
 	}
 	else strcpy(lUtf8string, "");
-		return lUtf8string;
+	return lUtf8string;
 }
 
 
 char * tinyfd_mbcsTo8(char const * aMbcsString)
 {
-		wchar_t const * lUtf16string;
-		lUtf16string = tinyfd_mbcsTo16(aMbcsString);
-		return tinyfd_utf16to8(lUtf16string);
+	wchar_t const * lUtf16string;
+	lUtf16string = tinyfd_mbcsTo16(aMbcsString);
+	return tinyfd_utf16to8(lUtf16string);
 }
 
 
@@ -713,57 +742,33 @@ void tinyfd_beep(void)
 }
 
 
-static void wipefileW(wchar_t const * aFilename)
-{
-		int i;
-		FILE * lIn;
-#if (defined(__MINGW32_MAJOR_VERSION) && !defined(__MINGW64__) && (__MINGW32_MAJOR_VERSION <= 3)) || defined(__BORLANDC__) || defined(__WATCOMC__)
-		struct _stat st;
-		if (_wstat(aFilename, &st) == 0)
-#else
-		struct __stat64 st;
-		if (_wstat64(aFilename, &st) == 0)
-#endif
-		{
-				if ((lIn = _wfopen(aFilename, L"w")))
-				{
-						for (i = 0; i < st.st_size; i++)
-						{
-								fputc('A', lIn);
-						}
-						fclose(lIn);
-				}
-		}
-}
-
-
 static wchar_t * getPathWithoutFinalSlashW(
 		wchar_t * aoDestination, /* make sure it is allocated, use _MAX_PATH */
 		wchar_t const * aSource) /* aoDestination and aSource can be the same */
 {
-		wchar_t const * lTmp;
-		if (aSource)
+	wchar_t const * lTmp;
+	if (aSource)
+	{
+		lTmp = wcsrchr(aSource, L'/');
+		if (!lTmp)
 		{
-				lTmp = wcsrchr(aSource, L'/');
-				if (!lTmp)
-				{
-						lTmp = wcsrchr(aSource, L'\\');
-				}
-				if (lTmp)
-				{
-						wcsncpy(aoDestination, aSource, lTmp - aSource);
-						aoDestination[lTmp - aSource] = L'\0';
-				}
-				else
-				{
-						*aoDestination = L'\0';
-				}
+			lTmp = wcsrchr(aSource, L'\\');
+		}
+		if (lTmp)
+		{
+			wcsncpy(aoDestination, aSource, lTmp - aSource);
+			aoDestination[lTmp - aSource] = L'\0';
 		}
 		else
 		{
-				*aoDestination = L'\0';
+			*aoDestination = L'\0';
 		}
-		return aoDestination;
+	}
+	else
+	{
+		*aoDestination = L'\0';
+	}
+	return aoDestination;
 }
 
 
@@ -825,36 +830,35 @@ static void Hex2RGBW(wchar_t const aHexRGB[8], unsigned char aoResultRGB[3])
 static void RGB2HexW( unsigned char const aRGB[3], wchar_t aoResultHexRGB[8])
 {
 #if (defined(__cplusplus ) && __cplusplus >= 201103L) || (defined(__STDC_VERSION__) && __STDC_VERSION__ >= 199901L) || defined(__clang__)
-		wchar_t const * const lPrintFormat = L"#%02hhx%02hhx%02hhx";
+	wchar_t const * const lPrintFormat = L"#%02hhx%02hhx%02hhx";
 #else
-		wchar_t const * const lPrintFormat = L"#%02hx%02hx%02hx";
+	wchar_t const * const lPrintFormat = L"#%02hx%02hx%02hx";
 #endif
 
-		if (aoResultHexRGB)
+	if (aoResultHexRGB)
+	{
+		if (aRGB)
 		{
-				if (aRGB)
-				{
-						/* wprintf(L"aoResultHexRGB %s\n", aoResultHexRGB); */
+			/* wprintf(L"aoResultHexRGB %s\n", aoResultHexRGB); */
 #if !defined(__BORLANDC__) && !defined(__TINYC__) && !(defined(__MINGW32__) && !defined(__MINGW64_VERSION_MAJOR))
-										swprintf(aoResultHexRGB, 8, lPrintFormat, aRGB[0], aRGB[1], aRGB[2]);
+			swprintf(aoResultHexRGB, 8, lPrintFormat, aRGB[0], aRGB[1], aRGB[2]);
 #else
-										swprintf(aoResultHexRGB, lPrintFormat, aRGB[0], aRGB[1], aRGB[2]);
+			swprintf(aoResultHexRGB, lPrintFormat, aRGB[0], aRGB[1], aRGB[2]);
 #endif
-
-				}
-				else
-				{
-						aoResultHexRGB[0] = 0;
-						aoResultHexRGB[1] = 0;
-						aoResultHexRGB[2] = 0;
-				}
 		}
+		else
+		{
+			aoResultHexRGB[0] = 0;
+			aoResultHexRGB[1] = 0;
+			aoResultHexRGB[2] = 0;
+		}
+	}
 }
 
 
 static int dirExists(char const * aDirPath)
 {
-#if (defined(__MINGW32_MAJOR_VERSION) && !defined(__MINGW64__) && (__MINGW32_MAJOR_VERSION <= 3)) || defined(__BORLANDC__) || defined(__WATCOMC__)
+#if (defined(__MINGW32_MAJOR_VERSION) && !defined(__MINGW64__) && (__MINGW32_MAJOR_VERSION <= 3)) || defined(__BORLANDC__) || defined(__WATCOMC__) || defined(__DMC__)
 	struct _stat lInfo;
 #else
 	struct __stat64 lInfo;
@@ -901,7 +905,7 @@ static int dirExists(char const * aDirPath)
 
 static int fileExists(char const * aFilePathAndName)
 {
-#if (defined(__MINGW32_MAJOR_VERSION) && !defined(__MINGW64__) && (__MINGW32_MAJOR_VERSION <= 3)) || defined(__BORLANDC__) || defined(__WATCOMC__)
+#if (defined(__MINGW32_MAJOR_VERSION) && !defined(__MINGW64__) && (__MINGW32_MAJOR_VERSION <= 3)) || defined(__BORLANDC__) || defined(__WATCOMC__) || defined(__DMC__)
 	struct _stat lInfo;
 #else
 	struct __stat64 lInfo;
@@ -933,7 +937,7 @@ static int fileExists(char const * aFilePathAndName)
 		}
 		else
 		{
-				lIn = fopen(aFilePathAndName, "r");
+				lIn = ( FILE * ) fopen(aFilePathAndName, "r");
 				if (!lIn)
 				{
 						return 0;
@@ -941,34 +945,6 @@ static int fileExists(char const * aFilePathAndName)
 				fclose(lIn);
 				return 1;
 		}
-}
-
-static void replaceWchar(wchar_t * aString,
-		wchar_t aOldChr,
-		wchar_t aNewChr)
-{
-		wchar_t * p;
-
-		if (!aString)
-		{
-				return ;
-		}
-
-		if (aOldChr == aNewChr)
-		{
-				return ;
-		}
-
-		p = aString;
-		while ((p = wcsrchr(p, aOldChr)))
-		{
-				*p = aNewChr;
-#ifdef TINYFD_NOCCSUNICODE
-				p++;
-#endif
-				p++;
-		}
-		return ;
 }
 
 
@@ -1189,7 +1165,6 @@ int tinyfd_messageBoxW(
 		size_t lDialogStringLen;
 
 		if (aTitle && !wcscmp(aTitle, L"tinyfd_query")) { strcpy(tinyfd_response, "windows_wchar"); return 1; }
-
 		if (quoteDetectedW(aTitle)) return tinyfd_notifyPopupW(L"INVALID TITLE WITH QUOTES", aMessage, aIconType);
 		if (quoteDetectedW(aMessage)) return tinyfd_notifyPopupW(aTitle, L"INVALID MESSAGE WITH QUOTES", aIconType);
 
@@ -1247,9 +1222,191 @@ Show-BalloonTip");
 		return 1;
 }*/
 
+#if ( !defined(__MINGW32__) )
 
-/* return has only meaning for tinyfd_query */
-int tinyfd_notifyPopupW(
+#define TFD_NOTIFY_CB       (WM_APP + 101)
+#define TFD_NOTIFY_ID       1
+#define TFD_NOTIFY_TIMER_ID 1
+
+typedef struct TFD_NOTIFY_CONTEXT {
+	BOOL iconAdded;
+} TFD_NOTIFY_CONTEXT;
+
+static LRESULT CALLBACK tfd_notify_WndProc(
+	HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
+{
+	TFD_NOTIFY_CONTEXT* ctx =
+		(TFD_NOTIFY_CONTEXT*)GetWindowLongPtrW(
+			hwnd, GWLP_USERDATA);
+
+	if (msg == TFD_NOTIFY_CB) {
+		switch ((UINT)lp) {
+		case NIN_BALLOONHIDE:
+		case NIN_BALLOONTIMEOUT:
+		case NIN_BALLOONUSERCLICK:
+			PostMessageW(hwnd, WM_CLOSE, 0, 0);
+			return 0;
+		}
+	}
+
+	if (msg == WM_TIMER && wp == TFD_NOTIFY_TIMER_ID) {
+		KillTimer(hwnd, TFD_NOTIFY_TIMER_ID);
+		PostMessageW(hwnd, WM_CLOSE, 0, 0);
+		return 0;
+	}
+
+	if (msg == WM_CLOSE) {
+		if (ctx && ctx->iconAdded) {
+			NOTIFYICONDATAW nid;
+
+			ZeroMemory(&nid, sizeof(nid));
+			nid.cbSize = sizeof(nid);
+			nid.hWnd = hwnd;
+			nid.uID = TFD_NOTIFY_ID;
+
+			Shell_NotifyIconW(NIM_DELETE, &nid);
+			ctx->iconAdded = FALSE;
+		}
+
+		DestroyWindow(hwnd);
+		return 0;
+	}
+
+	/* Do not post WM_QUIT into the caller's message queue. */
+	if (msg == WM_DESTROY)
+		return 0;
+
+	return DefWindowProcW(hwnd, msg, wp, lp);
+}
+
+static int tinyfd_notifyPopupVista11(
+	const wchar_t* aTitle,
+	const wchar_t* aMessage,
+	const wchar_t* aIconType)
+{
+	static const wchar_t className[] =
+		L"tinyfd_notifyPopupW_Class";
+
+	WNDCLASSW wc;
+	NOTIFYICONDATAW nid;
+	TFD_NOTIFY_CONTEXT ctx = { FALSE };
+	HINSTANCE instance = GetModuleHandleW(NULL);
+	HWND hwnd = NULL;
+	HICON icon;
+	BOOL registeredHere = FALSE;
+	BOOL requestAccepted = FALSE;
+	DWORD infoFlags = NIIF_INFO;
+
+	if (!aTitle)
+		aTitle = L"Notification";
+
+	if (!aMessage)
+		aMessage = L"";
+
+	if (aIconType) {
+		if (_wcsicmp(aIconType, L"warning") == 0)
+			infoFlags = NIIF_WARNING;
+		else if (_wcsicmp(aIconType, L"error") == 0)
+			infoFlags = NIIF_ERROR;
+	}
+
+	ZeroMemory(&wc, sizeof(wc));
+	wc.lpfnWndProc = tfd_notify_WndProc;
+	wc.hInstance = instance;
+	wc.lpszClassName = className;
+
+	if (RegisterClassW(&wc)) {
+		registeredHere = TRUE;
+	}
+	else if (GetLastError() != ERROR_CLASS_ALREADY_EXISTS) {
+		return 0;
+	}
+
+	hwnd = CreateWindowExW(
+		0, className, L"", WS_POPUP,
+		0, 0, 0, 0,
+		NULL, NULL, instance, NULL);
+
+	if (!hwnd)
+		goto cleanup;
+
+	SetWindowLongPtrW(
+		hwnd, GWLP_USERDATA, (LONG_PTR)&ctx);
+
+	icon = LoadIconW(
+		NULL, MAKEINTRESOURCEW(32516));
+
+	if (!icon)
+		goto cleanup;
+
+	/* Add the notification-area icon. */
+	ZeroMemory(&nid, sizeof(nid));
+	nid.cbSize = sizeof(nid);
+	nid.hWnd = hwnd;
+	nid.uID = TFD_NOTIFY_ID;
+	nid.uFlags = NIF_ICON | NIF_MESSAGE | NIF_TIP;
+	nid.uCallbackMessage = TFD_NOTIFY_CB;
+	nid.hIcon = icon;
+
+	wcscpy_s(nid.szTip, ARRAYSIZE(nid.szTip),
+		L"Notification");
+
+	if (!Shell_NotifyIconW(NIM_ADD, &nid))
+		goto cleanup;
+
+	ctx.iconAdded = TRUE;
+
+	/* Request the balloon notification. */
+	ZeroMemory(&nid, sizeof(nid));
+	nid.cbSize = sizeof(nid);
+	nid.hWnd = hwnd;
+	nid.uID = TFD_NOTIFY_ID;
+	nid.uFlags = NIF_INFO;
+	nid.dwInfoFlags = infoFlags;
+
+	wcsncpy(nid.szInfoTitle, aTitle, ARRAYSIZE(nid.szInfoTitle) - 1);
+	nid.szInfoTitle[ARRAYSIZE(nid.szInfoTitle) - 1] = L'\0';
+	wcsncpy(nid.szInfo, aMessage, ARRAYSIZE(nid.szInfo) - 1);
+	nid.szInfo[ARRAYSIZE(nid.szInfo) - 1] = L'\0';
+
+	if (!Shell_NotifyIconW(NIM_MODIFY, &nid))
+		goto cleanup;
+
+	requestAccepted = TRUE;
+
+	/*
+	 * The timer limits the lifetime of our temporary tray icon.
+	 * It does not guarantee how long Windows displays the balloon.
+	 */
+	if (!SetTimer(hwnd, TFD_NOTIFY_TIMER_ID, 30000, NULL))
+		goto cleanup;
+
+cleanup:
+	if (hwnd && IsWindow(hwnd)) {
+		KillTimer(hwnd, TFD_NOTIFY_TIMER_ID);
+
+		if (ctx.iconAdded) {
+			ZeroMemory(&nid, sizeof(nid));
+			nid.cbSize = sizeof(nid);
+			nid.hWnd = hwnd;
+			nid.uID = TFD_NOTIFY_ID;
+
+			Shell_NotifyIconW(NIM_DELETE, &nid);
+			ctx.iconAdded = FALSE;
+		}
+
+		DestroyWindow(hwnd);
+	}
+
+	if (registeredHere)
+		UnregisterClassW(className, instance);
+
+	return requestAccepted ? 1 : 0;
+}
+
+#endif /* not __MINGW32__ */
+
+static int tinyfd_notifyPopupVBS(
 	wchar_t const* aTitle, /* NULL or L"" */
 	wchar_t const* aMessage, /* NULL or L"" may contain \n \t */
 	wchar_t const* aIconType) /* L"info" L"warning" L"error" */
@@ -1258,13 +1415,7 @@ int tinyfd_notifyPopupW(
 	size_t lTitleLen;
 	size_t lMessageLen;
 	size_t lDialogStringLen;
-
-	FILE* lIn;
-
-	if (aTitle && !wcscmp(aTitle, L"tinyfd_query")) { strcpy(tinyfd_response, "windows_wchar"); return 1; }
-
-	if (quoteDetectedW(aTitle)) return tinyfd_notifyPopupW(L"INVALID TITLE WITH QUOTES", aMessage, aIconType);
-	if (quoteDetectedW(aMessage)) return tinyfd_notifyPopupW(aTitle, L"INVALID MESSAGE WITH QUOTES", aIconType);
+  FILE* lIn;
 
 	lTitleLen = aTitle ? wcslen(aTitle) : 0;
 	lMessageLen = aMessage ? wcslen(aMessage) : 0;
@@ -1278,7 +1429,7 @@ int tinyfd_notifyPopupW(
 #endif
 		L"%ls\\tinyfd.hta", _wgetenv(L"TEMP"));
 
-	lIn = _wfopen(lDialogString, L"w");
+	lIn = ( FILE * ) _wfopen(lDialogString, L"w");
 	if (!lIn)
 	{
 		free(lDialogString);
@@ -1361,281 +1512,372 @@ End Sub\n\
 	return 1;
 }
 
+#if ( ! defined(__MINGW32__) )
 
-wchar_t * tinyfd_inputBoxW(
-		wchar_t const * aTitle, /* NULL or L"" */
-		wchar_t const * aMessage, /* NULL or L"" (\n and \t have no effect) */
-		wchar_t const * aDefaultInput) /* L"" , if NULL it's a passwordBox */
+typedef LONG(WINAPI* RtlGetVersionPtr)(PRTL_OSVERSIONINFOW);
+static int IsBelowVista(void)
 {
-		static wchar_t lBuff[MAX_PATH_OR_CMD];
-		wchar_t * lDialogString;
-		FILE * lIn;
-		FILE * lFile;
-		int lResult;
-		size_t lTitleLen;
-		size_t lMessageLen;
-		size_t lDialogStringLen;
+	HMODULE hNtdll;
+	RtlGetVersionPtr pRtlGetVersion;
+	RTL_OSVERSIONINFOW osvi = { 0 };
 
-		if (aTitle&&!wcscmp(aTitle, L"tinyfd_query")){ strcpy(tinyfd_response, "windows_wchar"); return (wchar_t *)1; }
+	hNtdll = GetModuleHandleW(L"ntdll.dll");
+	if (!hNtdll)
+		return 0; /* Detection failed */
 
-		if (quoteDetectedW(aTitle)) return tinyfd_inputBoxW(L"INVALID TITLE WITH QUOTES", aMessage, aDefaultInput);
-		if (quoteDetectedW(aMessage)) return tinyfd_inputBoxW(aTitle, L"INVALID MESSAGE WITH QUOTES", aDefaultInput);
-		if (quoteDetectedW(aDefaultInput)) return tinyfd_inputBoxW(aTitle, aMessage, L"INVALID DEFAULT_INPUT WITH QUOTES: use the GRAVE ACCENT \\x60 instead.");
+	pRtlGetVersion =
+		(RtlGetVersionPtr)GetProcAddress(hNtdll, "RtlGetVersion");
 
-		lTitleLen =  aTitle ? wcslen(aTitle) : 0 ;
-		lMessageLen =  aMessage ? wcslen(aMessage) : 0 ;
-		lDialogStringLen = 3 * MAX_PATH_OR_CMD + lTitleLen + lMessageLen;
-		lDialogString = (wchar_t *) malloc(2 * lDialogStringLen);
+	if (!pRtlGetVersion)
+		return 0; /* Detection failed */
 
-		if (aDefaultInput)
-		{
-						swprintf(lDialogString,
-#if !defined(__BORLANDC__) && !defined(__TINYC__) && !(defined(__MINGW32__) && !defined(__MINGW64_VERSION_MAJOR))
-				lDialogStringLen,
+	osvi.dwOSVersionInfoSize = sizeof(osvi);
+
+	if (pRtlGetVersion(&osvi) != 0)
+		return 0; /* Detection failed */
+
+	return osvi.dwMajorVersion < 6;
+}
+#endif /* not __MINGW32__ */
+
+
+/* return has only meaning for tinyfd_query */
+int tinyfd_notifyPopupW(
+	wchar_t const* aTitle, /* NULL or L"" */
+	wchar_t const* aMessage, /* NULL or L"" may contain \n \t */
+	wchar_t const* aIconType) /* L"info" L"warning" L"error" */
+{
+	if (aTitle && !wcscmp(aTitle, L"tinyfd_query")) { strcpy(tinyfd_response, "windows_wchar"); return 1; }
+	if (quoteDetectedW(aTitle)) return tinyfd_notifyPopupW(L"INVALID TITLE WITH QUOTES", aMessage, aIconType);
+	if (quoteDetectedW(aMessage)) return tinyfd_notifyPopupW(aTitle, L"INVALID MESSAGE WITH QUOTES", aIconType);
+
+#if defined(__MINGW32__)
+	return tinyfd_notifyPopupVBS(aTitle, aMessage, aIconType);
+#else
+	if (IsBelowVista())
+	{
+		return tinyfd_notifyPopupVBS(aTitle, aMessage, aIconType);
+	}
+	else
+	{
+		return tinyfd_notifyPopupVista11(aTitle, aMessage, aIconType);
+	}
 #endif
-				L"%ls\\tinyfd.vbs", _wgetenv(L"TEMP"));
-		}
-		else
+}
+
+
+typedef struct
+{
+	wchar_t result[MAX_PATH_OR_CMD];
+	HWND edit;
+	HWND showPasswordCheckbox;
+	WCHAR passwordChar;
+	HINSTANCE instance;
+	int cancelled;
+	int password;
+} InputDialogState;
+
+
+static LRESULT CALLBACK
+InputDialogProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam)
+{
+	InputDialogState* state;
+	CREATESTRUCTW* cs;
+	HFONT font;
+	HWND prompt;
+	HWND ok;
+	HWND cancel;
+
+	state = (InputDialogState*)
+		GetWindowLongPtrW(hwnd, GWLP_USERDATA);
+
+	switch (msg)
+	{
+	case WM_NCCREATE:
+		cs = (CREATESTRUCTW*)lParam;
+		state = (InputDialogState*)cs->lpCreateParams;
+
+		SetWindowLongPtrW(
+			hwnd, GWLP_USERDATA, (LONG_PTR)state);
+
+		return DefWindowProcW(hwnd, msg, wParam, lParam);
+
+	case WM_CREATE:
+		font = (HFONT)GetStockObject(DEFAULT_GUI_FONT);
+
+		prompt = CreateWindowExW(
+			0, L"STATIC", L"Enter a value:",
+			WS_CHILD | WS_VISIBLE,
+			12, 12, 356, 22,
+			hwnd, NULL, state->instance, NULL);
+
+		state->edit = CreateWindowExW(
+			WS_EX_CLIENTEDGE, L"EDIT", L"",
+			WS_CHILD | WS_VISIBLE | WS_TABSTOP |
+			ES_AUTOHSCROLL |
+			(state->password ? ES_PASSWORD : 0),
+			12, 38, 356, 25,
+			hwnd, (HMENU)1001, state->instance, NULL);
+
+		/*
+		 * Show password checkbox.
+		 */
+		if (state->password)
 		{
-				swprintf(lDialogString,
-#if !defined(__BORLANDC__) && !defined(__TINYC__) && !(defined(__MINGW32__) && !defined(__MINGW64_VERSION_MAJOR))
-						lDialogStringLen,
-#endif
-				L"%ls\\tinyfd.hta", _wgetenv(L"TEMP"));
-		}
-		lIn = _wfopen(lDialogString, L"w");
-		if (!lIn)
-		{
-				free(lDialogString);
-				return NULL;
+			state->passwordChar = (WCHAR)SendMessageW(
+				state->edit,
+				EM_GETPASSWORDCHAR,
+				0, 0);
+
+			state->showPasswordCheckbox = CreateWindowExW(
+				0, L"BUTTON", L"Show password",
+				WS_CHILD | WS_VISIBLE | WS_TABSTOP |
+				BS_AUTOCHECKBOX,
+				12, 76, 150, 22,
+				hwnd, (HMENU)1002,
+				state->instance, NULL);
 		}
 
-		if ( aDefaultInput )
+		ok = CreateWindowExW(
+			0, L"BUTTON", L"OK",
+			WS_CHILD | WS_VISIBLE | WS_TABSTOP |
+			BS_DEFPUSHBUTTON,
+			192, 76 + (state->password ? 30 : 0),
+			84, 27,
+			hwnd, (HMENU)IDOK, state->instance, NULL);
+
+		cancel = CreateWindowExW(
+			0, L"BUTTON", L"Cancel",
+			WS_CHILD | WS_VISIBLE | WS_TABSTOP,
+			284, 76 + (state->password ? 30 : 0),
+			84, 27,
+			hwnd, (HMENU)IDCANCEL, state->instance, NULL);
+
+		SendMessageW(prompt, WM_SETFONT, (WPARAM)font, TRUE);
+		SendMessageW(state->edit, WM_SETFONT, (WPARAM)font, TRUE);
+		SendMessageW(ok, WM_SETFONT, (WPARAM)font, TRUE);
+		SendMessageW(cancel, WM_SETFONT, (WPARAM)font, TRUE);
+
+		if (state->showPasswordCheckbox)
+			SendMessageW(
+				state->showPasswordCheckbox,
+				WM_SETFONT, (WPARAM)font, TRUE);
+
+		return 0;
+
+	case WM_COMMAND:
+		switch (LOWORD(wParam))
 		{
-				wcscpy(lDialogString, L"Dim result:result=InputBox(\"");
-				if (aMessage && wcslen(aMessage))
+		case 1002:
+			if (HIWORD(wParam) == BN_CLICKED)
+			{
+				if (IsDlgButtonChecked(hwnd, 1002) ==
+					BST_CHECKED)
 				{
-										wcscpy(lBuff, aMessage);
-										replaceWchar(lBuff, L'\n', L' ');
-										wcscat(lDialogString, lBuff);
+					/* Show password. */
+					SendMessageW(
+						state->edit,
+						EM_SETPASSWORDCHAR,
+						0, 0);
 				}
-				wcscat(lDialogString, L"\",\"");
-				if (aTitle) wcscat(lDialogString, aTitle);
-				wcscat(lDialogString, L"\",\"");
-
-				if (aDefaultInput && wcslen(aDefaultInput))
+				else
 				{
-										wcscpy(lBuff, aDefaultInput);
-										replaceWchar(lBuff, L'\n', L' ');
-										wcscat(lDialogString, lBuff);
+					/* Hide password. */
+					SendMessageW(
+						state->edit,
+						EM_SETPASSWORDCHAR,
+						state->passwordChar, 0);
 				}
-				wcscat(lDialogString, L"\"):If IsEmpty(result) then:WScript.Echo 0");
-				wcscat(lDialogString, L":Else: WScript.Echo \"1\" & result : End If");
+
+				InvalidateRect(state->edit, NULL, TRUE);
+				UpdateWindow(state->edit);
+			}
+			return 0;
+
+		case IDOK:
+			GetWindowTextW(
+				state->edit,
+				state->result,
+				MAX_PATH_OR_CMD);
+
+			DestroyWindow(hwnd);
+			return 0;
+
+		case IDCANCEL:
+			state->cancelled = 1;
+			DestroyWindow(hwnd);
+			return 0;
 		}
-		else
+		break;
+
+	case WM_CLOSE:
+		state->cancelled = 1;
+		DestroyWindow(hwnd);
+		return 0;
+
+	case WM_NCDESTROY:
+		SetWindowLongPtrW(hwnd, GWLP_USERDATA, 0);
+		return DefWindowProcW(hwnd, msg, wParam, lParam);
+	}
+
+	return DefWindowProcW(hwnd, msg, wParam, lParam);
+}
+
+
+/*
+ * Returns a pointer to a static wide-character buffer on success.
+ * Returns NULL on cancellation or error.
+ *
+ * The returned buffer must NOT be freed.
+ * Its contents are overwritten by the next call.
+ */
+wchar_t* tinyfd_inputBoxW(
+	const wchar_t* aTitle,
+	const wchar_t* aMessage,
+	const wchar_t* aDefaultInput)
+{
+	const wchar_t* lClassName;
+	static wchar_t lResult[MAX_PATH_OR_CMD];
+
+	InputDialogState state;
+	WNDCLASSW wc;
+	MSG msg;
+	RECT rc;
+	HWND dialog;
+	HWND prompt;
+	BOOL registered;
+	BOOL r;
+
+	lClassName = L"TinyInputDialogClass";
+
+	memset(&state, 0, sizeof(state));
+	memset(&wc, 0, sizeof(wc));
+
+	registered = FALSE;
+
+	if (aTitle && !wcscmp(aTitle, L"tinyfd_query"))
+	{
+		strcpy(tinyfd_response, "windows_wchar");
+		return (wchar_t*)1;
+	}
+
+	if (quoteDetectedW(aTitle))
+		return tinyfd_inputBoxW(
+			L"INVALID TITLE WITH QUOTES",
+			aMessage, aDefaultInput);
+
+	if (quoteDetectedW(aMessage))
+		return tinyfd_inputBoxW(
+			aTitle,
+			L"INVALID MESSAGE WITH QUOTES",
+			aDefaultInput);
+
+	if (quoteDetectedW(aDefaultInput))
+		return tinyfd_inputBoxW(
+			aTitle, aMessage,
+			L"INVALID DEFAULT_INPUT WITH QUOTES: use the GRAVE ACCENT \\x60 instead.");
+
+	lResult[0] = L'\0';
+
+	state.instance = GetModuleHandleW(NULL);
+
+	/* NULL default input means password mode. */
+	state.password = (aDefaultInput == NULL);
+
+	wc.lpfnWndProc = InputDialogProc;
+	wc.hInstance = state.instance;
+	wc.lpszClassName = lClassName;
+	wc.hCursor = LoadCursorW(NULL, MAKEINTRESOURCEW(32512));
+	wc.hbrBackground = (HBRUSH)(COLOR_BTNFACE + 1);
+
+	if (RegisterClassW(&wc))
+	{
+		registered = TRUE;
+	}
+	else if (GetLastError() != ERROR_CLASS_ALREADY_EXISTS)
+	{
+		return NULL;
+	}
+
+	dialog = CreateWindowExW(
+		WS_EX_DLGMODALFRAME,
+		lClassName,
+		aTitle ? aTitle : L"Input",
+		WS_CAPTION | WS_SYSMENU | WS_POPUP | WS_VISIBLE,
+		CW_USEDEFAULT, CW_USEDEFAULT,
+		392, state.password ? 175 : 145,
+		GetActiveWindow(), NULL,
+		state.instance, &state);
+
+	if (!dialog)
+	{
+		if (registered)
+			UnregisterClassW(lClassName, state.instance);
+		return NULL;
+	}
+
+	prompt = FindWindowExW(
+		dialog, NULL, L"STATIC", NULL);
+
+	if (prompt)
+		SetWindowTextW(
+			prompt,
+			aMessage ? aMessage : L"Enter a value:");
+
+	/*
+	 * If aDefaultInput is not NULL, show its contents as normal text.
+	 * If aDefaultInput is NULL, leave the password field empty.
+	 */
+	if (state.edit && aDefaultInput != NULL)
+		SetWindowTextW(state.edit, aDefaultInput);
+
+	GetWindowRect(dialog, &rc);
+
+	SetWindowPos(
+		dialog, HWND_TOP,
+		(GetSystemMetrics(SM_CXSCREEN) -
+			(rc.right - rc.left)) / 2,
+		(GetSystemMetrics(SM_CYSCREEN) -
+			(rc.bottom - rc.top)) / 2,
+		0, 0, SWP_NOSIZE | SWP_SHOWWINDOW);
+
+	SetForegroundWindow(dialog);
+	SetFocus(state.edit);
+
+	while (IsWindow(dialog))
+	{
+		r = GetMessageW(&msg, NULL, 0, 0);
+
+		if (r <= 0)
 		{
-				wcscpy(lDialogString, L"\n\
-<html>\n\
-<head>\n\
-<title>");
-				if (aTitle) wcscat(lDialogString, aTitle);
-				wcscat(lDialogString, L"</title>\n\
-</head>\n\
-<HTA:APPLICATION\n\
-ID = 'tinyfdHTA'\n\
-APPLICATIONNAME = 'tinyfd_inputBox'\n\
-MINIMIZEBUTTON = 'no'\n\
-MAXIMIZEBUTTON = 'no'\n\
-BORDER = 'dialog'\n\
-SCROLL = 'no'\n\
-SINGLEINSTANCE = 'yes'\n\
-WINDOWSTATE = 'hidden'>\n\
-\n\
-<script language = 'VBScript'>\n\
-\n\
-intWidth = Screen.Width/4\n\
-intHeight = Screen.Height/6\n\
-ResizeTo intWidth, intHeight\n\
-MoveTo((Screen.Width/2)-(intWidth/2)),((Screen.Height/2)-(intHeight/2))\n\
-result = 0\n\
-\n\
-Sub Window_onLoad\n\
-txt_input.Focus\n\
-End Sub\n\
-\n");
+			state.cancelled = 1;
 
-				wcscat(lDialogString, L"\
-Sub Window_onUnload\n\
-Set objFSO = CreateObject(\"Scripting.FileSystemObject\")\n\
-Set oShell = CreateObject(\"WScript.Shell\")\n\
-strTempFolder = oShell.ExpandEnvironmentStrings(\"%TEMP%\")\n\
-Set objFile = objFSO.CreateTextFile(strTempFolder & \"\\tinyfd.txt\",True,True)\n\
-If result = 1 Then\n\
-objFile.Write 1 & txt_input.Value\n\
-Else\n\
-objFile.Write 0\n\
-End If\n\
-objFile.Close\n\
-End Sub\n\
-\n\
-Sub Run_ProgramOK\n\
-result = 1\n\
-window.Close\n\
-End Sub\n\
-\n\
-Sub Run_ProgramCancel\n\
-window.Close\n\
-End Sub\n\
-\n");
+			if (r == 0)
+				PostQuitMessage((int)msg.wParam);
 
-				wcscat(lDialogString, L"Sub Default_Buttons\n\
-If Window.Event.KeyCode = 13 Then\n\
-btn_OK.Click\n\
-ElseIf Window.Event.KeyCode = 27 Then\n\
-btn_Cancel.Click\n\
-End If\n\
-End Sub\n\
-\n\
-</script>\n\
-<body style = 'background-color:#EEEEEE' onkeypress = 'vbs:Default_Buttons' align = 'top'>\n\
-<table width = '100%' height = '80%' align = 'center' border = '0'>\n\
-<tr border = '0'>\n\
-<td align = 'left' valign = 'middle' style='Font-Family:Arial'>\n");
+			if (IsWindow(dialog))
+				DestroyWindow(dialog);
 
-				wcscat(lDialogString, aMessage ? aMessage : L"");
-
-				wcscat(lDialogString, L"\n\
-</td>\n\
-<td align = 'right' valign = 'middle' style = 'margin-top: 0em'>\n\
-<table  align = 'right' style = 'margin-right: 0em;'>\n\
-<tr align = 'right' style = 'margin-top: 5em;'>\n\
-<input type = 'button' value = 'OK' name = 'btn_OK' onClick = 'vbs:Run_ProgramOK' style = 'width: 5em; margin-top: 2em;'><br>\n\
-<input type = 'button' value = 'Cancel' name = 'btn_Cancel' onClick = 'vbs:Run_ProgramCancel' style = 'width: 5em;'><br><br>\n\
-</tr>\n\
-</table>\n\
-</td>\n\
-</tr>\n\
-</table>\n");
-
-				wcscat(lDialogString, L"<table width = '100%' height = '100%' align = 'center' border = '0'>\n\
-<tr>\n\
-<td align = 'left' valign = 'top'>\n\
-<input type = 'password' id = 'txt_input'\n\
-name = 'txt_input' value = '' style = 'float:left;width:100%' ><BR>\n\
-</td>\n\
-</tr>\n\
-</table>\n\
-</body>\n\
-</html>\n\
-"               ) ;
+			break;
 		}
-		fputws(lDialogString, lIn);
-		fclose(lIn);
 
-		if (aDefaultInput)
+		if (!IsDialogMessageW(dialog, &msg))
 		{
-				swprintf(lDialogString,
-#if !defined(__BORLANDC__) && !defined(__TINYC__) && !(defined(__MINGW32__) && !defined(__MINGW64_VERSION_MAJOR))
-						lDialogStringLen,
-#endif
-						L"%ls\\tinyfd.txt",_wgetenv(L"TEMP"));
-
-#ifdef TINYFD_NOCCSUNICODE
-								lFile = _wfopen(lDialogString, L"w");
-								fputc(0xFF, lFile);
-								fputc(0xFE, lFile);
-#else
-								lFile = _wfopen(lDialogString, L"wt, ccs=UNICODE"); /*or ccs=UTF-16LE*/
-#endif
-								fclose(lFile);
-
-				wcscpy(lDialogString, L"cmd.exe /c cscript.exe //U //Nologo ");
-				wcscat(lDialogString, L"\"%TEMP%\\tinyfd.vbs\" ");
-				wcscat(lDialogString, L">> \"%TEMP%\\tinyfd.txt\"");
+			TranslateMessage(&msg);
+			DispatchMessageW(&msg);
 		}
-		else
-		{
-				wcscpy(lDialogString,
-						L"cmd.exe /c mshta.exe \"%TEMP%\\tinyfd.hta\"");
-		}
+	}
 
-		/* wprintf ( "lDialogString: %ls\n" , lDialogString ) ; */
+	if (registered)
+		UnregisterClassW(lClassName, state.instance);
 
-		hiddenConsoleW(lDialogString, aTitle, 1);
+	if (state.cancelled)
+		return NULL;
 
-		swprintf(lDialogString,
-#if !defined(__BORLANDC__) && !defined(__TINYC__) && !(defined(__MINGW32__) && !defined(__MINGW64_VERSION_MAJOR))
-				lDialogStringLen,
-#endif
-								L"%ls\\tinyfd.txt", _wgetenv(L"TEMP"));
-				/* wprintf(L"lDialogString: %ls\n", lDialogString); */
-#ifdef TINYFD_NOCCSUNICODE
-				if (!(lIn = _wfopen(lDialogString, L"r")))
-#else
-				if (!(lIn = _wfopen(lDialogString, L"rt, ccs=UNICODE"))) /*or ccs=UTF-16LE*/
-#endif
-				{
-				_wremove(lDialogString);
-				free(lDialogString);
-				return NULL;
-		}
+	wcsncpy(lResult, state.result, MAX_PATH_OR_CMD - 1);
+	lResult[MAX_PATH_OR_CMD - 1] = L'\0';
 
-				memset(lBuff, 0, MAX_PATH_OR_CMD * sizeof(wchar_t) );
-
-#ifdef TINYFD_NOCCSUNICODE
-				fgets((char *)lBuff, 2*MAX_PATH_OR_CMD, lIn);
-#else
-				fgetws(lBuff, MAX_PATH_OR_CMD, lIn);
-#endif
-				fclose(lIn);
-				wipefileW(lDialogString);
-				_wremove(lDialogString);
-
-				if (aDefaultInput)
-				{
-						swprintf(lDialogString,
-#if !defined(__BORLANDC__) && !defined(__TINYC__) && !(defined(__MINGW32__) && !defined(__MINGW64_VERSION_MAJOR))
-						lDialogStringLen,
-#endif
-						L"%ls\\tinyfd.vbs", _wgetenv(L"TEMP"));
-		}
-		else
-		{
-				swprintf(lDialogString,
-#if !defined(__BORLANDC__) && !defined(__TINYC__) && !(defined(__MINGW32__) && !defined(__MINGW64_VERSION_MAJOR))
-						lDialogStringLen,
-#endif
-						L"%ls\\tinyfd.hta", _wgetenv(L"TEMP"));
-		}
-		_wremove(lDialogString);
-		free(lDialogString);
-		/* wprintf( L"lBuff: %ls\n" , lBuff ) ; */
-#ifdef TINYFD_NOCCSUNICODE
-				lResult = !wcsncmp(lBuff+1, L"1", 1);
-#else
-				lResult = !wcsncmp(lBuff, L"1", 1);
-#endif
-
-		/* printf( "lResult: %d \n" , lResult ) ; */
-		if (!lResult)
-		{
-			return NULL ;
-		}
-
-		/* wprintf( "lBuff+1: %ls\n" , lBuff+1 ) ; */
-
-#ifdef TINYFD_NOCCSUNICODE
-				if (aDefaultInput)
-				{
-						lDialogStringLen = wcslen(lBuff) ;
-						lBuff[lDialogStringLen - 1] = L'\0';
-						lBuff[lDialogStringLen - 2] = L'\0';
-				}
-				return lBuff + 2;
-#else
-				if (aDefaultInput) lBuff[wcslen(lBuff) - 1] = L'\0';
-				return lBuff + 1;
-#endif
+	return lResult;
 }
 
 
@@ -1945,9 +2187,9 @@ wchar_t * tinyfd_selectFolderDialogW(
 		static wchar_t lBuff[MAX_PATH_OR_CMD];
 		wchar_t * lRetval;
 
-		BROWSEINFOW bInfo;
 		LPITEMIDLIST lpItem;
 		HRESULT lHResult;
+		BROWSEINFOW bInfo = { 0 } ;
 
 		if (aTitle&&!wcscmp(aTitle, L"tinyfd_query")){ strcpy(tinyfd_response, "windows_wchar"); return (wchar_t *)1; }
 
@@ -1962,7 +2204,9 @@ wchar_t * tinyfd_selectFolderDialogW(
 		bInfo.lpszTitle = aTitle && wcslen(aTitle) ? aTitle : NULL;
 		if (lHResult == S_OK || lHResult == S_FALSE)
 		{
+#ifndef __DMC__
 				bInfo.ulFlags = BIF_USENEWUI;
+#endif
 		}
 		bInfo.lpfn = BrowseCallbackProcW;
 		bInfo.lParam = (LPARAM)aDefaultPath;
@@ -2423,7 +2667,7 @@ static int dialogPresent(void)
 	if (!tinyfd_allowCursesDialogs) return 0;
 	if (lDialogPresent < 0)
 	{
-		lIn = _popen("where dialog.exe", "r");
+		lIn = ( FILE * ) _popen("where dialog.exe", "r");
 		if ( ! lIn )
 		{
 				lDialogPresent = 0 ;
@@ -2535,7 +2779,8 @@ static int messageBoxWinConsole(
 		/*if (tinyfd_verbose) printf( "lDialogString: %s\n" , lDialogString ) ;*/
 		system( lDialogString ) ;
 
-		if (!(lIn = fopen(lDialogFile, "r")))
+		lIn = ( FILE * ) fopen(lDialogFile, "r");
+		if ( ! lIn )
 		{
 				remove(lDialogFile);
 				return 0 ;
@@ -2630,7 +2875,8 @@ static int inputBoxWinConsole(
 		/* printf( "lDialogString: %s\n" , lDialogString ) ; */
 		system( lDialogString ) ;
 
-		if (!(lIn = fopen(lDialogFile, "r")))
+		lIn = ( FILE * ) fopen(lDialogFile, "r");
+		if ( ! lIn )
 		{
 				remove(lDialogFile);
 								aoBuff[0] = '\0';
@@ -2706,7 +2952,8 @@ static char * saveFileDialogWinConsole(
 		/* printf( "lDialogString: %s\n" , lDialogString ) ; */
 		system( lDialogString ) ;
 
-		if (!(lIn = fopen(lPathAndFile, "r")))
+		lIn = ( FILE * ) fopen(lPathAndFile, "r");
+		if ( ! lIn )
 		{
 				remove(lPathAndFile);
 				return NULL;
@@ -2771,7 +3018,8 @@ static char * openFileDialogWinConsole(
 		/* printf( "lDialogString: %s\n" , lDialogString ) ; */
 		system( lDialogString ) ;
 
-		if (!(lIn = fopen(lFilterPatterns, "r")))
+		lIn = ( FILE * ) fopen(lFilterPatterns, "r");
+		if ( ! lIn )
 		{
 				remove(lFilterPatterns);
 				return NULL;
@@ -2830,7 +3078,8 @@ static char * selectFolderDialogWinConsole(
 		/* printf( "lDialogString: %s\n" , lDialogString ) ; */
 		system( lDialogString ) ;
 
-		if (!(lIn = fopen(lString, "r")))
+		lIn = ( FILE * ) fopen(lString, "r") ;
+		if ( ! lIn )
 		{
 				remove(lString);
 				return NULL;
@@ -2982,19 +3231,17 @@ int tinyfd_notifyPopup(
 		char const * aMessage , /* NULL or "" may contain \n \t */
 		char const * aIconType ) /* "info" "warning" "error" */
 {
-		if (tfd_quoteDetected(aTitle)) return tinyfd_notifyPopup("INVALID TITLE WITH QUOTES", aMessage, aIconType);
-		if (tfd_quoteDetected(aMessage)) return tinyfd_notifyPopup(aTitle, "INVALID MESSAGE WITH QUOTES", aIconType);
+	if (tfd_quoteDetected(aTitle)) return tinyfd_notifyPopup("INVALID TITLE WITH QUOTES", aMessage, aIconType);
+	if (tfd_quoteDetected(aMessage)) return tinyfd_notifyPopup(aTitle, "INVALID MESSAGE WITH QUOTES", aIconType);
 
-	if ( powershellPresent() && (!tinyfd_forceConsole || !(
-			GetConsoleWindow() ||
-			dialogPresent()))
-						&& (!getenv("SSH_CLIENT") || getenvDISPLAY()))
+	if ( powershellPresent()
+		&& ( !tinyfd_forceConsole || !(GetConsoleWindow() || dialogPresent()) )
+		&& (!getenv("SSH_CLIENT") || getenvDISPLAY()) )
 	{
-			if (aTitle&&!strcmp(aTitle,"tinyfd_query")){strcpy(tinyfd_response,"windows");return 1;}
-			return notifyWinGui(aTitle, aMessage, aIconType);
+		if (aTitle&&!strcmp(aTitle,"tinyfd_query")){strcpy(tinyfd_response,"windows");return 1;}
+		return notifyWinGui(aTitle, aMessage, aIconType);
 	}
-	else
-			return tinyfd_messageBox(aTitle, aMessage, "ok" , aIconType, 0);
+	else return tinyfd_messageBox(aTitle, aMessage, "ok" , aIconType, 0);
 }
 
 
@@ -3328,16 +3575,16 @@ char * tinyfd_colorChooser(
 		unsigned char const aDefaultRGB[3], /* { 0 , 255 , 255 } */
 		unsigned char aoResultRGB[3]) /* { 0 , 0 , 0 } */
 {
-		static char lDefaultHexRGB[16];
+	static char lDefaultHexRGB[16];
 	int i;
 	char * p ;
-		char * lPointerInputBox;
-		char lString[MAX_PATH_OR_CMD];
+	char * lPointerInputBox;
+	char lString[MAX_PATH_OR_CMD];
 
-		lDefaultHexRGB[0] = '\0';
+	lDefaultHexRGB[0] = '\0';
 
-		if (tfd_quoteDetected(aTitle)) return tinyfd_colorChooser("INVALID TITLE WITH QUOTES", aDefaultHexRGB, aDefaultRGB, aoResultRGB);
-		if (tfd_quoteDetected(aDefaultHexRGB)) return tinyfd_colorChooser(aTitle, "INVALID DEFAULT_HEX_RGB WITH QUOTES: use the GRAVE ACCENT \\x60 instead.", aDefaultRGB, aoResultRGB);
+	if (tfd_quoteDetected(aTitle)) return tinyfd_colorChooser("INVALID TITLE WITH QUOTES", aDefaultHexRGB, aDefaultRGB, aoResultRGB);
+	if (tfd_quoteDetected(aDefaultHexRGB)) return tinyfd_colorChooser(aTitle, "INVALID DEFAULT_HEX_RGB WITH QUOTES: use the GRAVE ACCENT \\x60 instead.", aDefaultRGB, aoResultRGB);
 
 	if ( (!tinyfd_forceConsole || !( GetConsoleWindow() || dialogPresent()) )
 				&& (!getenv("SSH_CLIENT") || getenvDISPLAY()))
@@ -3376,22 +3623,22 @@ char * tinyfd_colorChooser(
 
 	if ( !p || (strlen(p) != 7) || (p[0] != '#') )
 	{
-			return NULL ;
+		return NULL ;
 	}
 	for ( i = 1 ; i < 7 ; i ++ )
 	{
-			if ( ! isxdigit( (int) p[i] ) )
-			{
-					return NULL ;
-			}
+		if ( ! isxdigit( (int) p[i] ) )
+		{
+				return NULL ;
+		}
 	}
 	Hex2RGB(p,aoResultRGB);
 
-		strcpy(lDefaultHexRGB, p);
+	strcpy(lDefaultHexRGB, p);
 
-		if (lPointerInputBox) strcpy(lPointerInputBox, lString); /* restore its previous content to tinyfd_inputBox */
+	if (lPointerInputBox) strcpy(lPointerInputBox, lString); /* restore its previous content to tinyfd_inputBox */
 
-		return lDefaultHexRGB;
+	return lDefaultHexRGB;
 }
 
 
@@ -3403,13 +3650,19 @@ static char gPythonName[16];
 
 int tfd_isDarwin(void)
 {
-		static int lsIsDarwin = -1 ;
-		struct utsname lUtsname ;
-		if ( lsIsDarwin < 0 )
-		{
-				lsIsDarwin = !uname(&lUtsname) && !strcmp(lUtsname.sysname,"Darwin") ;
-		}
-		return lsIsDarwin ;
+	static int lIsDarwin = -1 ;
+	struct utsname lUtsname ;
+	if ( lIsDarwin < 0 ) lIsDarwin = !uname(&lUtsname) && !strcmp(lUtsname.sysname,"Darwin") ;
+	return lIsDarwin ;
+}
+
+
+int tfd_isHaiku(void)
+{
+	static int lIsHaiku = -1 ;
+	struct utsname lUtsname ;
+	if ( lIsHaiku < 0 ) lIsHaiku = !uname(&lUtsname) && !strcmp(lUtsname.sysname,"Haiku") ;
+	return lIsHaiku ;
 }
 
 
@@ -3441,7 +3694,7 @@ static int detectPresence( char const * aExecutable )
 
    strcat( lTestedString , aExecutable ) ;
    strcat( lTestedString, " 2>/dev/null ");
-   lIn = popen( lTestedString , "r" ) ;
+   lIn = ( FILE * ) popen( lTestedString , "r" ) ;
    if ( ( fgets( lBuff , sizeof( lBuff ) , lIn ) != NULL )
 	&& ( ! strchr( lBuff , ':' ) ) && ( strncmp(lBuff, "no ", 3) ) )
    {   /* present */
@@ -3473,21 +3726,21 @@ static int detectPresence( char const * aExecutable )
 
 static char * getVersion( char const * aExecutable ) /*version must be first numeral*/
 {
-		static char lBuff[MAX_PATH_OR_CMD] ;
-		char lTestedString[MAX_PATH_OR_CMD] ;
-		FILE * lIn ;
-		char * lTmp ;
+	static char lBuff[MAX_PATH_OR_CMD] ;
+	char lTestedString[MAX_PATH_OR_CMD] ;
+	FILE * lIn ;
+	char * lTmp ;
 
 	strcpy( lTestedString , aExecutable ) ;
 	strcat( lTestedString , " --version" ) ;
 
-	lIn = popen( lTestedString , "r" ) ;
-		lTmp = fgets( lBuff , sizeof( lBuff ) , lIn ) ;
-		pclose( lIn ) ;
+	lIn = ( FILE * ) popen( lTestedString , "r" ) ;
+	lTmp = fgets( lBuff , sizeof( lBuff ) , lIn ) ;
+	pclose( lIn ) ;
 
-		lTmp += strcspn(lTmp,"0123456789");
-		 /* printf("lTmp:%s\n", lTmp); */
-		return lTmp ;
+	lTmp += strcspn(lTmp,"0123456789");
+	 /* printf("lTmp:%s\n", lTmp); */
+	return lTmp ;
 }
 
 
@@ -3495,13 +3748,23 @@ static int * getMajorMinorPatch( char const * aExecutable )
 {
 		static int lArray[3] ;
 		char * lTmp ;
+		char * lRest ;
 
 		lTmp = (char *) getVersion(aExecutable);
+		lRest = lTmp ;
+
+#if defined(_POSIX_C_SOURCE) && _POSIX_C_SOURCE >= 199506L
+		lArray[0] = atoi( strtok_r(lTmp," ,.-", & lRest) ) ;
+		lArray[1] = atoi( strtok_r(0," ,.-", & lRest) ) ;
+		lArray[2] = atoi( strtok_r(0," ,.-", & lRest) ) ;
+#else
+		(void) lRest ;
 		lArray[0] = atoi( strtok(lTmp," ,.-") ) ;
-		/* printf("lArray0 %d\n", lArray[0]); */
 		lArray[1] = atoi( strtok(0," ,.-") ) ;
-		/* printf("lArray1 %d\n", lArray[1]); */
 		lArray[2] = atoi( strtok(0," ,.-") ) ;
+#endif
+		/* printf("lArray0 %d\n", lArray[0]); */
+		/* printf("lArray1 %d\n", lArray[1]); */
 		/* printf("lArray2 %d\n", lArray[2]); */
 
 		if ( !lArray[0] && !lArray[1] && !lArray[2] ) return NULL;
@@ -3511,20 +3774,20 @@ static int * getMajorMinorPatch( char const * aExecutable )
 
 static int tryCommand( char const * aCommand )
 {
-		char lBuff[MAX_PATH_OR_CMD] ;
-		FILE * lIn ;
+	char lBuff[MAX_PATH_OR_CMD] ;
+	FILE * lIn ;
 
-		lIn = popen( aCommand , "r" ) ;
-		if ( fgets( lBuff , sizeof( lBuff ) , lIn ) == NULL )
-		{       /* present */
-				pclose( lIn ) ;
-				return 1 ;
-		}
-		else
-		{
-				pclose( lIn ) ;
-				return 0 ;
-		}
+	lIn = ( FILE * ) popen( aCommand , "r" ) ;
+	if ( fgets( lBuff , sizeof( lBuff ) , lIn ) == NULL )
+	{       /* present */
+			pclose( lIn ) ;
+			return 1 ;
+	}
+	else
+	{
+			pclose( lIn ) ;
+			return 0 ;
+	}
 
 }
 
@@ -3550,6 +3813,9 @@ static char * dialogNameOnly(void)
 				{
 						strcpy(lDialogName , "" );
 				}
+				else if ( * strcpy(lDialogName , "bsddialog" )
+						&& detectPresence( lDialogName ) )
+				{}
 				else if ( tfd_isDarwin() && * strcpy(lDialogName , "/opt/local/bin/dialog" )
 						&& detectPresence( lDialogName ) )
 				{}
@@ -3576,6 +3842,7 @@ int isDialogVersionBetter09b(void)
 		char * lMinorP ;
 		char * lLetter ;
 		char lBuff[128] ;
+		char * lRest ;
 
 		/*char lTest[128] = " 0.9b-20031126" ;*/
 
@@ -3584,18 +3851,31 @@ int isDialogVersionBetter09b(void)
 		/*lVersion = lTest ;*/
 		/*printf("lVersion %s\n", lVersion);*/
 		strcpy(lBuff,lVersion);
+		lRest = lVersion ;
+#if defined(_POSIX_C_SOURCE) && _POSIX_C_SOURCE >= 199506L
+		lMajor = atoi( strtok_r(lVersion," ,.-", & lRest) ) ;
+		lMinorP = strtok_r(0," ,.-abcdefghijklmnopqrstuvxyz", & lRest);
+		lDate = atoi( strtok_r(0," ,.-", & lRest) ) ;
+#else
+		(void) lRest ;
 		lMajor = atoi( strtok(lVersion," ,.-") ) ;
-		/*printf("lMajor %d\n", lMajor);*/
 		lMinorP = strtok(0," ,.-abcdefghijklmnopqrstuvxyz");
-		lMinor = atoi( lMinorP ) ;
-		/*printf("lMinor %d\n", lMinor );*/
 		lDate = atoi( strtok(0," ,.-") ) ;
+#endif
+		/*printf("lMajor %d\n", lMajor);*/
 		if (lDate<0) lDate = - lDate;
 		/*printf("lDate %d\n", lDate);*/
 		lLetter = lMinorP + strlen(lMinorP) ;
+		lRest = lLetter ;
 		strcpy(lVersion,lBuff);
+#if defined(_POSIX_C_SOURCE) && _POSIX_C_SOURCE >= 199506L
+		strtok_r(lLetter," ,.-", & lRest);
+#else
 		strtok(lLetter," ,.-");
+#endif
 		/*printf("lLetter %s\n", lLetter);*/
+		lMinor = atoi( lMinorP ) ;
+		/*printf("lMinor %d\n", lMinor );*/
 		lResult = (lMajor > 0) || ( ( lMinor == 9 ) && (*lLetter == 'b') && (lDate >= 20031126) );
 		/*printf("lResult %d\n", lResult);*/
 		return lResult;
@@ -3773,9 +4053,22 @@ static int whiptailPresent(void)
 
 static int graphicMode(void)
 {
-		return !( tinyfd_forceConsole && (isTerminalRunning() || terminalName()) )
-						&& ( getenvDISPLAY()
-						|| (tfd_isDarwin() && (!getenv("SSH_TTY") || getenvDISPLAY() ) ) ) ;
+	static int lGraphicMode = -1 ;
+	
+	if ( lGraphicMode < 0 )
+	{
+		if ( getenvDISPLAY() ) lGraphicMode = 1 ;
+		else if ( tfd_isDarwin() || tfd_isHaiku() )
+		{
+			if ( getenv("SSH_TTY") ) lGraphicMode = 0 ;
+			else lGraphicMode = 1 ;
+		}
+		else lGraphicMode = 0 ;
+	}
+	/*printf("lGraphicMode %d %d\n", lGraphicMode);*/
+	if ( tinyfd_forceConsole && ( isTerminalRunning() || terminalName() ) ) return 0 ;	
+	
+	return lGraphicMode ;
 }
 
 
@@ -3801,7 +4094,7 @@ static int pactlPresent( void )
 		lPactlPresent = detectPresence("pactl") ;
 		if ( lPactlPresent )
 		{
-			lIn = popen( "pactl info | grep -iF pulseaudio" , "r" ) ;
+			lIn = ( FILE * ) popen( "pactl info | grep -iF pulseaudio" , "r" ) ;
 			if ( ! (fgets( lBuff , sizeof( lBuff ) , lIn ) && ! strstr(lBuff, "PipeWire") ) )
 			{
 				lPactlPresent = 0 ;
@@ -3932,6 +4225,17 @@ static int notifysendPresent(void)
 }
 
 
+static int notifyPresent(void)
+{
+	static int lNotifyPresent = -1 ;
+	if ( lNotifyPresent < 0 )
+	{
+		lNotifyPresent = detectPresence("notify") ;
+	}
+	return lNotifyPresent && graphicMode( ) ;
+}
+
+
 static int perlPresent(void)
 {
    static int lPerlPresent = -1 ;
@@ -3943,7 +4247,7 @@ static int perlPresent(void)
 	  lPerlPresent = detectPresence("perl") ;
 	  if (lPerlPresent)
 	  {
-		 lIn = popen("perl -MNet::DBus -e \"Net::DBus->session->get_service('org.freedesktop.Notifications')\" 2>&1", "r");
+		 lIn = ( FILE * ) popen("perl -MNet::DBus -e \"Net::DBus->session->get_service('org.freedesktop.Notifications')\" 2>&1", "r");
 		 if (fgets(lBuff, sizeof(lBuff), lIn) == NULL)
 		 {
 			lPerlPresent = 2;
@@ -3967,7 +4271,7 @@ static int afplayPresent(void)
 				lAfplayPresent = detectPresence("afplay") ;
 				if ( lAfplayPresent )
 				{
-						lIn = popen( "test -e /System/Library/Sounds/Ping.aiff || echo Ping" , "r" ) ;
+						lIn = ( FILE * ) popen( "test -e /System/Library/Sounds/Ping.aiff || echo Ping" , "r" ) ;
 						if ( fgets( lBuff , sizeof( lBuff ) , lIn ) == NULL )
 						{
 								lAfplayPresent = 2 ;
@@ -4026,7 +4330,7 @@ static int dunstifyPresent(void)
 		lDunstifyPresent = detectPresence( "dunstify" ) ;
 		if ( lDunstifyPresent )
 		{
-			lIn = popen( "dunstify -s" , "r" ) ;
+			lIn = ( FILE * ) popen( "dunstify -s" , "r" ) ;
 			lTmp = fgets( lBuff , sizeof( lBuff ) , lIn ) ;
 			pclose( lIn ) ;
 			/* printf("lTmp:%s\n", lTmp); */
@@ -4050,7 +4354,7 @@ static int dunstPresent(void)
 		lDunstPresent = detectPresence( "dunst" ) ;
 		if ( lDunstPresent )
 		{
-			lIn = popen( "ps -e | grep dunst | grep -v grep" , "r" ) ; /* add "| wc -l" to receive the number of lines */
+			lIn = ( FILE * ) popen( "ps -e | grep dunst | grep -v grep" , "r" ) ; /* add "| wc -l" to receive the number of lines */
 			lTmp = fgets( lBuff , sizeof( lBuff ) , lIn ) ;
 			pclose( lIn ) ;
 			/* if ( lTmp ) printf("lTmp:%s\n", lTmp); */
@@ -4063,36 +4367,60 @@ static int dunstPresent(void)
 }
 
 
+int tfd_shantyPresent(void)
+{
+	static int lShantyPresent = -1 ;
+	if ( lShantyPresent < 0 )
+	{
+		lShantyPresent = detectPresence("shanty") ;
+	}
+	/*printf("lShantyPresent %d\n", lShantyPresent);*/
+	return lShantyPresent && graphicMode( ) ;
+}
+
+
+int tfd_boxerPresent(void)
+{
+	static int lBoxerPresent = -1 ;
+	if ( lBoxerPresent < 0 )
+	{
+		lBoxerPresent = detectPresence("boxer") ;
+	}
+	/*printf("lBoxerPresent %d\n", lBoxerPresent);*/
+	return lBoxerPresent && graphicMode( ) ;
+}
+
+
 int tfd_qarmaPresent(void)
 {
-		static int lQarmaPresent = -1 ;
-		if ( lQarmaPresent < 0 )
-		{
-				lQarmaPresent = detectPresence("qarma") ;
-		}
-		return lQarmaPresent && graphicMode( ) ;
+	static int lQarmaPresent = -1 ;
+	if ( lQarmaPresent < 0 )
+	{
+		lQarmaPresent = detectPresence("qarma") ;
+	}
+	return lQarmaPresent && graphicMode( ) ;
 }
 
 
 int tfd_matedialogPresent(void)
 {
-		static int lMatedialogPresent = -1 ;
-		if ( lMatedialogPresent < 0 )
-		{
-				lMatedialogPresent = detectPresence("matedialog") ;
-		}
-		return lMatedialogPresent && graphicMode( ) ;
+	static int lMatedialogPresent = -1 ;
+	if ( lMatedialogPresent < 0 )
+	{
+		lMatedialogPresent = detectPresence("matedialog") ;
+	}
+	return lMatedialogPresent && graphicMode( ) ;
 }
 
 
 int tfd_shellementaryPresent(void)
 {
-		static int lShellementaryPresent = -1 ;
-		if ( lShellementaryPresent < 0 )
-		{
-				lShellementaryPresent = 0 ; /*detectPresence("shellementary"); shellementary is not ready yet */
-		}
-		return lShellementaryPresent && graphicMode( ) ;
+	static int lShellementaryPresent = -1 ;
+	if ( lShellementaryPresent < 0 )
+	{
+		lShellementaryPresent = 0 ; /*detectPresence("shellementary"); shellementary is not ready yet */
+	}
+	return lShellementaryPresent && graphicMode( ) ;
 }
 
 
@@ -4113,7 +4441,7 @@ int tfd_xpropPresent(void)
 
 	if ( ! lXpropReady )
 	{	/* xwayland Debian issue reported by Kay F. Jahnke and solved with his help */
-		lIn = popen( "xprop -root 32x '	$0' _NET_ACTIVE_WINDOW" , "r" ) ;
+		lIn = ( FILE * ) popen( "xprop -root 32x '	$0' _NET_ACTIVE_WINDOW" , "r" ) ;
 		if ( fgets( lBuff , sizeof( lBuff ) , lIn ) != NULL )
 		{
 			if ( ! strstr( lBuff , "not found" ) )
@@ -4128,66 +4456,58 @@ int tfd_xpropPresent(void)
 }
 
 
-int tfd_zenityPresent(void)
-{
-		static int lZenityPresent = -1 ;
-		if ( lZenityPresent < 0 )
-		{
-				lZenityPresent = detectPresence("zenity") ;
-		}
-		return lZenityPresent && graphicMode( ) ;
-}
-
-
 int tfd_yadPresent(void)
 {
-   static int lYadPresent = -1;
-   if (lYadPresent < 0)
-   {
-	  lYadPresent = detectPresence("yad");
-   }
-   return lYadPresent && graphicMode();
+	static int lYadPresent = -1;
+	if (lYadPresent < 0)
+	{
+		lYadPresent = detectPresence("yad");
+	}
+	return lYadPresent && graphicMode();
 }
 
 
-int tfd_zenity3Present(void)
+int tfd_zenityPresent(void)
 {
-		static int lZenity3Present = -1 ;
-		char lBuff[MAX_PATH_OR_CMD] ;
-		FILE * lIn ;
-				int lIntTmp ;
+	static int lZenityPresent = -1 ;
+	if ( lZenityPresent < 0 )
+	{
+		lZenityPresent = detectPresence("zenity") ;
+	}
+	return lZenityPresent && graphicMode( ) ;
+}
 
-		if ( lZenity3Present < 0 )
+
+int tfd_zenityVersion(void)
+{
+	static int lZenityVersion = -1 ;
+	char lBuff[MAX_PATH_OR_CMD] ;
+	FILE * lIn ;
+	char * lRest ;
+
+	if ( lZenityVersion < 0 )
+	{
+		if ( tfd_zenityPresent() )
 		{
-				lZenity3Present = 0 ;
-				if ( tfd_zenityPresent() )
-				{
-						lIn = popen( "zenity --version" , "r" ) ;
-						if ( fgets( lBuff , sizeof( lBuff ) , lIn ) != NULL )
-						{
-								if ( atoi(lBuff) >= 3 )
-								{
-									lZenity3Present = 3 ;
-									lIntTmp = atoi(strtok(lBuff,".")+2 ) ;
-									if ( lIntTmp >= 18 )
-									{
-											lZenity3Present = 5 ;
-									}
-									else if ( lIntTmp >= 10 )
-									{
-											lZenity3Present = 4 ;
-									}
-																}
-								else if ( ( atoi(lBuff) == 2 ) && ( atoi(strtok(lBuff,".")+2 ) >= 32 ) )
-								{
-										lZenity3Present = 2 ;
-								}
-								if (tinyfd_verbose) printf("zenity type %d\n", lZenity3Present);
-						}
-						pclose( lIn ) ;
-				}
+			lIn = ( FILE * ) popen( "zenity --version" , "r" ) ;
+			if ( fgets( lBuff , sizeof( lBuff ) , lIn ) != NULL )
+			{
+				lZenityVersion = 1000 * atoi( lBuff ) ;
+				lRest = lBuff ;
+#if defined(_POSIX_C_SOURCE) && _POSIX_C_SOURCE >= 199506L
+				lZenityVersion += atoi( strtok_r( lBuff, "." , & lRest) + 2 ) ;
+#else
+				(void) lRest ;
+				lZenityVersion += atoi( strtok( lBuff, "." ) + 2 ) ;
+#endif
+				/* 3018 , 3010 , 3000, 2032 was 5 , 4 , 3, 2 */ 
+			}
+			pclose( lIn ) ;
 		}
-		return graphicMode() ? lZenity3Present : 0 ;
+		else lZenityVersion = 0 ;
+		if (tinyfd_verbose) printf("lZenityVersion %d\n", lZenityVersion ) ;	
+	}
+	return graphicMode() ? lZenityVersion : 0 ;
 }
 
 
@@ -4213,7 +4533,7 @@ int tfd_kdialogPresent(void)
         lKdialogPresent = detectPresence("kdialog") ;
         if ( lKdialogPresent && !getenv("SSH_TTY") )
         {
-            lIn = popen( "kdialog --attach 2>&1" , "r" ) ;
+            lIn = ( FILE * ) popen( "kdialog --attach 2>&1" , "r" ) ;
             if ( fgets( lBuff , sizeof( lBuff ) , lIn ) != NULL )
             {
                 if ( ! strstr( "Unknown" , lBuff ) )
@@ -4227,7 +4547,7 @@ int tfd_kdialogPresent(void)
             if (lKdialogPresent == 2)
             {
                 lKdialogPresent = 1 ;
-                lIn = popen( "kdialog --passivepopup 2>&1" , "r" ) ;
+                lIn = ( FILE * ) popen( "kdialog --passivepopup 2>&1" , "r" ) ;
                 if ( fgets( lBuff , sizeof( lBuff ) , lIn ) != NULL )
                 {
                     if ( ! strstr( "Unknown" , lBuff ) )
@@ -4254,7 +4574,7 @@ static int osx9orBetter(void)
 		if ( lOsx9orBetter < 0 )
 		{
 				lOsx9orBetter = 0 ;
-				lIn = popen( "osascript -e 'set osver to system version of (system info)'" , "r" ) ;
+				lIn = ( FILE * ) popen( "osascript -e 'set osver to system version of (system info)'" , "r" ) ;
 				V = 0 ;
 				if ( ( fgets( lBuff , sizeof( lBuff ) , lIn ) != NULL )
 						&& ( 2 == sscanf(lBuff, "%d.%d", &V, &v) ) )
@@ -4381,8 +4701,8 @@ notify=dbus.Interface(notif,'org.freedesktop.Notifications');\nexcept:\n\tprint(
 
 static void sigHandler(int signum)
 {
-    FILE * lIn ;
-    if ( ( lIn = popen( "pactl unload-module module-sine" , "r" ) ) )
+    FILE * lIn = ( FILE * ) popen( "pactl unload-module module-sine" , "r" );
+    if ( lIn )
     {
         pclose( lIn ) ;
     }
@@ -4448,9 +4768,10 @@ void tinyfd_beep(void)
 
     if (tinyfd_verbose) printf( "lDialogString: %s\n" , lDialogString ) ;
 
-    if ( ( lIn = popen( lDialogString , "r" ) ) )
+	lIn = ( FILE * ) popen( lDialogString , "r" ) ;
+    if ( lIn )
     {
-            pclose( lIn ) ;
+		pclose( lIn ) ;
     }
 
     if ( pactlPresent() )
@@ -4467,114 +4788,115 @@ int tinyfd_messageBox(
 		char const * aIconType , /* "info" "warning" "error" "question" */
 		int aDefaultButton ) /* 0 for cancel/no , 1 for ok/yes , 2 for no in yesnocancel */
 {
-		char lBuff[MAX_PATH_OR_CMD] ;
-		char * lDialogString = NULL ;
-		char * lpDialogString;
-		FILE * lIn ;
-		int lWasGraphicDialog = 0 ;
-		int lWasXterm = 0 ;
-		int lResult ;
-		char lChar ;
-		struct termios infoOri;
-		struct termios info;
-		size_t lTitleLen ;
-		size_t lMessageLen ;
+	char lBuff[MAX_PATH_OR_CMD] ;
+	char lBuff2[MAX_PATH_OR_CMD] ;
+	char * lDialogString = NULL ;
+	char * lpDialogString;
+	FILE * lIn ;
+	int lWasGraphicDialog = 0 ;
+	int lWasXterm = 0 ;
+	int lResult ;
+	char lChar ;
+	struct termios infoOri;
+	struct termios info;
+	size_t lTitleLen ;
+	size_t lMessageLen ;
 
-		lBuff[0]='\0';
+	lBuff[0]='\0';
 
-				if (tfd_quoteDetected(aTitle)) return tinyfd_messageBox("INVALID TITLE WITH QUOTES", aMessage, aDialogType, aIconType, aDefaultButton);
-				if (tfd_quoteDetected(aMessage)) return tinyfd_messageBox(aTitle, "INVALID MESSAGE WITH QUOTES", aDialogType, aIconType, aDefaultButton);
+	if (tfd_quoteDetected(aTitle)) return tinyfd_messageBox("INVALID TITLE WITH QUOTES", aMessage, aDialogType, aIconType, aDefaultButton);
+	if (tfd_quoteDetected(aMessage)) return tinyfd_messageBox(aTitle, "INVALID MESSAGE WITH QUOTES", aDialogType, aIconType, aDefaultButton);
 
-		lTitleLen =  aTitle ? strlen(aTitle) : 0 ;
-		lMessageLen =  aMessage ? strlen(aMessage) : 0 ;
-		if ( !aTitle || strcmp(aTitle,"tinyfd_query") )
+	lTitleLen =  aTitle ? strlen(aTitle) : 0 ;
+	lMessageLen =  aMessage ? strlen(aMessage) : 0 ;
+	if ( !aTitle || strcmp(aTitle,"tinyfd_query") )
+	{
+			lDialogString = (char *) malloc( MAX_PATH_OR_CMD + lTitleLen + lMessageLen );
+	}
+
+	if ( osascriptPresent( ) )
+	{
+		if (aTitle&&!strcmp(aTitle,"tinyfd_query")){strcpy(tinyfd_response,"applescript");return 1;}
+
+		strcpy( lDialogString , "osascript ");
+		if ( ! osx9orBetter() ) strcat( lDialogString , " -e 'tell application \"System Events\"' -e 'Activate'");
+		strcat( lDialogString , " -e 'try' -e 'set {vButton} to {button returned} of ( display dialog \"") ;
+		if ( aMessage && strlen(aMessage) )
 		{
-				lDialogString = (char *) malloc( MAX_PATH_OR_CMD + lTitleLen + lMessageLen );
+				strcat(lDialogString, aMessage) ;
 		}
-
-		if ( osascriptPresent( ) )
+		strcat(lDialogString, "\" ") ;
+		if ( aTitle && strlen(aTitle) )
 		{
-				if (aTitle&&!strcmp(aTitle,"tinyfd_query")){strcpy(tinyfd_response,"applescript");return 1;}
-
-				strcpy( lDialogString , "osascript ");
-				if ( ! osx9orBetter() ) strcat( lDialogString , " -e 'tell application \"System Events\"' -e 'Activate'");
-				strcat( lDialogString , " -e 'try' -e 'set {vButton} to {button returned} of ( display dialog \"") ;
-				if ( aMessage && strlen(aMessage) )
-				{
-						strcat(lDialogString, aMessage) ;
-				}
+				strcat(lDialogString, "with title \"") ;
+				strcat(lDialogString, aTitle) ;
 				strcat(lDialogString, "\" ") ;
-				if ( aTitle && strlen(aTitle) )
+		}
+		strcat(lDialogString, "with icon ") ;
+		if ( aIconType && ! strcmp( "error" , aIconType ) )
+		{
+				strcat(lDialogString, "stop " ) ;
+		}
+		else if ( aIconType && ! strcmp( "warning" , aIconType ) )
+		{
+				strcat(lDialogString, "caution " ) ;
+		}
+		else /* question or info */
+		{
+				strcat(lDialogString, "note " ) ;
+		}
+		if ( aDialogType && ! strcmp( "okcancel" , aDialogType ) )
+		{
+				if ( ! aDefaultButton )
 				{
-						strcat(lDialogString, "with title \"") ;
-						strcat(lDialogString, aTitle) ;
-						strcat(lDialogString, "\" ") ;
+						strcat( lDialogString ,"default button \"Cancel\" " ) ;
 				}
-				strcat(lDialogString, "with icon ") ;
-				if ( aIconType && ! strcmp( "error" , aIconType ) )
+		}
+		else if ( aDialogType && ! strcmp( "yesno" , aDialogType ) )
+		{
+				strcat( lDialogString ,"buttons {\"No\", \"Yes\"} " ) ;
+				if (aDefaultButton)
 				{
-						strcat(lDialogString, "stop " ) ;
-				}
-				else if ( aIconType && ! strcmp( "warning" , aIconType ) )
-				{
-						strcat(lDialogString, "caution " ) ;
-				}
-				else /* question or info */
-				{
-						strcat(lDialogString, "note " ) ;
-				}
-				if ( aDialogType && ! strcmp( "okcancel" , aDialogType ) )
-				{
-						if ( ! aDefaultButton )
-						{
-								strcat( lDialogString ,"default button \"Cancel\" " ) ;
-						}
-				}
-				else if ( aDialogType && ! strcmp( "yesno" , aDialogType ) )
-				{
-						strcat( lDialogString ,"buttons {\"No\", \"Yes\"} " ) ;
-						if (aDefaultButton)
-						{
-								strcat( lDialogString ,"default button \"Yes\" " ) ;
-						}
-						else
-						{
-								strcat( lDialogString ,"default button \"No\" " ) ;
-						}
-						strcat( lDialogString ,"cancel button \"No\"" ) ;
-				}
-				else if ( aDialogType && ! strcmp( "yesnocancel" , aDialogType ) )
-				{
-						strcat( lDialogString ,"buttons {\"No\", \"Yes\", \"Cancel\"} " ) ;
-						switch (aDefaultButton)
-						{
-								case 1: strcat( lDialogString ,"default button \"Yes\" " ) ; break;
-								case 2: strcat( lDialogString ,"default button \"No\" " ) ; break;
-								case 0: strcat( lDialogString ,"default button \"Cancel\" " ) ; break;
-						}
-						strcat( lDialogString ,"cancel button \"Cancel\"" ) ;
+						strcat( lDialogString ,"default button \"Yes\" " ) ;
 				}
 				else
 				{
-						strcat( lDialogString ,"buttons {\"OK\"} " ) ;
-						strcat( lDialogString ,"default button \"OK\" " ) ;
+						strcat( lDialogString ,"default button \"No\" " ) ;
 				}
-				strcat( lDialogString, ")' ") ;
-
-				strcat( lDialogString,
-"-e 'if vButton is \"Yes\" then' -e 'return 1'\
- -e 'else if vButton is \"OK\" then' -e 'return 1'\
- -e 'else if vButton is \"No\" then' -e 'return 2'\
- -e 'else' -e 'return 0' -e 'end if' " );
-
-				strcat( lDialogString, "-e 'on error number -128' " ) ;
-				strcat( lDialogString, "-e '0' " );
-
-				strcat( lDialogString, "-e 'end try'") ;
-				if ( ! osx9orBetter() ) strcat( lDialogString, " -e 'end tell'") ;
+				strcat( lDialogString ,"cancel button \"No\"" ) ;
 		}
-		else if ( tfd_kdialogPresent() )
+		else if ( aDialogType && ! strcmp( "yesnocancel" , aDialogType ) )
 		{
+				strcat( lDialogString ,"buttons {\"No\", \"Yes\", \"Cancel\"} " ) ;
+				switch (aDefaultButton)
+				{
+						case 1: strcat( lDialogString ,"default button \"Yes\" " ) ; break;
+						case 2: strcat( lDialogString ,"default button \"No\" " ) ; break;
+						case 0: strcat( lDialogString ,"default button \"Cancel\" " ) ; break;
+				}
+				strcat( lDialogString ,"cancel button \"Cancel\"" ) ;
+		}
+		else
+		{
+				strcat( lDialogString ,"buttons {\"OK\"} " ) ;
+				strcat( lDialogString ,"default button \"OK\" " ) ;
+		}
+		strcat( lDialogString, ")' ") ;
+
+		strcat( lDialogString,
+"-e 'if vButton is \"Yes\" then' -e 'return 1' \
+-e 'else if vButton is \"OK\" then' -e 'return 1' \
+-e 'else if vButton is \"No\" then' -e 'return 2' \
+-e 'else' -e 'return 0' -e 'end if' " );
+
+		strcat( lDialogString, "-e 'on error number -128' " ) ;
+		strcat( lDialogString, "-e '0' " );
+
+		strcat( lDialogString, "-e 'end try'") ;
+		if ( ! osx9orBetter() ) strcat( lDialogString, " -e 'end tell'") ;
+	}
+	else if ( tfd_kdialogPresent() )
+	{
 				if (aTitle&&!strcmp(aTitle,"tinyfd_query")){strcpy(tinyfd_response,"kdialog");return 1;}
 
 				strcpy( lDialogString , "kdialog" ) ;
@@ -4640,13 +4962,14 @@ int tinyfd_messageBox(
 						strcat( lDialogString , ";if [ $? = 0 ];then echo 1;else echo 0;fi");
 				}
 		}
-		else if ( tfd_zenityPresent() || tfd_matedialogPresent() || tfd_shellementaryPresent() || tfd_qarmaPresent() )
+		else if ( tfd_zenityPresent() || tfd_matedialogPresent() || tfd_shellementaryPresent()
+				|| tfd_qarmaPresent() || tfd_shantyPresent() || tfd_boxerPresent() )
 		{
 				if ( tfd_zenityPresent() )
 				{
 						if (aTitle&&!strcmp(aTitle,"tinyfd_query")){strcpy(tinyfd_response,"zenity");return 1;}
 						strcpy( lDialogString , "szAnswer=$(zenity" ) ;
-												if ( (tfd_zenity3Present() >= 4) && !getenv("SSH_TTY") && tfd_xpropPresent() )
+						if ( (tfd_zenityVersion() >= 3010) && !getenv("SSH_TTY") && tfd_xpropPresent() )
 						{
 								strcat(lDialogString, " --attach=$(sleep .01;xprop -root 32x '\t$0' _NET_ACTIVE_WINDOW | cut -f 2)"); /* contribution: Paul Rouget */
 						}
@@ -4661,15 +4984,27 @@ int tinyfd_messageBox(
 						if (aTitle&&!strcmp(aTitle,"tinyfd_query")){strcpy(tinyfd_response,"shellementary");return 1;}
 						strcpy( lDialogString , "szAnswer=$(shellementary" ) ;
 				}
-				else
+				else if ( tfd_qarmaPresent() )
 				{
 						if (aTitle&&!strcmp(aTitle,"tinyfd_query")){strcpy(tinyfd_response,"qarma");return 1;}
 						strcpy( lDialogString , "szAnswer=$(qarma" ) ;
-												if ( !getenv("SSH_TTY") && tfd_xpropPresent() )
+						if ( !getenv("SSH_TTY") && tfd_xpropPresent() )
 						{
 								strcat(lDialogString, " --attach=$(xprop -root 32x '\t$0' _NET_ACTIVE_WINDOW | cut -f 2)"); /* contribution: Paul Rouget */
 						}
 				}
+				else if ( tfd_boxerPresent() )
+				{
+						if (aTitle&&!strcmp(aTitle,"tinyfd_query")){strcpy(tinyfd_response,"boxer");return 1;}
+						strcpy( lDialogString , "szAnswer=$(boxer" ) ;
+				}
+				else if ( tfd_shantyPresent() )
+				{
+						if (aTitle&&!strcmp(aTitle,"tinyfd_query")){strcpy(tinyfd_response,"shanty");return 1;}
+						strcpy( lDialogString , "szAnswer=$(shanty" ) ;
+				}
+				else {}
+
 				strcat(lDialogString, " --");
 
 				if ( aDialogType && ! strcmp( "okcancel" , aDialogType ) )
@@ -4708,19 +5043,21 @@ int tinyfd_messageBox(
 				if (aMessage && strlen(aMessage)) strcat(lDialogString, aMessage) ;
 				strcat(lDialogString, "\"") ;
 
-				if ( (tfd_zenity3Present() >= 3) || (!tfd_zenityPresent() && (tfd_shellementaryPresent() || tfd_qarmaPresent()) ) )
+				if ( (tfd_zenityVersion()>=3000) || tfd_boxerPresent() )
 				{
-						strcat( lDialogString , " --icon-name=dialog-" ) ;
-						if ( aIconType && (! strcmp( "question" , aIconType )
-						  || ! strcmp( "error" , aIconType )
-						  || ! strcmp( "warning" , aIconType ) ) )
-						{
-								strcat( lDialogString , aIconType ) ;
-						}
-						else
-						{
-								strcat( lDialogString , "information" ) ;
-						}
+					if ( (tfd_zenityVersion()>=3900) || tfd_boxerPresent() ) strcat( lDialogString , " --icon=dialog-" ) ;
+					else strcat( lDialogString , " --icon-name=dialog-" ) ;
+
+					if ( aIconType && (! strcmp( "question" , aIconType )
+					  || ! strcmp( "error" , aIconType )
+					  || ! strcmp( "warning" , aIconType ) ) )
+					{
+						strcat( lDialogString , aIconType ) ;
+					}
+					else
+					{
+						strcat( lDialogString , "information" ) ;
+					}
 				}
 
 				if (tinyfd_silent) strcat( lDialogString , " 2>/dev/null ");
@@ -4732,7 +5069,7 @@ int tinyfd_messageBox(
 				}
 				else
 				{
-						strcat( lDialogString , ");if [ $? = 0 ];then echo 1;else echo 0;fi");
+					strcat( lDialogString , ");if [ $? = 0 ];then echo 1;else echo 0;fi");
 				}
 	  }
 
@@ -5308,28 +5645,56 @@ my \\$notificationsObject = \\$notificationsService->get_object('/org/freedeskto
 		else if ( !isTerminalRunning() && notifysendPresent() && !strcmp("ok" , aDialogType) )
 		{
 
-				if (aTitle&&!strcmp(aTitle,"tinyfd_query")){strcpy(tinyfd_response,"notifysend");return 1;}
-				strcpy( lDialogString , "notify-send" ) ;
-				if ( aIconType && strlen(aIconType) )
-				{
-						strcat( lDialogString , " -i '" ) ;
-						strcat( lDialogString , aIconType ) ;
-						strcat( lDialogString , "'" ) ;
-				}
-		strcat( lDialogString , " \"" ) ;
-				if ( aTitle && strlen(aTitle) )
-				{
-						strcat(lDialogString, aTitle) ;
-						strcat( lDialogString , " | " ) ;
-				}
-				if ( aMessage && strlen(aMessage) )
-				{
-			tfd_replaceSubStr( aMessage , "\n\t" , " |  " , lBuff ) ;
-			tfd_replaceSubStr( aMessage , "\n" , " | " , lBuff ) ;
-			tfd_replaceSubStr( aMessage , "\t" , "  " , lBuff ) ;
-						strcat(lDialogString, lBuff) ;
-				}
-				strcat( lDialogString , "\"" ) ;
+			if (aTitle&&!strcmp(aTitle,"tinyfd_query")){strcpy(tinyfd_response,"notifysend");return 1;}
+			strcpy( lDialogString , "notify-send" ) ;
+			if ( aIconType && strlen(aIconType) )
+			{
+					strcat( lDialogString , " -i '" ) ;
+					strcat( lDialogString , aIconType ) ;
+					strcat( lDialogString , "'" ) ;
+			}
+			strcat( lDialogString , " \"" ) ;
+			if ( aTitle && strlen(aTitle) )
+			{
+					strcat(lDialogString, aTitle) ;
+					strcat( lDialogString , " | " ) ;
+			}
+			if ( aMessage && strlen(aMessage) )
+			{
+				tfd_replaceSubStr( aMessage , "\n\t" , " |  " , lBuff ) ;
+				tfd_replaceSubStr( lBuff , "\n" , " | " , lBuff2 ) ;
+				tfd_replaceSubStr( lBuff2 , "\t" , "  " , lBuff ) ;
+				strcat(lDialogString, lBuff) ;
+			}
+			strcat( lDialogString , "\"" ) ;
+		}
+		else if ( !isTerminalRunning() && notifyPresent() && !strcmp("ok" , aDialogType) )
+		{
+
+			if (aTitle&&!strcmp(aTitle,"tinyfd_query")){strcpy(tinyfd_response,"notify");return 1;}
+			strcpy( lDialogString , "notify" ) ;
+			if ( aIconType && strlen(aIconType) )
+			{
+				strcat( lDialogString , " --icon '" ) ;
+				strcat( lDialogString , aIconType ) ;
+				strcat( lDialogString , "'" ) ;
+			}
+			if ( aTitle && strlen(aTitle) )
+			{
+				strcat( lDialogString , " --title '" ) ;
+				strcat( lDialogString , aTitle ) ;
+				strcat( lDialogString , "'" ) ;
+			}
+			strcat( lDialogString , " \"" ) ;
+			if ( aMessage && strlen(aMessage) )
+			{
+				tfd_replaceSubStr( aMessage , "\n\t" , " |  " , lBuff ) ;
+				tfd_replaceSubStr( lBuff , "\n" , " | " , lBuff2 ) ;
+				tfd_replaceSubStr( lBuff2 , "\t" , "  " , lBuff ) ;
+				strcat(lDialogString, lBuff) ;
+			}
+			else strcat(lDialogString, "''");
+			strcat( lDialogString , "\"" ) ;
 		}
 		else
 		{
@@ -5403,7 +5768,7 @@ my \\$notificationsObject = \\$notificationsService->get_object('/org/freedeskto
 								printf("\n%s\n\n",aMessage);
 						}
 						printf("press enter to continue "); fflush(stdout);
-						getchar() ;
+						(void) getchar() ;
 						printf("\n\n");
 						lResult = 1 ;
 				}
@@ -5414,7 +5779,8 @@ my \\$notificationsObject = \\$notificationsService->get_object('/org/freedeskto
 
 		if (tinyfd_verbose) printf( "lDialogString: %s\n" , lDialogString ) ;
 
-		if ( ! ( lIn = popen( lDialogString , "r" ) ) )
+		lIn = ( FILE * ) popen( lDialogString , "r" ) ;
+		if ( ! lIn )
 		{
 				free(lDialogString);
 				return 0 ;
@@ -5455,15 +5821,16 @@ int tinyfd_notifyPopup(
 		char const * aMessage , /* NULL or ""  may contain \n and \t */
 		char const * aIconType ) /* "info" "warning" "error" */
 {
-		char lBuff[MAX_PATH_OR_CMD];
+	char lBuff[MAX_PATH_OR_CMD];
+	char lBuff2[MAX_PATH_OR_CMD];
 		char * lDialogString = NULL ;
 		char * lpDialogString ;
 		FILE * lIn ;
 		size_t lTitleLen ;
 		size_t lMessageLen ;
 
-				if (tfd_quoteDetected(aTitle)) return tinyfd_notifyPopup("INVALID TITLE WITH QUOTES", aMessage, aIconType);
-				if (tfd_quoteDetected(aMessage)) return tinyfd_notifyPopup(aTitle, "INVALID MESSAGE WITH QUOTES", aIconType);
+		if (tfd_quoteDetected(aTitle)) return tinyfd_notifyPopup("INVALID TITLE WITH QUOTES", aMessage, aIconType);
+		if (tfd_quoteDetected(aMessage)) return tinyfd_notifyPopup(aTitle, "INVALID MESSAGE WITH QUOTES", aIconType);
 
 		if ( getenv("SSH_TTY") && !dunstifyPresent() && !dunstPresent() )
 		{
@@ -5622,20 +5989,47 @@ aIconType?aIconType:"", aTitle?aTitle:"", aMessage?aMessage:"" ) ;
 			if ( aMessage && strlen(aMessage) )
 			{
 				tfd_replaceSubStr( aMessage , "\n\t" , " |  " , lBuff ) ;
-				tfd_replaceSubStr( aMessage , "\n" , " | " , lBuff ) ;
-				tfd_replaceSubStr( aMessage , "\t" , "  " , lBuff ) ;
+				tfd_replaceSubStr( lBuff , "\n" , " | " , lBuff2 ) ;
+				tfd_replaceSubStr( lBuff2 , "\t" , "  " , lBuff ) ;
 				strcat(lDialogString, lBuff) ;
 			}
 			strcat( lDialogString , "\"" ) ;
 		}
-		else if ( (tfd_zenity3Present()>=5) )
+		else if ( notifyPresent() ) /* haiku */
+		{
+			if (aTitle&&!strcmp(aTitle,"tinyfd_query")){strcpy(tinyfd_response,"notify");return 1;}
+			strcpy( lDialogString , "notify" ) ;
+			if ( aIconType && strlen(aIconType) )
+			{
+				strcat( lDialogString , " --icon '" ) ;
+				strcat( lDialogString , aIconType ) ;
+				strcat( lDialogString , "'" ) ;
+			}
+			if ( aTitle && strlen(aTitle) )
+			{
+				strcat( lDialogString , " --title '" ) ;
+				strcat(lDialogString, aTitle) ;
+				strcat( lDialogString , "'" ) ;
+			}
+			strcat( lDialogString , " \"" ) ;
+			if ( aMessage && strlen(aMessage) )
+			{
+				tfd_replaceSubStr( aMessage , "\n\t" , " |  " , lBuff ) ;
+				tfd_replaceSubStr( lBuff , "\n" , " | " , lBuff2 ) ;
+				tfd_replaceSubStr( lBuff2 , "\t" , "  " , lBuff ) ;
+				strcat(lDialogString, lBuff) ;
+			}
+			else strcat(lDialogString, "''" ) ;
+			strcat( lDialogString , "\"" ) ;
+		}
+		else if ( tfd_zenityVersion()>=3018 )
 		{
 				/* zenity 2.32 & 3.14 has the notification but with a bug: it doesnt return from it */
 				/* zenity 3.8 show the notification as an alert ok cancel box */
 				/* zenity 3.44 doesn't have the notification (3.42 has it) */
 				if (aTitle&&!strcmp(aTitle,"tinyfd_query")){strcpy(tinyfd_response,"zenity");return 1;}
 				strcpy( lDialogString , "zenity --notification");
-
+				
 				if ( aIconType && strlen( aIconType ) )
 				{
 						strcat( lDialogString , " --window-icon '");
@@ -5663,7 +6057,8 @@ aIconType?aIconType:"", aTitle?aTitle:"", aMessage?aMessage:"" ) ;
 
 		if (tinyfd_verbose) printf( "lDialogString: %s\n" , lDialogString ) ;
 
-		if ( ! ( lIn = popen( lDialogString , "r" ) ) )
+		lIn = ( FILE * ) popen( lDialogString , "r" ) ;
+		if ( ! lIn )
 		{
 				free(lDialogString);
 				return 0 ;
@@ -5696,147 +6091,160 @@ char * tinyfd_inputBox(
 		size_t lTitleLen ;
 		size_t lMessageLen ;
 
-				if (!aTitle && !aMessage && !aDefaultInput) return lBuff; /* now I can fill lBuff from outside */
+		if (!aTitle && !aMessage && !aDefaultInput) return lBuff; /* now I can fill lBuff from outside */
 
 		lBuff[0]='\0';
 
-				if (tfd_quoteDetected(aTitle)) return tinyfd_inputBox("INVALID TITLE WITH QUOTES", aMessage, aDefaultInput);
-				if (tfd_quoteDetected(aMessage)) return tinyfd_inputBox(aTitle, "INVALID MESSAGE WITH QUOTES", aDefaultInput);
-				if (tfd_quoteDetected(aDefaultInput)) return tinyfd_inputBox(aTitle, aMessage, "INVALID DEFAULT_INPUT WITH QUOTES: use the GRAVE ACCENT \\x60 instead.");
+		if (tfd_quoteDetected(aTitle)) return tinyfd_inputBox("INVALID TITLE WITH QUOTES", aMessage, aDefaultInput);
+		if (tfd_quoteDetected(aMessage)) return tinyfd_inputBox(aTitle, "INVALID MESSAGE WITH QUOTES", aDefaultInput);
+		if (tfd_quoteDetected(aDefaultInput)) return tinyfd_inputBox(aTitle, aMessage, "INVALID DEFAULT_INPUT WITH QUOTES: use the GRAVE ACCENT \\x60 instead.");
 
 		lTitleLen =  aTitle ? strlen(aTitle) : 0 ;
 		lMessageLen =  aMessage ? strlen(aMessage) : 0 ;
 		if ( !aTitle || strcmp(aTitle,"tinyfd_query") )
 		{
-				lDialogString = (char *) malloc( MAX_PATH_OR_CMD + lTitleLen + lMessageLen );
+			lDialogString = (char *) malloc( MAX_PATH_OR_CMD + lTitleLen + lMessageLen );
 		}
 
 		if ( osascriptPresent( ) )
 		{
-				if (aTitle&&!strcmp(aTitle,"tinyfd_query")){strcpy(tinyfd_response,"applescript");return (char *)1;}
-				strcpy( lDialogString , "osascript ");
-				if ( ! osx9orBetter() ) strcat( lDialogString , " -e 'tell application \"System Events\"' -e 'Activate'");
-				strcat( lDialogString , " -e 'try' -e 'display dialog \"") ;
-				if ( aMessage && strlen(aMessage) )
-				{
-						strcat(lDialogString, aMessage) ;
-				}
-				strcat(lDialogString, "\" ") ;
-				strcat(lDialogString, "default answer \"") ;
-				if ( aDefaultInput && strlen(aDefaultInput) )
-				{
-						strcat(lDialogString, aDefaultInput) ;
-				}
-				strcat(lDialogString, "\" ") ;
-				if ( ! aDefaultInput )
-				{
-						strcat(lDialogString, "hidden answer true ") ;
-				}
-				if ( aTitle && strlen(aTitle) )
-				{
-						strcat(lDialogString, "with title \"") ;
-						strcat(lDialogString, aTitle) ;
-						strcat(lDialogString, "\" ") ;
-				}
-				strcat(lDialogString, "with icon note' ") ;
-				strcat(lDialogString, "-e '\"1\" & text returned of result' " );
-				strcat(lDialogString, "-e 'on error number -128' " ) ;
-				strcat(lDialogString, "-e '0' " );
-				strcat(lDialogString, "-e 'end try'") ;
-				if ( ! osx9orBetter() ) strcat(lDialogString, " -e 'end tell'") ;
+			if (aTitle&&!strcmp(aTitle,"tinyfd_query")){strcpy(tinyfd_response,"applescript");return (char *)1;}
+			strcpy( lDialogString , "osascript ");
+			if ( ! osx9orBetter() ) strcat( lDialogString , " -e 'tell application \"System Events\"' -e 'Activate'");
+			strcat( lDialogString , " -e 'try' -e 'display dialog \"") ;
+			if ( aMessage && strlen(aMessage) )
+			{
+					strcat(lDialogString, aMessage) ;
+			}
+			strcat(lDialogString, "\" ") ;
+			strcat(lDialogString, "default answer \"") ;
+			if ( aDefaultInput && strlen(aDefaultInput) )
+			{
+					strcat(lDialogString, aDefaultInput) ;
+			}
+			strcat(lDialogString, "\" ") ;
+			if ( ! aDefaultInput )
+			{
+					strcat(lDialogString, "hidden answer true ") ;
+			}
+			if ( aTitle && strlen(aTitle) )
+			{
+					strcat(lDialogString, "with title \"") ;
+					strcat(lDialogString, aTitle) ;
+					strcat(lDialogString, "\" ") ;
+			}
+			strcat(lDialogString, "with icon note' ") ;
+			strcat(lDialogString, "-e '\"1\" & text returned of result' " );
+			strcat(lDialogString, "-e 'on error number -128' " ) ;
+			strcat(lDialogString, "-e '0' " );
+			strcat(lDialogString, "-e 'end try'") ;
+			if ( ! osx9orBetter() ) strcat(lDialogString, " -e 'end tell'") ;
 		}
 		else if ( tfd_kdialogPresent() )
 		{
-				if (aTitle&&!strcmp(aTitle,"tinyfd_query")){strcpy(tinyfd_response,"kdialog");return (char *)1;}
-				strcpy( lDialogString , "szAnswer=$(kdialog" ) ;
+			if (aTitle&&!strcmp(aTitle,"tinyfd_query")){strcpy(tinyfd_response,"kdialog");return (char *)1;}
+			strcpy( lDialogString , "szAnswer=$(kdialog" ) ;
 
-								if ( (tfd_kdialogPresent() == 2) && tfd_xpropPresent() )
-				{
-						strcat(lDialogString, " --attach=$(xprop -root 32x '\t$0' _NET_ACTIVE_WINDOW | cut -f 2)"); /* contribution: Paul Rouget */
-				}
+							if ( (tfd_kdialogPresent() == 2) && tfd_xpropPresent() )
+			{
+					strcat(lDialogString, " --attach=$(xprop -root 32x '\t$0' _NET_ACTIVE_WINDOW | cut -f 2)"); /* contribution: Paul Rouget */
+			}
 
-				if ( ! aDefaultInput )
-				{
-						strcat(lDialogString, " --password ") ;
-				}
-				else
-				{
-						strcat(lDialogString, " --inputbox ") ;
+			if ( ! aDefaultInput )
+			{
+					strcat(lDialogString, " --password ") ;
+			}
+			else
+			{
+					strcat(lDialogString, " --inputbox ") ;
 
-				}
-				strcat(lDialogString, "\"") ;
-				if ( aMessage && strlen(aMessage) )
-				{
-						strcat(lDialogString, aMessage ) ;
-				}
-				strcat(lDialogString , "\" \"" ) ;
-				if ( aDefaultInput && strlen(aDefaultInput) )
-				{
-						strcat(lDialogString, aDefaultInput ) ;
-				}
-				strcat(lDialogString , "\"" ) ;
-				if ( aTitle && strlen(aTitle) )
-				{
-						strcat(lDialogString, " --title \"") ;
-						strcat(lDialogString, aTitle) ;
-						strcat(lDialogString, "\"") ;
-				}
-				strcat( lDialogString ,
-						");if [ $? = 0 ];then echo 1$szAnswer;else echo 0$szAnswer;fi");
+			}
+			strcat(lDialogString, "\"") ;
+			if ( aMessage && strlen(aMessage) )
+			{
+					strcat(lDialogString, aMessage ) ;
+			}
+			strcat(lDialogString , "\" \"" ) ;
+			if ( aDefaultInput && strlen(aDefaultInput) )
+			{
+					strcat(lDialogString, aDefaultInput ) ;
+			}
+			strcat(lDialogString , "\"" ) ;
+			if ( aTitle && strlen(aTitle) )
+			{
+					strcat(lDialogString, " --title \"") ;
+					strcat(lDialogString, aTitle) ;
+					strcat(lDialogString, "\"") ;
+			}
+			strcat( lDialogString ,
+					");if [ $? = 0 ];then echo 1$szAnswer;else echo 0$szAnswer;fi");
 		}
-		else if ( tfd_zenityPresent() || tfd_matedialogPresent() || tfd_shellementaryPresent() || tfd_qarmaPresent() )
+		else if ( tfd_zenityPresent() || tfd_matedialogPresent() || tfd_shellementaryPresent()
+				|| tfd_qarmaPresent() || tfd_shantyPresent() || tfd_boxerPresent() )
 		{
-				if ( tfd_zenityPresent() )
-				{
-						if (aTitle&&!strcmp(aTitle,"tinyfd_query")){strcpy(tinyfd_response,"zenity");return (char *)1;}
-						strcpy( lDialogString , "szAnswer=$(zenity" ) ;
-												if ( (tfd_zenity3Present() >= 4) && !getenv("SSH_TTY") && tfd_xpropPresent() )
-						{
-								strcat( lDialogString, " --attach=$(sleep .01;xprop -root 32x '\t$0' _NET_ACTIVE_WINDOW | cut -f 2)"); /* contribution: Paul Rouget */
-						}
-				}
-				else if ( tfd_matedialogPresent() )
-				{
-						if (aTitle&&!strcmp(aTitle,"tinyfd_query")){strcpy(tinyfd_response,"matedialog");return (char *)1;}
-						strcpy( lDialogString ,  "szAnswer=$(matedialog" ) ;
-				}
-				else if ( tfd_shellementaryPresent() )
-				{
-						if (aTitle&&!strcmp(aTitle,"tinyfd_query")){strcpy(tinyfd_response,"shellementary");return (char *)1;}
-						strcpy( lDialogString , "szAnswer=$(shellementary" ) ;
-				}
-				else
-				{
-						if (aTitle&&!strcmp(aTitle,"tinyfd_query")){strcpy(tinyfd_response,"qarma");return (char *)1;}
-						strcpy( lDialogString ,  "szAnswer=$(qarma" ) ;
-												if ( !getenv("SSH_TTY") && tfd_xpropPresent() )
-						{
-								strcat(lDialogString, " --attach=$(xprop -root 32x '\t$0' _NET_ACTIVE_WINDOW | cut -f 2)"); /* contribution: Paul Rouget */
-						}
-				}
-				strcat( lDialogString ," --entry" ) ;
+			if ( tfd_zenityPresent() )
+			{
+					if (aTitle&&!strcmp(aTitle,"tinyfd_query")){strcpy(tinyfd_response,"zenity");return (char *)1;}
+					strcpy( lDialogString , "szAnswer=$(zenity" ) ;
+					if ( (tfd_zenityVersion() >= 3010) && !getenv("SSH_TTY") && tfd_xpropPresent() )
+					{
+							strcat( lDialogString, " --attach=$(sleep .01;xprop -root 32x '\t$0' _NET_ACTIVE_WINDOW | cut -f 2)"); /* contribution: Paul Rouget */
+					}
+			}
+			else if ( tfd_matedialogPresent() )
+			{
+					if (aTitle&&!strcmp(aTitle,"tinyfd_query")){strcpy(tinyfd_response,"matedialog");return (char *)1;}
+					strcpy( lDialogString ,  "szAnswer=$(matedialog" ) ;
+			}
+			else if ( tfd_shellementaryPresent() )
+			{
+					if (aTitle&&!strcmp(aTitle,"tinyfd_query")){strcpy(tinyfd_response,"shellementary");return (char *)1;}
+					strcpy( lDialogString , "szAnswer=$(shellementary" ) ;
+			}
+			else if ( tfd_qarmaPresent() )
+			{
+					if (aTitle&&!strcmp(aTitle,"tinyfd_query")){strcpy(tinyfd_response,"qarma");return (char *)1;}
+					strcpy( lDialogString ,  "szAnswer=$(qarma" ) ;
+					if ( !getenv("SSH_TTY") && tfd_xpropPresent() )
+					{
+							strcat(lDialogString, " --attach=$(xprop -root 32x '\t$0' _NET_ACTIVE_WINDOW | cut -f 2)"); /* contribution: Paul Rouget */
+					}
+			}
+			else if ( tfd_boxerPresent() )
+			{
+					if (aTitle&&!strcmp(aTitle,"tinyfd_query")){strcpy(tinyfd_response,"boxer");return (char *)1;}
+					strcpy( lDialogString ,  "szAnswer=$(boxer" ) ;
+			}
+			else if ( tfd_shantyPresent() )
+			{
+					if (aTitle&&!strcmp(aTitle,"tinyfd_query")){strcpy(tinyfd_response,"shanty");return (char *)1;}
+					strcpy( lDialogString ,  "szAnswer=$(shanty" ) ;
+			}
+			else {}
+			
+			strcat( lDialogString ," --entry" ) ;
 
-				strcat(lDialogString, " --title=\"") ;
-				if (aTitle && strlen(aTitle)) strcat(lDialogString, aTitle) ;
-				strcat(lDialogString, "\"") ;
+			strcat(lDialogString, " --title=\"") ;
+			if (aTitle && strlen(aTitle)) strcat(lDialogString, aTitle) ;
+			strcat(lDialogString, "\"") ;
 
-				strcat(lDialogString, " --text=\"") ;
-				if (aMessage && strlen(aMessage)) strcat(lDialogString, aMessage) ;
-				strcat(lDialogString, "\"") ;
+			strcat(lDialogString, " --text=\"") ;
+			if (aMessage && strlen(aMessage)) strcat(lDialogString, aMessage) ;
+			strcat(lDialogString, "\"") ;
 
-				if ( aDefaultInput )
-				{
-						strcat(lDialogString, " --entry-text=\"") ;
-						strcat(lDialogString, aDefaultInput) ;
-						strcat(lDialogString, "\"") ;
-				}
-				else
-				{
-						strcat(lDialogString, " --hide-text") ;
-				}
-				if (tinyfd_silent) strcat( lDialogString , " 2>/dev/null ");
-				strcat( lDialogString ,
-								");if [ $? = 0 ];then echo 1$szAnswer;else echo 0$szAnswer;fi");
+			if ( aDefaultInput )
+			{
+					strcat(lDialogString, " --entry-text=\"") ;
+					strcat(lDialogString, aDefaultInput) ;
+					strcat(lDialogString, "\"") ;
+			}
+			else
+			{
+					strcat(lDialogString, " --hide-text") ;
+			}
+			if (tinyfd_silent) strcat( lDialogString , " 2>/dev/null ");
+			strcat( lDialogString ,
+							");if [ $? = 0 ];then echo 1$szAnswer;else echo 0$szAnswer;fi");
 		}
 		else if (tfd_yadPresent())
 		{
@@ -6199,7 +6607,7 @@ frontmost of process \\\"Python\\\" to true' ''');");
 		}
 
 		if (tinyfd_verbose) printf( "lDialogString: %s\n" , lDialogString ) ;
-		lIn = popen( lDialogString , "r" );
+		lIn = ( FILE * ) popen( lDialogString , "r" );
 		if ( ! lIn  )
 		{
 				if ( fileExists("/tmp/tinyfd.txt") )
@@ -6374,13 +6782,14 @@ char * tinyfd_saveFileDialog(
 						strcat(lDialogString, "\"") ;
 				}
 		}
-		else if ( tfd_zenityPresent() || tfd_matedialogPresent() || tfd_shellementaryPresent() || tfd_qarmaPresent() )
+		else if ( tfd_zenityPresent() || tfd_matedialogPresent() || tfd_shellementaryPresent()
+				|| tfd_qarmaPresent() || tfd_shantyPresent() || tfd_boxerPresent() )
 		{
 				if ( tfd_zenityPresent() )
 				{
 						if (aTitle&&!strcmp(aTitle,"tinyfd_query")){strcpy(tinyfd_response,"zenity");return (char *)1;}
 						strcpy( lDialogString , "zenity" ) ;
-												if ( (tfd_zenity3Present() >= 4) && !getenv("SSH_TTY") && tfd_xpropPresent() )
+						if ( (tfd_zenityVersion() >= 3010) && !getenv("SSH_TTY") && tfd_xpropPresent() )
 						{
 								strcat( lDialogString, " --attach=$(sleep .01;xprop -root 32x '\t$0' _NET_ACTIVE_WINDOW | cut -f 2)"); /* contribution: Paul Rouget */
 						}
@@ -6395,7 +6804,7 @@ char * tinyfd_saveFileDialog(
 						if (aTitle&&!strcmp(aTitle,"tinyfd_query")){strcpy(tinyfd_response,"shellementary");return (char *)1;}
 						strcpy( lDialogString , "shellementary" ) ;
 				}
-				else
+				else if ( tfd_qarmaPresent() )
 				{
 						if (aTitle&&!strcmp(aTitle,"tinyfd_query")){strcpy(tinyfd_response,"qarma");return (char *)1;}
 						strcpy( lDialogString , "qarma" ) ;
@@ -6404,6 +6813,18 @@ char * tinyfd_saveFileDialog(
 								strcat(lDialogString, " --attach=$(xprop -root 32x '\t$0' _NET_ACTIVE_WINDOW | cut -f 2)"); /* contribution: Paul Rouget */
 						}
 				}
+				else if ( tfd_boxerPresent() )
+				{
+						if (aTitle&&!strcmp(aTitle,"tinyfd_query")){strcpy(tinyfd_response,"boxer");return (char *)1;}
+						strcpy( lDialogString , "boxer" ) ;
+				}
+				else if ( tfd_shantyPresent() )
+				{
+						if (aTitle&&!strcmp(aTitle,"tinyfd_query")){strcpy(tinyfd_response,"shanty");return (char *)1;}
+						strcpy( lDialogString , "shanty" ) ;
+				}
+				else {}
+				
 				strcat(lDialogString, " --file-selection --save --confirm-overwrite" ) ;
 
 				strcat(lDialogString, " --title=\"") ;
@@ -6535,8 +6956,8 @@ char * tinyfd_saveFileDialog(
 		if ( tfd_isDarwin( ) )
 		{
                 strcat( lDialogString ,
-"import os;os.system('''/usr/bin/osascript -e 'tell app \\\"Finder\\\" to set\
- frontmost of process \\\"Python\\\" to true' ''');");
+"import os;os.system('''/usr/bin/osascript -e 'tell app \\\"Finder\\\" to set \
+frontmost of process \\\"Python\\\" to true' ''');");
 				}
 
 				strcat( lDialogString , "res=tkFileDialog.asksaveasfilename(");
@@ -6685,8 +7106,10 @@ char * tinyfd_saveFileDialog(
 				return p ;
 		}
 
-		if (tinyfd_verbose) printf( "lDialogString: %s\n" , lDialogString ) ;
-	if ( ! ( lIn = popen( lDialogString , "r" ) ) )
+	if (tinyfd_verbose) printf( "lDialogString: %s\n" , lDialogString ) ;
+	
+	lIn = ( FILE * ) popen( lDialogString , "r" ) ;
+	if ( ! lIn )
 	{
 		return NULL ;
 	}
@@ -6899,15 +7322,16 @@ char * tinyfd_openFileDialog(
 						strcat(lDialogString, "\"") ;
 				}
 		}
-		else if ( tfd_zenityPresent() || tfd_matedialogPresent() || tfd_shellementaryPresent() || tfd_qarmaPresent() )
+		else if ( tfd_zenityPresent() || tfd_matedialogPresent() || tfd_shellementaryPresent()
+				|| tfd_qarmaPresent() || tfd_shantyPresent() || tfd_boxerPresent() )
 		{
 				if ( tfd_zenityPresent() )
 				{
 						if (aTitle&&!strcmp(aTitle,"tinyfd_query")){strcpy(tinyfd_response,"zenity");return (char *)1;}
 						strcpy( lDialogString , "zenity" ) ;
-												if ( (tfd_zenity3Present() >= 4) && !getenv("SSH_TTY") && tfd_xpropPresent() )
+						if ( (tfd_zenityVersion() >= 3010) && !getenv("SSH_TTY") && tfd_xpropPresent() )
 						{
-								strcat( lDialogString, " --attach=$(sleep .01;xprop -root 32x '\t$0' _NET_ACTIVE_WINDOW | cut -f 2)"); /* contribution: Paul Rouget */
+							strcat( lDialogString, " --attach=$(sleep .01;xprop -root 32x '\t$0' _NET_ACTIVE_WINDOW | cut -f 2)"); /* contribution: Paul Rouget */
 						}
 				}
 				else if ( tfd_matedialogPresent() )
@@ -6920,7 +7344,7 @@ char * tinyfd_openFileDialog(
 						if (aTitle&&!strcmp(aTitle,"tinyfd_query")){strcpy(tinyfd_response,"shellementary");return (char *)1;}
 						strcpy( lDialogString , "shellementary" ) ;
 				}
-				else
+				else if ( tfd_qarmaPresent() )
 				{
 						if (aTitle&&!strcmp(aTitle,"tinyfd_query")){strcpy(tinyfd_response,"qarma");return (char *)1;}
 						strcpy( lDialogString , "qarma" ) ;
@@ -6929,6 +7353,18 @@ char * tinyfd_openFileDialog(
 								strcat(lDialogString, " --attach=$(xprop -root 32x '\t$0' _NET_ACTIVE_WINDOW | cut -f 2)"); /* contribution: Paul Rouget */
 						}
 				}
+				else if ( tfd_boxerPresent() )
+				{
+						if (aTitle&&!strcmp(aTitle,"tinyfd_query")){strcpy(tinyfd_response,"boxer");return (char *)1;}
+						strcpy( lDialogString , "boxer" ) ;
+				}
+				else if ( tfd_shantyPresent() )
+				{
+						if (aTitle&&!strcmp(aTitle,"tinyfd_query")){strcpy(tinyfd_response,"shanty");return (char *)1;}
+						strcpy( lDialogString , "shanty" ) ;
+				}
+				else {}
+				
 				strcat( lDialogString , " --file-selection" ) ;
 
 				if ( aAllowMultipleSelects )
@@ -7230,7 +7666,8 @@ frontmost of process \\\"Python\\\" to true' ''');");
 		}
 
 	if (tinyfd_verbose) printf( "lDialogString: %s\n" , lDialogString ) ;
-	if ( ! ( lIn = popen( lDialogString , "r" ) ) )
+	lIn = ( FILE * ) popen( lDialogString , "r" ) ;
+	if ( ! lIn )
 	{
 				free(lBuff);
 				lBuff = NULL;
@@ -7373,13 +7810,14 @@ char * tinyfd_selectFolderDialog(
 						strcat(lDialogString, "\"") ;
 				}
 		}
-		else if ( tfd_zenityPresent() || tfd_matedialogPresent() || tfd_shellementaryPresent() || tfd_qarmaPresent() )
+		else if ( tfd_zenityPresent() || tfd_matedialogPresent() || tfd_shellementaryPresent()
+				|| tfd_qarmaPresent() || tfd_shantyPresent() || tfd_boxerPresent() )
 		{
 				if ( tfd_zenityPresent() )
 				{
 						if (aTitle&&!strcmp(aTitle,"tinyfd_query")){strcpy(tinyfd_response,"zenity");return (char *)1;}
 						strcpy( lDialogString , "zenity" ) ;
-												if ( (tfd_zenity3Present() >= 4) && !getenv("SSH_TTY") && tfd_xpropPresent() )
+						if ( (tfd_zenityVersion() >= 3010) && !getenv("SSH_TTY") && tfd_xpropPresent() )
 						{
 								strcat( lDialogString, " --attach=$(sleep .01;xprop -root 32x '\t$0' _NET_ACTIVE_WINDOW | cut -f 2)"); /* contribution: Paul Rouget */
 						}
@@ -7394,15 +7832,27 @@ char * tinyfd_selectFolderDialog(
 						if (aTitle&&!strcmp(aTitle,"tinyfd_query")){strcpy(tinyfd_response,"shellementary");return (char *)1;}
 						strcpy( lDialogString , "shellementary" ) ;
 				}
-				else
+				else if ( tfd_qarmaPresent() )
 				{
 						if (aTitle&&!strcmp(aTitle,"tinyfd_query")){strcpy(tinyfd_response,"qarma");return (char *)1;}
 						strcpy( lDialogString , "qarma" ) ;
-												if ( !getenv("SSH_TTY") && tfd_xpropPresent() )
+						if ( !getenv("SSH_TTY") && tfd_xpropPresent() )
 						{
 								strcat(lDialogString, " --attach=$(xprop -root 32x '\t$0' _NET_ACTIVE_WINDOW | cut -f 2)"); /* contribution: Paul Rouget */
 						}
 				}
+				else if ( tfd_boxerPresent() )
+				{
+						if (aTitle&&!strcmp(aTitle,"tinyfd_query")){strcpy(tinyfd_response,"boxer");return (char *)1;}
+						strcpy( lDialogString , "boxer" ) ;
+				}
+				else if ( tfd_shantyPresent() )
+				{
+						if (aTitle&&!strcmp(aTitle,"tinyfd_query")){strcpy(tinyfd_response,"shanty");return (char *)1;}
+						strcpy( lDialogString , "shanty" ) ;
+				}
+				else {}
+
 				strcat( lDialogString , " --file-selection --directory" ) ;
 
 				strcat(lDialogString, " --title=\"") ;
@@ -7581,7 +8031,8 @@ frontmost of process \\\"Python\\\" to true' ''');");
 				return p ;
 		}
 	if (tinyfd_verbose) printf( "lDialogString: %s\n" , lDialogString ) ;
-	if ( ! ( lIn = popen( lDialogString , "r" ) ) )
+	lIn = ( FILE * ) popen( lDialogString , "r" ) ;
+	if ( ! lIn )
 	{
 		return NULL ;
 	}
@@ -7628,7 +8079,7 @@ char * tinyfd_colorChooser(
 				char * lPointerInputBox;
 		FILE * lIn ;
 		int i ;
-		int lWasZenity3 = 0 ;
+		int lWasZenity2032 = 0 ;
 		int lWasOsascript = 0 ;
 		int lWasXdialog = 0 ;
 		lBuff[0]='\0';
@@ -7705,14 +8156,15 @@ to set mycolor to choose color default color {");
 						strcat(lDialogString, "\"") ;
 				}
 		}
-		else if ( tfd_zenity3Present() || tfd_matedialogPresent() || tfd_shellementaryPresent() || tfd_qarmaPresent() )
+		else if ( (tfd_zenityVersion()>=2032) || tfd_matedialogPresent() || tfd_shellementaryPresent()
+				|| tfd_qarmaPresent() || tfd_shantyPresent() || tfd_boxerPresent() )
 		{
-				lWasZenity3 = 1 ;
-				if ( tfd_zenity3Present() )
+				lWasZenity2032 = 1 ;
+				if ( tfd_zenityVersion()>=2032 )
 				{
 						if (aTitle&&!strcmp(aTitle,"tinyfd_query")){strcpy(tinyfd_response,"zenity3");return (char *)1;}
 						strcpy( lDialogString , "zenity" );
-												if ( (tfd_zenity3Present() >= 4) && !getenv("SSH_TTY") && tfd_xpropPresent() )
+						if ( (tfd_zenityVersion() >=3010) && !getenv("SSH_TTY") && tfd_xpropPresent() )
 						{
 								strcat( lDialogString, " --attach=$(sleep .01;xprop -root 32x '\t$0' _NET_ACTIVE_WINDOW | cut -f 2)"); /* contribution: Paul Rouget */
 						}
@@ -7727,7 +8179,7 @@ to set mycolor to choose color default color {");
 						if (aTitle&&!strcmp(aTitle,"tinyfd_query")){strcpy(tinyfd_response,"shellementary");return (char *)1;}
 						strcpy( lDialogString , "shellementary" ) ;
 				}
-				else
+				else if ( tfd_qarmaPresent() )
 				{
 						if (aTitle&&!strcmp(aTitle,"tinyfd_query")){strcpy(tinyfd_response,"qarma");return (char *)1;}
 						strcpy( lDialogString , "qarma" ) ;
@@ -7736,7 +8188,23 @@ to set mycolor to choose color default color {");
 								strcat(lDialogString, " --attach=$(xprop -root 32x '\t$0' _NET_ACTIVE_WINDOW | cut -f 2)"); /* contribution: Paul Rouget */
 						}
 				}
-				strcat( lDialogString , " --color-selection --show-palette" ) ;
+				else if ( tfd_boxerPresent() )
+				{
+						if (aTitle&&!strcmp(aTitle,"tinyfd_query")){strcpy(tinyfd_response,"boxer");return (char *)1;}
+						strcpy( lDialogString , "boxer" ) ;
+				}
+				else if ( tfd_shantyPresent() )
+				{
+						if (aTitle&&!strcmp(aTitle,"tinyfd_query")){strcpy(tinyfd_response,"shanty");return (char *)1;}
+						strcpy( lDialogString , "shanty" ) ;
+				}
+				else {}
+				
+				strcat( lDialogString , " --color-selection" ) ;
+				if ( tfd_zenityVersion()>=2032 || tfd_matedialogPresent() || tfd_shellementaryPresent() || tfd_qarmaPresent() || tfd_boxerPresent() )
+				{
+					strcat( lDialogString , " --show-palette" ) ;
+				}
 				sprintf( lDialogString + strlen(lDialogString), " --color=%s" , lDefaultHexRGB ) ;
 
 				strcat(lDialogString, " --title=\"") ;
@@ -7796,7 +8264,7 @@ to set mycolor to choose color default color {");
 \nif res[1] is not None:\n\tprint(res[1])\"" ) ;
 				}
 				else if ( tkinter2Present( ) )
-		{
+				{
 				if (aTitle&&!strcmp(aTitle,"tinyfd_query")){strcpy(tinyfd_response,"python2-tkinter");return (char *)1;}
 								strcpy( lDialogString , "export PYTHONIOENCODING=utf-8;" ) ;
 								strcat( lDialogString , gPython2Name ) ;
@@ -7854,7 +8322,8 @@ frontmost of process \\\"Python\\\" to true' ''');");
 		}
 
 		if (tinyfd_verbose) printf( "lDialogString: %s\n" , lDialogString ) ;
-		if ( ! ( lIn = popen( lDialogString , "r" ) ) )
+		lIn = ( FILE * ) popen( lDialogString , "r" ) ;
+		if ( ! lIn )
 		{
 				return NULL ;
 	}
@@ -7873,7 +8342,7 @@ frontmost of process \\\"Python\\\" to true' ''');");
 		lBuff[strlen( lBuff ) -1] = '\0' ;
 	}
 
-		if ( lWasZenity3 )
+	if ( lWasZenity2032 )
 	{
 				if ( lBuff[0] == '#' )
 				{

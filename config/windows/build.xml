@@ -279,6 +279,7 @@
         <build module="tinyfd" if:true="${binding.tinyfd}">
             <linkargs>
                 <arg value="Comdlg32.lib"/>
+                <arg value="Gdi32.lib"/>
                 <arg value="Ole32.lib"/>
                 <arg value="Shell32.lib"/>
                 <arg value="User32.lib"/>
