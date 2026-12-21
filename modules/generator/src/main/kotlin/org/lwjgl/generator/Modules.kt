@@ -787,7 +787,8 @@ git branch -D @{-1}""")}"""}()}
         Experimental extensions (KHX, NVX, etc) is not supported API. When such an extension is promoted to stable, the corresponding experimental bindings
         will be removed.
 
-        <b>macOS</b>: LWJGL bundles ${url("https://moltengl.com/moltenvk/", "MoltenVK")}, which emulates Vulkan over Metal.
+        On macOS, LWJGL bundles ${url("https://github.com/KhronosGroup/MoltenVK", "MoltenVK")} and, on ARM64, ${url("https://www.lunarg.com/products/kosmickrisp/", "KosmicKrisp")}.
+        LWJGL prefers KosmicKrisp on macOS 26 or later on ARM64 and MoltenVK on other Macs. See {@link org.lwjgl.vulkan.VK} for details.
 
         <h3>Resources</h3>
         ${ul(

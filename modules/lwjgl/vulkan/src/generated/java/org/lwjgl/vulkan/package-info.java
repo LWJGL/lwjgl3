@@ -11,7 +11,8 @@
  * <p>Experimental extensions (KHX, NVX, etc) is not supported API. When such an extension is promoted to stable, the corresponding experimental bindings
  * will be removed.</p>
  * 
- * <p><b>macOS</b>: LWJGL bundles <a href="https://moltengl.com/moltenvk/">MoltenVK</a>, which emulates Vulkan over Metal.</p>
+ * <p>On macOS, LWJGL bundles <a href="https://github.com/KhronosGroup/MoltenVK">MoltenVK</a> and, on ARM64, <a href="https://www.lunarg.com/products/kosmickrisp/">KosmicKrisp</a>.
+ * LWJGL prefers KosmicKrisp on macOS 26 or later on ARM64 and MoltenVK on other Macs. See {@link org.lwjgl.vulkan.VK} for details.</p>
  * 
  * <h3>Resources</h3>
  * 

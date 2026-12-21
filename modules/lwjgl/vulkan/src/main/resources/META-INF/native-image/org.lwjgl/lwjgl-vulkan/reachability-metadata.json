@@ -3,6 +3,7 @@
     { "glob": "vulkan-1.dll" },
     { "glob": "libvulkan.so.1" },
     { "glob": "libvulkan.1.dylib" },
-    { "glob": "libMoltenVK.dylib" }
+    { "glob": "libMoltenVK.dylib" },
+    { "glob": "libvulkan_kosmickrisp.dylib" }
   ]
 }

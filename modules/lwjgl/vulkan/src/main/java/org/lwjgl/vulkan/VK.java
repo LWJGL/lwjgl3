@@ -24,11 +24,15 @@ import static org.lwjgl.vulkan.VK11.*;
 /**
  * This class loads the Vulkan library into the JVM process.
  *
- * <p><b>macOS</b>: Vulkan on macOS is emulated over the Metal API using the <a href="https://github.com/KhronosGroup/MoltenVK">MoltenVK</a> library.
- * The {@code lwjgl-vulkan-natives-macos*} artifact includes a MoltenVK build and LWJGL will try to load it first, if available. Using MoltenVK directly is
- * simple and efficient, but circumvents the Vulkan SDK and the validation layers it provides. During development, it is often very useful to make use of these
- * validation layers, to verify correct API usage and avoid common pitfalls. In order to do that on macOS, LWJGL must be forced to load the Vulkan Loader
- * library ({@code libvulkan.1.dylib}) instead of MoltenVK. There are two options:</p>
+ * <p>On macOS, the Vulkan natives include <a href="https://github.com/KhronosGroup/MoltenVK">MoltenVK</a>. The ARM64 artifact also includes
+ * <a href="https://www.lunarg.com/products/kosmickrisp/">KosmicKrisp</a>. Both implement Vulkan over Metal. On macOS 26 or later with an ARM64 JVM,
+ * LWJGL tries KosmicKrisp first, then MoltenVK. On other Macs it tries MoltenVK only. If no bundled implementation loads, LWJGL tries the Vulkan Loader.</p>
+ *
+ * <p>To select a specific implementation, set {@link Configuration#VULKAN_LIBRARY_NAME} to {@code MoltenVK} or {@code vulkan_kosmickrisp} before
+ * initializing Vulkan. An explicit library name disables fallback.</p>
+ *
+ * <p>Loading either implementation directly bypasses the Vulkan SDK's validation layers. To use validation layers on macOS, load the Vulkan Loader
+ * ({@code libvulkan.1.dylib}) in one of the following ways.</p>
  * <ol>
  *     <li>
  *     Set {@link Configuration#VULKAN_LIBRARY_NAME} to {@code libvulkan.1.dylib}. Depending on the Vulkan SDK installation, this file may not be in the
@@ -40,8 +44,7 @@ import static org.lwjgl.vulkan.VK11.*;
  *     </li>
  * </ol>
  *
- * <p>Note that when using the Vulkan Loader the Vulkan implementation will be provided by the MoltenVK build shipped with the Vulkan SDK. That build may be
- * different from the one bundled with LWJGL.</p>
+ * <p>The Vulkan Loader discovers installed drivers independently of LWJGL's bundled implementations.</p>
  *
  * @see Configuration#VULKAN_LIBRARY_NAME
  * @see Configuration#VULKAN_EXPLICIT_INIT
@@ -81,30 +84,53 @@ public final class VK {
      * @see #create(String)
      */
     public static void create() {
-        var VK = switch (Platform.get()) {
-            case FREEBSD, LINUX -> Library.loadNative(VK.class, "org.lwjgl.vulkan", Configuration.VULKAN_LIBRARY_NAME, "libvulkan.so.1");
-            case WINDOWS -> Library.loadNative(VK.class, "org.lwjgl.vulkan", Configuration.VULKAN_LIBRARY_NAME, "vulkan-1");
-            case MACOSX -> {
-                var override = Configuration.VULKAN_LIBRARY_NAME.get();
-                if (override != null) {
-                    // use the override without a fallback
-                    yield Library.loadNative(VK.class, "org.lwjgl.vulkan", override);
-                } else {
-                    try {
-                        // no override, try to use the bundled implementation (if available)
-                        yield Library.loadNative(VK.class, "org.lwjgl.vulkan", "MoltenVK", true);
-                    } catch (Throwable _) {
-                        // TODO: print if found but loading failed (print in verbose debugloader mode?)
-                        // TODO: must print all suppressed exceptions
-                        // fallback to the Vulkan loader
-                        yield Library.loadNative(VK.class, "org.lwjgl.vulkan", "libvulkan.1.dylib");
-                    }
-                }
+        var override = Configuration.VULKAN_LIBRARY_NAME.get();
+        if (override != null) {
+            create(override);
+        } else {
+            switch (Platform.get()) {
+                case FREEBSD, LINUX -> create("libvulkan.so.1");
+                case WINDOWS -> create("vulkan-1");
+                case MACOSX -> createMacOS(bundledLibraries(Platform.getArchitecture(), System.getProperty("os.version", "")));
             }
-        };
-        create(VK);
+        }
         // Avoid "unloaded signature classes" when calling VK functions that accept VkAllocationCallbacks, which is usually null.
         VkAllocationCallbacks.createSafe(NULL);
+    }
+
+    private static String[] bundledLibraries(Platform.Architecture arch, String version) {
+        if (arch == Platform.Architecture.ARM64) {
+            var dot = version.indexOf('.');
+            try {
+                if (26 <= Integer.parseInt(version, 0, dot == -1 ? version.length() : dot, 10)) {
+                    return new String[] {"vulkan_kosmickrisp", "MoltenVK"};
+                }
+            } catch (NumberFormatException _) {
+                // Unknown macOS version. Use the driver that supports older systems.
+            }
+        }
+        return new String[] {"MoltenVK"};
+    }
+
+    private static void createMacOS(String... drivers) {
+        var library = Library.loadNative(VK.class, "org.lwjgl.vulkan", true,
+            () -> Library.loadNative(VK.class, "org.lwjgl.vulkan", "libvulkan.1.dylib"), drivers);
+
+        try {
+            createFromLibrary(library);
+        } catch (IllegalArgumentException e) {
+            // A driver built only for use through the Vulkan Loader may lack global commands.
+            var name = library.getName();
+            apiLogMore("Failed to initialize " + name + ": " + e.getMessage());
+
+            if (name.endsWith("libvulkan_kosmickrisp.dylib")) {
+                createMacOS("MoltenVK");
+            } else if (name.endsWith("libMoltenVK.dylib")) {
+                create("libvulkan.1.dylib");
+            } else {
+                throw e;
+            }
+        }
     }
 
     /**
@@ -118,7 +144,20 @@ public final class VK {
      * @see #create(FunctionProvider)
      */
     public static void create(String libName) {
-        create(Library.loadNative(VK.class, "org.lwjgl.vulkan", libName));
+        var bundled = Platform.get() == Platform.MACOSX && switch (libName) {
+            case "MoltenVK", "libMoltenVK.dylib", "vulkan_kosmickrisp", "libvulkan_kosmickrisp.dylib" -> true;
+            default -> false;
+        };
+        createFromLibrary(Library.loadNative(VK.class, "org.lwjgl.vulkan", libName, bundled));
+    }
+
+    private static void createFromLibrary(SharedLibrary library) {
+        try {
+            create(library);
+        } catch (Throwable t) {
+            library.free();
+            throw t;
+        }
     }
 
     /**
@@ -131,8 +170,8 @@ public final class VK {
             throw new IllegalStateException("Vulkan has already been created.");
         }
 
-        VK.functionProvider = functionProvider;
         globalCommands = new GlobalCommands(functionProvider);
+        VK.functionProvider = functionProvider;
     }
 
     /** Unloads the Vulkan shared library. */

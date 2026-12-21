@@ -405,9 +405,7 @@ public final class Library {
     }
 
     /**
-     * Loads a shared library using {@link #loadNative(String, String)} with the name specified by {@code name}. If {@code name} is not set,
-     * {@link #loadNative(String, String)} will be called with the names specified by {@code defaultNames}. The first successful will be returned. If the
-     * library could not be loaded, the {@code fallback} will be called.
+     * Loads the configured library without fallback. If no name is configured, tries the default names in order, then calls the fallback if supplied.
      *
      * @param name         a {@link Configuration} that specifies the library name
      * @param fallback     fallback to use if everything else fails
@@ -425,6 +423,25 @@ public final class Library {
             }
         }
 
+        return loadNative(context, module, false, fallback, defaultNames);
+    }
+
+    /**
+     * Tries the default library names in order using {@link #loadNative(Class, String, String, boolean)}. If none can be loaded, calls the fallback
+     * if supplied. Only the final attempt prints failure diagnostics.
+     *
+     * @param context          the class to use to discover the shared library in the classpath
+     * @param module           the module to which the shared library belongs
+     * @param bundledWithLWJGL whether to search the platform-specific paths in the LWJGL distribution
+     * @param fallback         fallback to use if everything else fails
+     * @param defaultNames     the default library name(s)
+     *
+     * @return the shared library
+     *
+     * @throws IllegalArgumentException if neither default names nor a fallback are supplied
+     * @throws UnsatisfiedLinkError if the library could not be loaded
+     */
+    public static SharedLibrary loadNative(Class<?> context, String module, boolean bundledWithLWJGL, @Nullable Supplier<SharedLibrary> fallback, String... defaultNames) {
         if (defaultNames.length == 0) {
             if (fallback == null) {
                 throw new IllegalArgumentException("No fallback library supplier specified.");
@@ -433,15 +450,15 @@ public final class Library {
         }
 
         if (fallback == null && defaultNames.length == 1) {
-            return loadNative(context, module, defaultNames[0], false);
+            return loadNative(context, module, defaultNames[0], bundledWithLWJGL);
         }
 
         try {
-            return loadNative(context, module, defaultNames[0], false, false); // try first
+            return loadNative(context, module, defaultNames[0], bundledWithLWJGL, false); // try first
         } catch (Throwable t) {
             for (var i = 1; i < defaultNames.length; i++) { // try alternatives
                 try {
-                    return loadNative(context, module, defaultNames[i], false, fallback == null && i == defaultNames.length - 1);
+                    return loadNative(context, module, defaultNames[i], bundledWithLWJGL, fallback == null && i == defaultNames.length - 1);
                 } catch (Throwable _) {
                 }
             }

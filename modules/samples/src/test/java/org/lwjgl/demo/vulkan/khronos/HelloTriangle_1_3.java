@@ -390,7 +390,7 @@ public class HelloTriangle_1_3 extends Demo {
                         if (extension.extensionNameString().equals(VK_KHR_PORTABILITY_SUBSET_EXTENSION_NAME)) {
                             required_device_extensions = stack.pointers(
                                 required_device_extensions.get(0),
-                                stack.nUTF8(VK_KHR_PORTABILITY_SUBSET_EXTENSION_NAME, true)
+                                memAddress(stack.UTF8(VK_KHR_PORTABILITY_SUBSET_EXTENSION_NAME))
                             );
                         }
                     }

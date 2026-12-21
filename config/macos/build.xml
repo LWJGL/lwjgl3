@@ -345,6 +345,7 @@
             <update-dependency module="spvc" artifact="libspirv-cross.dylib"/>
 
             <update-dependency module="vulkan" artifact="libMoltenVK.dylib"/>
+            <update-dependency module="vulkan" artifact="libvulkan_kosmickrisp.dylib" if:set="build.arch.arm"/>
 
             </parallel>
 

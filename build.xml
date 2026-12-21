@@ -1873,6 +1873,8 @@ ${module.test.args}
                 <get-release platform="macos" arch="x64" file="libMoltenVK.dylib.git"/>
                 <get-release platform="macos" arch="arm64" file="libMoltenVK.dylib"/>
                 <get-release platform="macos" arch="arm64" file="libMoltenVK.dylib.git"/>
+                <get-release platform="macos" arch="arm64" file="libvulkan_kosmickrisp.dylib"/>
+                <get-release platform="macos" arch="arm64" file="libvulkan_kosmickrisp.dylib.git"/>
             </natives>
         </release-module>
 

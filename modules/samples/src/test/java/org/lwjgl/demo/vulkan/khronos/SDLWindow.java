@@ -8,8 +8,7 @@ import org.joml2.*;
 import org.lwjgl.*;
 import org.lwjgl.sdl.*;
 import org.lwjgl.system.*;
-
-import java.nio.*;
+import org.lwjgl.vulkan.*;
 
 import static org.lwjgl.sdl.SDLError.*;
 import static org.lwjgl.sdl.SDLEvents.*;
@@ -24,9 +23,9 @@ public class SDLWindow implements Window {
     final long handle;
 
     public SDLWindow(int width, int height, String title) {
-        //Initialize sdl for video since we will obviously have a window we want to present to and load vulkan explicitly
-        //even though creating the window will load the default its best to be explicit.
-        if (!SDL_InitSubSystem(SDL_INIT_VIDEO) | !SDL_Vulkan_LoadLibrary((ByteBuffer)null)) {
+        // SDL must use the same Vulkan implementation that created the instance.
+        var path = Platform.get() == Platform.MACOSX && VK.getFunctionProvider() instanceof SharedLibrary library ? library.getPath() : null;
+        if (!SDL_InitSubSystem(SDL_INIT_VIDEO) || !SDL_Vulkan_LoadLibrary(path)) {
             throw new IllegalStateException(SDL_GetError());
         }
 
