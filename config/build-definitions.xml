@@ -242,6 +242,28 @@ This script is included in /build.xml and /config/update-dependencies.xml.
         </javac>
     </presetdef>
 
+    <!-- Headers included from other modules, in addition to the common core headers. -->
+    <property name="native.headers.lz4" value="xxhash/src/main/c/xxhash.h"/>
+    <property name="native.headers.nanovg" value="stb/src/main/c/stb_image.h,stb/src/main/c/stb_truetype.h"/>
+    <property name="native.headers.remotery" value="vulkan/src/main/c/**/*.h"/>
+    <property name="native.headers.spng" value="core/src/main/c/dependencies/miniz/*.h"/>
+    <property name="native.headers.tinyexr" value="core/src/main/c/dependencies/miniz/*.h"/>
+    <property name="native.headers.vma" value="vulkan/src/main/c/**/*.h"/>
+    <property name="native.headers.zstd" value="xxhash/src/main/c/xxhash.h"/>
+
+    <!-- Ant's apply task only compares source files with their objects. Recompile the module when a header changes. -->
+    <macrodef name="check-native-headers">
+        <attribute name="module"/>
+        <sequential>
+            <dependset>
+                <srcfileset dir="${src.main}" includes="**/*.h,**/*.hh,**/*.hpp"/>
+                <srcfileset dir="${module.lwjgl}/core/src/main/c" includes="*.h,${platform}/*.h"/>
+                <srcfileset dir="${module.lwjgl}" includes="${native.headers.@{module}}" if:set="native.headers.@{module}"/>
+                <targetfileset dir="${dest}" includes="*.o,*.obj" erroronmissingdir="false"/>
+            </dependset>
+        </sequential>
+    </macrodef>
+
     <macrodef name="quiet">
         <element name="body" implicit="yes"/>
         <sequential>

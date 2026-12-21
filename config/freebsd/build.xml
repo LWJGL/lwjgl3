@@ -73,6 +73,7 @@
             <local name="dest"/>
             <property name="dest" value="${bin.native}/@{module}@{suffix}"/>
 
+            <check-native-headers module="@{module}"/>
             <beforeCompile/>
             <compile lang="@{lang}" flags="@{flags}" simple="@{simple}">
                 <source/>

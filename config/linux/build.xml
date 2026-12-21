@@ -90,6 +90,7 @@
             <local name="dest"/>
             <property name="dest" value="${bin.native}/@{module}@{suffix}"/>
 
+            <check-native-headers module="@{module}"/>
             <beforeCompile/>
             <compile lang="@{lang}" gcc.exec="@{gcc.exec}" gpp.exec="@{gpp.exec}" flags="@{flags}" simple="@{simple}">
                 <source/>
