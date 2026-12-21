@@ -1,0 +1,42 @@
+/*
+ * Copyright LWJGL. All rights reserved.
+ * License terms: https://www.lwjgl.org/license
+ * MACHINE GENERATED FILE, DO NOT EDIT
+ */
+package org.lwjgl.openxr;
+
+public final class EXTSpatialMeshTracking {
+
+    public static final int XR_EXT_spatial_mesh_tracking_SPEC_VERSION = 1;
+
+    public static final String XR_EXT_SPATIAL_MESH_TRACKING_EXTENSION_NAME = "XR_EXT_spatial_mesh_tracking";
+
+    public static final int XR_SPATIAL_CAPABILITY_MESH_TRACKING_EXT = 1000783000;
+
+    public static final int XR_SPATIAL_CAPABILITY_FEATURE_TRACK_WATERTIGHT_MESH_EXT = 1000783000;
+
+    public static final int
+        XR_SPATIAL_COMPONENT_TYPE_MESH_3D_NORMALS_EXT                  = 1000783000,
+        XR_SPATIAL_COMPONENT_TYPE_MESH_3D_VERTEX_SEMANTIC_LABELS_EXT   = 1000783001,
+        XR_SPATIAL_COMPONENT_TYPE_MESH_3D_TRIANGLE_SEMANTIC_LABELS_EXT = 1000783002;
+
+    public static final int
+        XR_TYPE_SPATIAL_CAPABILITY_CONFIGURATION_MESH_TRACKING_EXT          = 1000783000,
+        XR_TYPE_SPATIAL_FEATURE_TRACK_WATERTIGHT_MESH_EXT                   = 1000783001,
+        XR_TYPE_SPATIAL_COMPONENT_MESH_3D_NORMALS_LIST_EXT                  = 1000783002,
+        XR_TYPE_SPATIAL_COMPONENT_MESH_3D_VERTEX_SEMANTIC_LABELS_LIST_EXT   = 1000783003,
+        XR_TYPE_SPATIAL_COMPONENT_MESH_3D_TRIANGLE_SEMANTIC_LABELS_LIST_EXT = 1000783004;
+
+    public static final int
+        XR_SPATIAL_MESH_SEMANTIC_LABEL_UNCATEGORIZED_EXT = 1,
+        XR_SPATIAL_MESH_SEMANTIC_LABEL_FLOOR_EXT         = 2,
+        XR_SPATIAL_MESH_SEMANTIC_LABEL_WALL_EXT          = 3,
+        XR_SPATIAL_MESH_SEMANTIC_LABEL_CEILING_EXT       = 4,
+        XR_SPATIAL_MESH_SEMANTIC_LABEL_TABLE_EXT         = 5,
+        XR_SPATIAL_MESH_SEMANTIC_LABEL_CHAIR_EXT         = 6,
+        XR_SPATIAL_MESH_SEMANTIC_LABEL_SOFA_EXT          = 7,
+        XR_SPATIAL_MESH_SEMANTIC_LABEL_BED_EXT           = 8;
+
+    private EXTSpatialMeshTracking() {}
+
+}

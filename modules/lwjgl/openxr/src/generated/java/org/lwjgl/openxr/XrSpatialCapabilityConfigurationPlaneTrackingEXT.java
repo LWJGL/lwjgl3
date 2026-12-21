@@ -100,6 +100,8 @@ public class XrSpatialCapabilityConfigurationPlaneTrackingEXT extends Struct<XrS
     public XrSpatialCapabilityConfigurationPlaneTrackingEXT type$Default() { return type(EXTSpatialPlaneTracking.XR_TYPE_SPATIAL_CAPABILITY_CONFIGURATION_PLANE_TRACKING_EXT); }
     /** Sets the specified value to the {@code next} field. */
     public XrSpatialCapabilityConfigurationPlaneTrackingEXT next(@NativeType("void const *") long value) { nnext(address(), value); return this; }
+    /** Prepends the specified {@link XrSpatialFeaturePlaneSemanticLabel2SubsetEXT} value to the {@code next} chain. */
+    public XrSpatialCapabilityConfigurationPlaneTrackingEXT next(XrSpatialFeaturePlaneSemanticLabel2SubsetEXT value) { return this.next(value.next(this.next()).address()); }
     /** Sets the specified value to the {@code capability} field. */
     public XrSpatialCapabilityConfigurationPlaneTrackingEXT capability(@NativeType("XrSpatialCapabilityEXT") int value) { ncapability(address(), value); return this; }
     /** Sets the address of the specified {@link IntBuffer} to the {@code enabledComponents} field. */
@@ -346,6 +348,8 @@ public class XrSpatialCapabilityConfigurationPlaneTrackingEXT extends Struct<XrS
         public XrSpatialCapabilityConfigurationPlaneTrackingEXT.Buffer type$Default() { return type(EXTSpatialPlaneTracking.XR_TYPE_SPATIAL_CAPABILITY_CONFIGURATION_PLANE_TRACKING_EXT); }
         /** Sets the specified value to the {@code next} field. */
         public XrSpatialCapabilityConfigurationPlaneTrackingEXT.Buffer next(@NativeType("void const *") long value) { XrSpatialCapabilityConfigurationPlaneTrackingEXT.nnext(address(), value); return this; }
+        /** Prepends the specified {@link XrSpatialFeaturePlaneSemanticLabel2SubsetEXT} value to the {@code next} chain. */
+        public XrSpatialCapabilityConfigurationPlaneTrackingEXT.Buffer next(XrSpatialFeaturePlaneSemanticLabel2SubsetEXT value) { return this.next(value.next(this.next()).address()); }
         /** Sets the specified value to the {@code capability} field. */
         public XrSpatialCapabilityConfigurationPlaneTrackingEXT.Buffer capability(@NativeType("XrSpatialCapabilityEXT") int value) { XrSpatialCapabilityConfigurationPlaneTrackingEXT.ncapability(address(), value); return this; }
         /** Sets the address of the specified {@link IntBuffer} to the {@code enabledComponents} field. */

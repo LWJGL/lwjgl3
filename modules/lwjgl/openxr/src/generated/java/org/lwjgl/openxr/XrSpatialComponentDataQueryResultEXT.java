@@ -125,20 +125,34 @@ public class XrSpatialComponentDataQueryResultEXT extends Struct<XrSpatialCompon
     public XrSpatialComponentDataQueryResultEXT next(XrSpatialComponentBounded3DListEXT value) { return this.next(value.next(this.next()).address()); }
     /** Prepends the specified {@link XrSpatialComponentImage2DListEXT} value to the {@code next} chain. */
     public XrSpatialComponentDataQueryResultEXT next(XrSpatialComponentImage2DListEXT value) { return this.next(value.next(this.next()).address()); }
+    /** Prepends the specified {@link XrSpatialComponentKeyboardSemanticLabelListEXT} value to the {@code next} chain. */
+    public XrSpatialComponentDataQueryResultEXT next(XrSpatialComponentKeyboardSemanticLabelListEXT value) { return this.next(value.next(this.next()).address()); }
     /** Prepends the specified {@link XrSpatialComponentMarkerListEXT} value to the {@code next} chain. */
     public XrSpatialComponentDataQueryResultEXT next(XrSpatialComponentMarkerListEXT value) { return this.next(value.next(this.next()).address()); }
     /** Prepends the specified {@link XrSpatialComponentMesh2DListEXT} value to the {@code next} chain. */
     public XrSpatialComponentDataQueryResultEXT next(XrSpatialComponentMesh2DListEXT value) { return this.next(value.next(this.next()).address()); }
     /** Prepends the specified {@link XrSpatialComponentMesh3DListEXT} value to the {@code next} chain. */
     public XrSpatialComponentDataQueryResultEXT next(XrSpatialComponentMesh3DListEXT value) { return this.next(value.next(this.next()).address()); }
+    /** Prepends the specified {@link XrSpatialComponentMesh3DNormalsListEXT} value to the {@code next} chain. */
+    public XrSpatialComponentDataQueryResultEXT next(XrSpatialComponentMesh3DNormalsListEXT value) { return this.next(value.next(this.next()).address()); }
+    /** Prepends the specified {@link XrSpatialComponentMesh3DTriangleSemanticLabelsListEXT} value to the {@code next} chain. */
+    public XrSpatialComponentDataQueryResultEXT next(XrSpatialComponentMesh3DTriangleSemanticLabelsListEXT value) { return this.next(value.next(this.next()).address()); }
+    /** Prepends the specified {@link XrSpatialComponentMesh3DVertexSemanticLabelsListEXT} value to the {@code next} chain. */
+    public XrSpatialComponentDataQueryResultEXT next(XrSpatialComponentMesh3DVertexSemanticLabelsListEXT value) { return this.next(value.next(this.next()).address()); }
+    /** Prepends the specified {@link XrSpatialComponentMouseSemanticLabelListEXT} value to the {@code next} chain. */
+    public XrSpatialComponentDataQueryResultEXT next(XrSpatialComponentMouseSemanticLabelListEXT value) { return this.next(value.next(this.next()).address()); }
     /** Prepends the specified {@link XrSpatialComponentObjectSemanticLabelListANDROID} value to the {@code next} chain. */
     public XrSpatialComponentDataQueryResultEXT next(XrSpatialComponentObjectSemanticLabelListANDROID value) { return this.next(value.next(this.next()).address()); }
+    /** Prepends the specified {@link XrSpatialComponentObjectSemanticLabelListEXT} value to the {@code next} chain. */
+    public XrSpatialComponentDataQueryResultEXT next(XrSpatialComponentObjectSemanticLabelListEXT value) { return this.next(value.next(this.next()).address()); }
     /** Prepends the specified {@link XrSpatialComponentParentListEXT} value to the {@code next} chain. */
     public XrSpatialComponentDataQueryResultEXT next(XrSpatialComponentParentListEXT value) { return this.next(value.next(this.next()).address()); }
     /** Prepends the specified {@link XrSpatialComponentPersistenceListEXT} value to the {@code next} chain. */
     public XrSpatialComponentDataQueryResultEXT next(XrSpatialComponentPersistenceListEXT value) { return this.next(value.next(this.next()).address()); }
     /** Prepends the specified {@link XrSpatialComponentPlaneAlignmentListEXT} value to the {@code next} chain. */
     public XrSpatialComponentDataQueryResultEXT next(XrSpatialComponentPlaneAlignmentListEXT value) { return this.next(value.next(this.next()).address()); }
+    /** Prepends the specified {@link XrSpatialComponentPlaneSemanticLabel2ListEXT} value to the {@code next} chain. */
+    public XrSpatialComponentDataQueryResultEXT next(XrSpatialComponentPlaneSemanticLabel2ListEXT value) { return this.next(value.next(this.next()).address()); }
     /** Prepends the specified {@link XrSpatialComponentPlaneSemanticLabelListEXT} value to the {@code next} chain. */
     public XrSpatialComponentDataQueryResultEXT next(XrSpatialComponentPlaneSemanticLabelListEXT value) { return this.next(value.next(this.next()).address()); }
     /** Prepends the specified {@link XrSpatialComponentPolygon2DListEXT} value to the {@code next} chain. */
@@ -423,20 +437,34 @@ public class XrSpatialComponentDataQueryResultEXT extends Struct<XrSpatialCompon
         public XrSpatialComponentDataQueryResultEXT.Buffer next(XrSpatialComponentBounded3DListEXT value) { return this.next(value.next(this.next()).address()); }
         /** Prepends the specified {@link XrSpatialComponentImage2DListEXT} value to the {@code next} chain. */
         public XrSpatialComponentDataQueryResultEXT.Buffer next(XrSpatialComponentImage2DListEXT value) { return this.next(value.next(this.next()).address()); }
+        /** Prepends the specified {@link XrSpatialComponentKeyboardSemanticLabelListEXT} value to the {@code next} chain. */
+        public XrSpatialComponentDataQueryResultEXT.Buffer next(XrSpatialComponentKeyboardSemanticLabelListEXT value) { return this.next(value.next(this.next()).address()); }
         /** Prepends the specified {@link XrSpatialComponentMarkerListEXT} value to the {@code next} chain. */
         public XrSpatialComponentDataQueryResultEXT.Buffer next(XrSpatialComponentMarkerListEXT value) { return this.next(value.next(this.next()).address()); }
         /** Prepends the specified {@link XrSpatialComponentMesh2DListEXT} value to the {@code next} chain. */
         public XrSpatialComponentDataQueryResultEXT.Buffer next(XrSpatialComponentMesh2DListEXT value) { return this.next(value.next(this.next()).address()); }
         /** Prepends the specified {@link XrSpatialComponentMesh3DListEXT} value to the {@code next} chain. */
         public XrSpatialComponentDataQueryResultEXT.Buffer next(XrSpatialComponentMesh3DListEXT value) { return this.next(value.next(this.next()).address()); }
+        /** Prepends the specified {@link XrSpatialComponentMesh3DNormalsListEXT} value to the {@code next} chain. */
+        public XrSpatialComponentDataQueryResultEXT.Buffer next(XrSpatialComponentMesh3DNormalsListEXT value) { return this.next(value.next(this.next()).address()); }
+        /** Prepends the specified {@link XrSpatialComponentMesh3DTriangleSemanticLabelsListEXT} value to the {@code next} chain. */
+        public XrSpatialComponentDataQueryResultEXT.Buffer next(XrSpatialComponentMesh3DTriangleSemanticLabelsListEXT value) { return this.next(value.next(this.next()).address()); }
+        /** Prepends the specified {@link XrSpatialComponentMesh3DVertexSemanticLabelsListEXT} value to the {@code next} chain. */
+        public XrSpatialComponentDataQueryResultEXT.Buffer next(XrSpatialComponentMesh3DVertexSemanticLabelsListEXT value) { return this.next(value.next(this.next()).address()); }
+        /** Prepends the specified {@link XrSpatialComponentMouseSemanticLabelListEXT} value to the {@code next} chain. */
+        public XrSpatialComponentDataQueryResultEXT.Buffer next(XrSpatialComponentMouseSemanticLabelListEXT value) { return this.next(value.next(this.next()).address()); }
         /** Prepends the specified {@link XrSpatialComponentObjectSemanticLabelListANDROID} value to the {@code next} chain. */
         public XrSpatialComponentDataQueryResultEXT.Buffer next(XrSpatialComponentObjectSemanticLabelListANDROID value) { return this.next(value.next(this.next()).address()); }
+        /** Prepends the specified {@link XrSpatialComponentObjectSemanticLabelListEXT} value to the {@code next} chain. */
+        public XrSpatialComponentDataQueryResultEXT.Buffer next(XrSpatialComponentObjectSemanticLabelListEXT value) { return this.next(value.next(this.next()).address()); }
         /** Prepends the specified {@link XrSpatialComponentParentListEXT} value to the {@code next} chain. */
         public XrSpatialComponentDataQueryResultEXT.Buffer next(XrSpatialComponentParentListEXT value) { return this.next(value.next(this.next()).address()); }
         /** Prepends the specified {@link XrSpatialComponentPersistenceListEXT} value to the {@code next} chain. */
         public XrSpatialComponentDataQueryResultEXT.Buffer next(XrSpatialComponentPersistenceListEXT value) { return this.next(value.next(this.next()).address()); }
         /** Prepends the specified {@link XrSpatialComponentPlaneAlignmentListEXT} value to the {@code next} chain. */
         public XrSpatialComponentDataQueryResultEXT.Buffer next(XrSpatialComponentPlaneAlignmentListEXT value) { return this.next(value.next(this.next()).address()); }
+        /** Prepends the specified {@link XrSpatialComponentPlaneSemanticLabel2ListEXT} value to the {@code next} chain. */
+        public XrSpatialComponentDataQueryResultEXT.Buffer next(XrSpatialComponentPlaneSemanticLabel2ListEXT value) { return this.next(value.next(this.next()).address()); }
         /** Prepends the specified {@link XrSpatialComponentPlaneSemanticLabelListEXT} value to the {@code next} chain. */
         public XrSpatialComponentDataQueryResultEXT.Buffer next(XrSpatialComponentPlaneSemanticLabelListEXT value) { return this.next(value.next(this.next()).address()); }
         /** Prepends the specified {@link XrSpatialComponentPolygon2DListEXT} value to the {@code next} chain. */

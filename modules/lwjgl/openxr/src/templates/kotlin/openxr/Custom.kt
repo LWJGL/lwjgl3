@@ -38,6 +38,7 @@ fun templateCustomization() {
     generateDispatchableHandle(XrActionSet, XrInstance)
     generateDispatchableHandle(XrAction, XrActionSet)
     generateDispatchableHandle(XrAnchorBD, XrSenseDataProviderBD)
+    generateDispatchableHandle(XrAppConsumedSwapchainEXT, XrSession)
     generateDispatchableHandle(XrBodyTrackerBD, XrSession)
     generateDispatchableHandle(XrBodyTrackerFB, XrSession)
     generateDispatchableHandle(XrBodyTrackerHTC, XrSession)
@@ -104,7 +105,7 @@ fun templateCustomization() {
 
     XR10.apply {
         longs(
-            "CURRENT_API_VERSION".."XR_MAKE_VERSION(1, 1, 63)"
+            "CURRENT_API_VERSION".."XR_MAKE_VERSION(1, 1, 65)"
         )
 
         longs(

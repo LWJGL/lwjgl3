@@ -74,6 +74,7 @@ val XrSpatialPersistenceContextEXT = XR_DEFINE_HANDLE("XrSpatialPersistenceConte
 val XrSpatialImageTrackingDatabaseEXT = XR_DEFINE_HANDLE("XrSpatialImageTrackingDatabaseEXT")
 val XrGeospatialTrackerANDROID = XR_DEFINE_HANDLE("XrGeospatialTrackerANDROID")
 val XrSpatialContainerEXT = XR_DEFINE_HANDLE("XrSpatialContainerEXT")
+val XrAppConsumedSwapchainEXT = XR_DEFINE_HANDLE("XrAppConsumedSwapchainEXT")
 
 // Enum types
 val XrPerfSettingsDomainEXT = "XrPerfSettingsDomainEXT".enum
@@ -277,6 +278,9 @@ val XrSpatialPlaneAlignmentEXT = "XrSpatialPlaneAlignmentEXT".enum
 val XrSpatialPlaneSemanticLabelEXT = "XrSpatialPlaneSemanticLabelEXT".enum
 val XrSpatialMarkerArucoDictEXT = "XrSpatialMarkerArucoDictEXT".enum
 val XrSpatialMarkerAprilTagDictEXT = "XrSpatialMarkerAprilTagDictEXT".enum
+val XrSpatialObjectSemanticLabelEXT = "XrSpatialObjectSemanticLabelEXT".enum
+val XrSpatialKeyboardSemanticLabelEXT = "XrSpatialKeyboardSemanticLabelEXT".enum
+val XrSpatialMouseSemanticLabelEXT = "XrSpatialMouseSemanticLabelEXT".enum
 val XrDynamicObjectTypeBD = "XrDynamicObjectTypeBD".enum
 val XrCameraPropertyTypeBD = "XrCameraPropertyTypeBD".enum
 val XrCameraFacingBD = "XrCameraFacingBD".enum
@@ -292,6 +296,7 @@ val XrSpatialPersistenceStateEXT = "XrSpatialPersistenceStateEXT".enum
 val XrHapticParametricStreamFrameTypeEXT = "XrHapticParametricStreamFrameTypeEXT".enum
 val XrColorSpaceSONY = "XrColorSpaceSONY".enum
 val XrSpatialReferenceImageFormatEXT = "XrSpatialReferenceImageFormatEXT".enum
+val XrSpatialMeshSemanticLabelEXT = "XrSpatialMeshSemanticLabelEXT".enum
 val XrSpatialObjectSemanticLabelANDROID = "XrSpatialObjectSemanticLabelANDROID".enum
 val XrGoogleCloudAuthErrorANDROID = "XrGoogleCloudAuthErrorANDROID".enum
 val XrGeospatialTrackerStateANDROID = "XrGeospatialTrackerStateANDROID".enum
@@ -302,6 +307,8 @@ val XrSpatialContainerGraphicsPresentationEXT = "XrSpatialContainerGraphicsPrese
 val XrSpatialContainerBoundsModeEXT = "XrSpatialContainerBoundsModeEXT".enum
 val XrSpatialContainerVolumeClippingEXT = "XrSpatialContainerVolumeClippingEXT".enum
 val XrBatteryStateDisplayStateFlagBitsEXT = "XrBatteryStateDisplayStateFlagBitsEXT".enum(XrFlags64)
+val XrSpatialPlaneSemanticLabel2EXT = "XrSpatialPlaneSemanticLabel2EXT".enum
+val XrAppConsumedSwapchainKindEXT = "XrAppConsumedSwapchainKindEXT".enum
 
 // Bitmask types
 val XrDebugUtilsMessageSeverityFlagsEXT = typedef(XrFlags64, "XrDebugUtilsMessageSeverityFlagsEXT")
@@ -4965,7 +4972,7 @@ val XrCreateSpatialDiscoverySnapshotCompletionEXT = struct(Module.OPENXR, "XrCre
 val XrSpatialComponentDataQueryConditionEXT = struct(Module.OPENXR, "XrSpatialComponentDataQueryConditionEXT") {
     Expression("#TYPE_SPATIAL_COMPONENT_DATA_QUERY_CONDITION_EXT")..XrStructureType("type")
     PointerSetter(
-        "XrSpatialDiscoveryPersistenceUuidFilterEXT", "XrSpatialFilterTrackingStateEXT",
+        "XrSpatialDiscoveryPersistenceUuidFilterEXT", "XrSpatialFilterArchetypeEXT", "XrSpatialFilterTrackingStateEXT",
         prepend = true
     )..nullable..opaque_const_p("next")
     AutoSize("componentTypes", optional = true)..uint32_t("componentTypeCount")
@@ -4975,7 +4982,7 @@ val XrSpatialComponentDataQueryConditionEXT = struct(Module.OPENXR, "XrSpatialCo
 val XrSpatialComponentDataQueryResultEXT = struct(Module.OPENXR, "XrSpatialComponentDataQueryResultEXT") {
     Expression("#TYPE_SPATIAL_COMPONENT_DATA_QUERY_RESULT_EXT")..XrStructureType("type")
     PointerSetter(
-        "XrSpatialComponentAnchorListEXT", "XrSpatialComponentBounded2DListEXT", "XrSpatialComponentBounded3DListEXT", "XrSpatialComponentImage2DListEXT", "XrSpatialComponentMarkerListEXT", "XrSpatialComponentMesh2DListEXT", "XrSpatialComponentMesh3DListEXT", "XrSpatialComponentObjectSemanticLabelListANDROID", "XrSpatialComponentParentListEXT", "XrSpatialComponentPersistenceListEXT", "XrSpatialComponentPlaneAlignmentListEXT", "XrSpatialComponentPlaneSemanticLabelListEXT", "XrSpatialComponentPolygon2DListEXT", "XrSpatialComponentRaycastResultListANDROID", "XrSpatialComponentSubsumedByListANDROID",
+        "XrSpatialComponentAnchorListEXT", "XrSpatialComponentBounded2DListEXT", "XrSpatialComponentBounded3DListEXT", "XrSpatialComponentImage2DListEXT", "XrSpatialComponentKeyboardSemanticLabelListEXT", "XrSpatialComponentMarkerListEXT", "XrSpatialComponentMesh2DListEXT", "XrSpatialComponentMesh3DListEXT", "XrSpatialComponentMesh3DNormalsListEXT", "XrSpatialComponentMesh3DTriangleSemanticLabelsListEXT", "XrSpatialComponentMesh3DVertexSemanticLabelsListEXT", "XrSpatialComponentMouseSemanticLabelListEXT", "XrSpatialComponentObjectSemanticLabelListANDROID", "XrSpatialComponentObjectSemanticLabelListEXT", "XrSpatialComponentParentListEXT", "XrSpatialComponentPersistenceListEXT", "XrSpatialComponentPlaneAlignmentListEXT", "XrSpatialComponentPlaneSemanticLabel2ListEXT", "XrSpatialComponentPlaneSemanticLabelListEXT", "XrSpatialComponentPolygon2DListEXT", "XrSpatialComponentRaycastResultListANDROID", "XrSpatialComponentSubsumedByListANDROID",
         prepend = true
     )..nullable..opaque_p("next")
     AutoSize("entityIds", optional = true)..uint32_t("entityIdCapacityInput")
@@ -5067,7 +5074,10 @@ val XrSpatialFilterTrackingStateEXT = struct(Module.OPENXR, "XrSpatialFilterTrac
 
 val XrSpatialCapabilityConfigurationPlaneTrackingEXT = struct(Module.OPENXR, "XrSpatialCapabilityConfigurationPlaneTrackingEXT", parentStruct = XrSpatialCapabilityConfigurationBaseHeaderEXT) {
     Expression("#TYPE_SPATIAL_CAPABILITY_CONFIGURATION_PLANE_TRACKING_EXT")..XrStructureType("type")
-    nullable..opaque_const_p("next")
+    PointerSetter(
+        "XrSpatialFeaturePlaneSemanticLabel2SubsetEXT",
+        prepend = true
+    )..nullable..opaque_const_p("next")
     XrSpatialCapabilityEXT("capability")
     AutoSize("enabledComponents")..uint32_t("enabledComponentCount")
     XrSpatialComponentTypeEXT.const.p("enabledComponents")
@@ -5186,6 +5196,45 @@ val XrSpatialComponentMarkerListEXT = struct(Module.OPENXR, "XrSpatialComponentM
     nullable..opaque_p("next")
     AutoSize("markers")..uint32_t("markerCount")
     XrSpatialMarkerDataEXT.p("markers")
+}
+
+val XrSpatialCapabilityConfigurationObjectTrackingEXT = struct(Module.OPENXR, "XrSpatialCapabilityConfigurationObjectTrackingEXT", parentStruct = XrSpatialCapabilityConfigurationBaseHeaderEXT) {
+    Expression("#TYPE_SPATIAL_CAPABILITY_CONFIGURATION_OBJECT_TRACKING_EXT")..XrStructureType("type")
+    PointerSetter(
+        "XrSpatialFeatureObjectSemanticLabelSubsetEXT",
+        prepend = true
+    )..nullable..opaque_const_p("next")
+    XrSpatialCapabilityEXT("capability")
+    AutoSize("enabledComponents")..uint32_t("enabledComponentCount")
+    XrSpatialComponentTypeEXT.const.p("enabledComponents")
+}
+
+val XrSpatialComponentObjectSemanticLabelListEXT = struct(Module.OPENXR, "XrSpatialComponentObjectSemanticLabelListEXT") {
+    Expression("#TYPE_SPATIAL_COMPONENT_OBJECT_SEMANTIC_LABEL_LIST_EXT")..XrStructureType("type")
+    nullable..opaque_p("next")
+    AutoSize("semanticLabels")..uint32_t("semanticLabelCount")
+    XrSpatialObjectSemanticLabelEXT.p("semanticLabels")
+}
+
+val XrSpatialFeatureObjectSemanticLabelSubsetEXT = struct(Module.OPENXR, "XrSpatialFeatureObjectSemanticLabelSubsetEXT") {
+    Expression("#TYPE_SPATIAL_FEATURE_OBJECT_SEMANTIC_LABEL_SUBSET_EXT")..XrStructureType("type")
+    nullable..opaque_const_p("next")
+    AutoSize("semanticLabels")..uint32_t("semanticLabelCount")
+    XrSpatialObjectSemanticLabelEXT.const.p("semanticLabels")
+}
+
+val XrSpatialComponentKeyboardSemanticLabelListEXT = struct(Module.OPENXR, "XrSpatialComponentKeyboardSemanticLabelListEXT") {
+    Expression("#TYPE_SPATIAL_COMPONENT_KEYBOARD_SEMANTIC_LABEL_LIST_EXT")..XrStructureType("type")
+    nullable..opaque_p("next")
+    AutoSize("semanticLabels")..uint32_t("semanticLabelCount")
+    XrSpatialKeyboardSemanticLabelEXT.p("semanticLabels")
+}
+
+val XrSpatialComponentMouseSemanticLabelListEXT = struct(Module.OPENXR, "XrSpatialComponentMouseSemanticLabelListEXT") {
+    Expression("#TYPE_SPATIAL_COMPONENT_MOUSE_SEMANTIC_LABEL_LIST_EXT")..XrStructureType("type")
+    nullable..opaque_p("next")
+    AutoSize("semanticLabels")..uint32_t("semanticLabelCount")
+    XrSpatialMouseSemanticLabelEXT.p("semanticLabels")
 }
 
 val XrSystemDynamicObjectTrackingPropertiesBD = struct(Module.OPENXR, "XrSystemDynamicObjectTrackingPropertiesBD", mutable = false) {
@@ -5741,6 +5790,44 @@ val XrCreateSpatialImageTrackingDatabaseCompletionEXT = struct(Module.OPENXR, "X
     XrSpatialImageTrackingDatabaseEXT("database")
 }
 
+val XrSpatialCapabilityConfigurationMeshTrackingEXT = struct(Module.OPENXR, "XrSpatialCapabilityConfigurationMeshTrackingEXT", parentStruct = XrSpatialCapabilityConfigurationBaseHeaderEXT) {
+    Expression("#TYPE_SPATIAL_CAPABILITY_CONFIGURATION_MESH_TRACKING_EXT")..XrStructureType("type")
+    PointerSetter(
+        "XrSpatialFeatureTrackWatertightMeshEXT",
+        prepend = true
+    )..nullable..opaque_const_p("next")
+    XrSpatialCapabilityEXT("capability")
+    AutoSize("enabledComponents")..uint32_t("enabledComponentCount")
+    XrSpatialComponentTypeEXT.const.p("enabledComponents")
+}
+
+val XrSpatialFeatureTrackWatertightMeshEXT = struct(Module.OPENXR, "XrSpatialFeatureTrackWatertightMeshEXT") {
+    Expression("#TYPE_SPATIAL_FEATURE_TRACK_WATERTIGHT_MESH_EXT")..XrStructureType("type")
+    nullable..opaque_const_p("next")
+    XrBool32("enableWatertightMeshTracking")
+}
+
+val XrSpatialComponentMesh3DNormalsListEXT = struct(Module.OPENXR, "XrSpatialComponentMesh3DNormalsListEXT") {
+    Expression("#TYPE_SPATIAL_COMPONENT_MESH_3D_NORMALS_LIST_EXT")..XrStructureType("type")
+    nullable..opaque_p("next")
+    AutoSize("meshNormals")..uint32_t("meshNormalsCount")
+    XrSpatialBufferEXT.p("meshNormals")
+}
+
+val XrSpatialComponentMesh3DVertexSemanticLabelsListEXT = struct(Module.OPENXR, "XrSpatialComponentMesh3DVertexSemanticLabelsListEXT") {
+    Expression("#TYPE_SPATIAL_COMPONENT_MESH_3D_VERTEX_SEMANTIC_LABELS_LIST_EXT")..XrStructureType("type")
+    nullable..opaque_p("next")
+    AutoSize("meshSemanticLabels")..uint32_t("meshSemanticLabelsCount")
+    XrSpatialBufferEXT.p("meshSemanticLabels")
+}
+
+val XrSpatialComponentMesh3DTriangleSemanticLabelsListEXT = struct(Module.OPENXR, "XrSpatialComponentMesh3DTriangleSemanticLabelsListEXT") {
+    Expression("#TYPE_SPATIAL_COMPONENT_MESH_3D_TRIANGLE_SEMANTIC_LABELS_LIST_EXT")..XrStructureType("type")
+    nullable..opaque_p("next")
+    AutoSize("meshSemanticLabels")..uint32_t("meshSemanticLabelsCount")
+    XrSpatialBufferEXT.p("meshSemanticLabels")
+}
+
 val XrSpatialCapabilityConfigurationObjectTrackingANDROID = struct(Module.OPENXR, "XrSpatialCapabilityConfigurationObjectTrackingANDROID", parentStruct = XrSpatialCapabilityConfigurationBaseHeaderEXT) {
     Expression("#TYPE_SPATIAL_CAPABILITY_CONFIGURATION_OBJECT_TRACKING_ANDROID")..XrStructureType("type")
     nullable..opaque_const_p("next")
@@ -6148,4 +6235,68 @@ val XrEventDataViewConfigurationViewsChangedEXT = struct(Module.OPENXR, "XrEvent
     nullable..opaque_const_p("next").mutable()
     XrSystemId("systemId")
     XrViewConfigurationType("viewConfigurationType")
+}
+
+val XrSpatialFilterArchetypeEXT = struct(Module.OPENXR, "XrSpatialFilterArchetypeEXT") {
+    Expression("#TYPE_SPATIAL_FILTER_ARCHETYPE_EXT")..XrStructureType("type")
+    nullable..opaque_const_p("next")
+    XrSpatialArchetypeIdEXT("archetype")
+}
+
+val XrSpatialComponentPlaneSemanticLabel2ListEXT = struct(Module.OPENXR, "XrSpatialComponentPlaneSemanticLabel2ListEXT") {
+    Expression("#TYPE_SPATIAL_COMPONENT_PLANE_SEMANTIC_LABEL2_LIST_EXT")..XrStructureType("type")
+    nullable..opaque_p("next")
+    AutoSize("semanticLabels")..uint32_t("semanticLabelCount")
+    XrSpatialPlaneSemanticLabel2EXT.p("semanticLabels")
+}
+
+val XrSpatialFeaturePlaneSemanticLabel2SubsetEXT = struct(Module.OPENXR, "XrSpatialFeaturePlaneSemanticLabel2SubsetEXT") {
+    Expression("#TYPE_SPATIAL_FEATURE_PLANE_SEMANTIC_LABEL2_SUBSET_EXT")..XrStructureType("type")
+    nullable..opaque_const_p("next")
+    AutoSize("semanticLabels")..uint32_t("semanticLabelCount")
+    XrSpatialPlaneSemanticLabel2EXT.const.p("semanticLabels")
+}
+
+val XrSwapchainFormatsEnumerateInfoEXT = struct(Module.OPENXR, "XrSwapchainFormatsEnumerateInfoEXT") {
+    Expression("#TYPE_SWAPCHAIN_FORMATS_ENUMERATE_INFO_EXT")..XrStructureType("type")
+    nullable..opaque_const_p("next")
+}
+
+val XrAppConsumedSwapchainCreateInfoEXT = struct(Module.OPENXR, "XrAppConsumedSwapchainCreateInfoEXT") {
+    Expression("#TYPE_APP_CONSUMED_SWAPCHAIN_CREATE_INFO_EXT")..XrStructureType("type")
+    nullable..opaque_const_p("next")
+    XrAppConsumedSwapchainKindEXT("kind")
+    XrSwapchainUsageFlags("usageFlags")
+    int64_t("format")
+}
+
+val XrAppConsumedSwapchainPropertiesEXT = struct(Module.OPENXR, "XrAppConsumedSwapchainPropertiesEXT", mutable = false) {
+    Expression("#TYPE_APP_CONSUMED_SWAPCHAIN_PROPERTIES_EXT")..XrStructureType("type").mutable()
+    nullable..opaque_p("next").mutable()
+    XrSwapchainUsageFlags("usageFlags")
+    int64_t("format")
+    uint32_t("sampleCount")
+    uint32_t("width")
+    uint32_t("height")
+    uint32_t("faceCount")
+    uint32_t("arraySize")
+    uint32_t("mipCount")
+}
+
+val XrAppConsumedSwapchainImageAcquireInfoEXT = struct(Module.OPENXR, "XrAppConsumedSwapchainImageAcquireInfoEXT") {
+    Expression("#TYPE_APP_CONSUMED_SWAPCHAIN_IMAGE_ACQUIRE_INFO_EXT")..XrStructureType("type")
+    nullable..opaque_const_p("next")
+}
+
+val XrAppConsumedSwapchainImageStateEXT = struct(Module.OPENXR, "XrAppConsumedSwapchainImageStateEXT", mutable = false) {
+    Expression("#TYPE_APP_CONSUMED_SWAPCHAIN_IMAGE_STATE_EXT")..XrStructureType("type").mutable()
+    nullable..opaque_p("next").mutable()
+    XrBool32("ready")
+    XrBool32("unchanged")
+    uint32_t("imageIndex")
+}
+
+val XrAppConsumedSwapchainImageReleaseInfoEXT = struct(Module.OPENXR, "XrAppConsumedSwapchainImageReleaseInfoEXT") {
+    Expression("#TYPE_APP_CONSUMED_SWAPCHAIN_IMAGE_RELEASE_INFO_EXT")..XrStructureType("type")
+    nullable..opaque_const_p("next")
 }

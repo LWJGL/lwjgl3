@@ -60,6 +60,9 @@ val XrRenderModelIdEXT = XR_DEFINE_ATOM("XrRenderModelIdEXT")
 val XrSpatialEntityIdEXT = XR_DEFINE_ATOM("XrSpatialEntityIdEXT")
 val XrSpatialBufferIdEXT = XR_DEFINE_ATOM("XrSpatialBufferIdEXT")
 
+// XR_EXT_spatial_entity_archetypes
+val XrSpatialArchetypeIdEXT = XR_DEFINE_ATOM("XrSpatialArchetypeIdEXT")
+
 // XR_FB_spatial_entity_user
 val XrSpaceUserIdFB = typedef(uint64_t, "XrSpaceUserIdFB")
 

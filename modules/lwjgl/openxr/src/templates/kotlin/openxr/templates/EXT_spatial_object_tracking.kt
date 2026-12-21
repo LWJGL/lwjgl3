@@ -1,0 +1,64 @@
+/*
+ * Copyright LWJGL. All rights reserved.
+ * License terms: https://www.lwjgl.org/license
+ * MACHINE GENERATED FILE, DO NOT EDIT
+ */
+package openxr.templates
+
+import org.lwjgl.generator.*
+import openxr.*
+
+val EXT_spatial_object_tracking = "EXTSpatialObjectTracking".nativeClassXR("EXT_spatial_object_tracking", type = "instance", postfix = "EXT") {
+    ints(
+        "EXT_spatial_object_tracking_SPEC_VERSION".."1"
+    )
+
+    strings(
+        "EXT_SPATIAL_OBJECT_TRACKING_EXTENSION_NAME".."XR_EXT_spatial_object_tracking"
+    )
+
+    XrSpatialCapabilityEXT.values(
+        "SPATIAL_CAPABILITY_OBJECT_TRACKING_EXT".."1000744000"
+    )
+
+    XrSpatialComponentTypeEXT.values(
+        "SPATIAL_COMPONENT_TYPE_OBJECT_SEMANTIC_LABEL_EXT".."1000744000",
+        "SPATIAL_COMPONENT_TYPE_KEYBOARD_SEMANTIC_LABEL_EXT".."1000744001",
+        "SPATIAL_COMPONENT_TYPE_MOUSE_SEMANTIC_LABEL_EXT".."1000744002"
+    )
+
+    XrSpatialCapabilityFeatureEXT.values(
+        "SPATIAL_CAPABILITY_FEATURE_OBJECT_SEMANTIC_LABEL_SUBSET_EXT".."1000744000"
+    )
+
+    XrStructureType.values(
+        "TYPE_SPATIAL_CAPABILITY_CONFIGURATION_OBJECT_TRACKING_EXT".."1000744000",
+        "TYPE_SPATIAL_COMPONENT_OBJECT_SEMANTIC_LABEL_LIST_EXT".."1000744001",
+        "TYPE_SPATIAL_FEATURE_OBJECT_SEMANTIC_LABEL_SUBSET_EXT".."1000744002",
+        "TYPE_SPATIAL_COMPONENT_KEYBOARD_SEMANTIC_LABEL_LIST_EXT".."1000744003",
+        "TYPE_SPATIAL_COMPONENT_MOUSE_SEMANTIC_LABEL_LIST_EXT".."1000744004"
+    )
+
+    XrSpatialObjectSemanticLabelEXT.values(
+        "SPATIAL_OBJECT_SEMANTIC_LABEL_UNCATEGORIZED_EXT".."1",
+        "SPATIAL_OBJECT_SEMANTIC_LABEL_SOFA_EXT".."2",
+        "SPATIAL_OBJECT_SEMANTIC_LABEL_BED_EXT".."3",
+        "SPATIAL_OBJECT_SEMANTIC_LABEL_CHAIR_EXT".."4",
+        "SPATIAL_OBJECT_SEMANTIC_LABEL_TABLE_EXT".."5",
+        "SPATIAL_OBJECT_SEMANTIC_LABEL_LAMP_EXT".."6",
+        "SPATIAL_OBJECT_SEMANTIC_LABEL_PLANT_EXT".."7",
+        "SPATIAL_OBJECT_SEMANTIC_LABEL_DISPLAY_SCREEN_EXT".."8",
+        "SPATIAL_OBJECT_SEMANTIC_LABEL_WALL_ART_EXT".."9",
+        "SPATIAL_OBJECT_SEMANTIC_LABEL_CABINET_EXT".."10"
+    )
+
+    XrSpatialKeyboardSemanticLabelEXT.values(
+        "SPATIAL_KEYBOARD_SEMANTIC_LABEL_UNCATEGORIZED_EXT".."1",
+        "SPATIAL_KEYBOARD_SEMANTIC_LABEL_KEYBOARD_EXT".."2"
+    )
+
+    XrSpatialMouseSemanticLabelEXT.values(
+        "SPATIAL_MOUSE_SEMANTIC_LABEL_UNCATEGORIZED_EXT".."1",
+        "SPATIAL_MOUSE_SEMANTIC_LABEL_MOUSE_EXT".."2"
+    )
+}

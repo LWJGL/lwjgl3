@@ -95,6 +95,8 @@ public class XrSpatialComponentDataQueryConditionEXT extends Struct<XrSpatialCom
     public XrSpatialComponentDataQueryConditionEXT next(@NativeType("void const *") long value) { nnext(address(), value); return this; }
     /** Prepends the specified {@link XrSpatialDiscoveryPersistenceUuidFilterEXT} value to the {@code next} chain. */
     public XrSpatialComponentDataQueryConditionEXT next(XrSpatialDiscoveryPersistenceUuidFilterEXT value) { return this.next(value.next(this.next()).address()); }
+    /** Prepends the specified {@link XrSpatialFilterArchetypeEXT} value to the {@code next} chain. */
+    public XrSpatialComponentDataQueryConditionEXT next(XrSpatialFilterArchetypeEXT value) { return this.next(value.next(this.next()).address()); }
     /** Prepends the specified {@link XrSpatialFilterTrackingStateEXT} value to the {@code next} chain. */
     public XrSpatialComponentDataQueryConditionEXT next(XrSpatialFilterTrackingStateEXT value) { return this.next(value.next(this.next()).address()); }
     /** Sets the specified value to the {@code componentTypeCount} field. */
@@ -322,6 +324,8 @@ public class XrSpatialComponentDataQueryConditionEXT extends Struct<XrSpatialCom
         public XrSpatialComponentDataQueryConditionEXT.Buffer next(@NativeType("void const *") long value) { XrSpatialComponentDataQueryConditionEXT.nnext(address(), value); return this; }
         /** Prepends the specified {@link XrSpatialDiscoveryPersistenceUuidFilterEXT} value to the {@code next} chain. */
         public XrSpatialComponentDataQueryConditionEXT.Buffer next(XrSpatialDiscoveryPersistenceUuidFilterEXT value) { return this.next(value.next(this.next()).address()); }
+        /** Prepends the specified {@link XrSpatialFilterArchetypeEXT} value to the {@code next} chain. */
+        public XrSpatialComponentDataQueryConditionEXT.Buffer next(XrSpatialFilterArchetypeEXT value) { return this.next(value.next(this.next()).address()); }
         /** Prepends the specified {@link XrSpatialFilterTrackingStateEXT} value to the {@code next} chain. */
         public XrSpatialComponentDataQueryConditionEXT.Buffer next(XrSpatialFilterTrackingStateEXT value) { return this.next(value.next(this.next()).address()); }
         /** Sets the specified value to the {@code componentTypeCount} field. */
