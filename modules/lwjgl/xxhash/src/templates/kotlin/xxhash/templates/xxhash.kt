@@ -16,7 +16,7 @@ val xxhash = "XXHash".nativeClass(Module.XXHASH, prefix = "XXH", prefixMethod = 
     ints(
         "VERSION_MAJOR".."0",
         "VERSION_MINOR".."8",
-        "VERSION_RELEASE".."3"
+        "VERSION_RELEASE".."4"
     )
 
     ints(

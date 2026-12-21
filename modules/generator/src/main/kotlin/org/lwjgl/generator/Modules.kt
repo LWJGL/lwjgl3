@@ -823,7 +823,7 @@ git branch -D @{-1}""")}"""}()}
 
         <h3>Resources</h3>
         ${ul(
-            url("https://xxhash.com/doc/v0.8.2/index.html/", "Documentation"),
+            url("https://xxhash.com/doc/v0.8.4/index.html", "Documentation"),
             url("https://github.com/Cyan4973/xxHash", "Source Repository"),
         )}
         """,

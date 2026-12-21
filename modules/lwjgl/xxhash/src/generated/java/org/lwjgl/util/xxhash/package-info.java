@@ -13,7 +13,7 @@
  * <h3>Resources</h3>
  * 
  * <ul>
- * <li><a href="https://xxhash.com/doc/v0.8.2/index.html/">Documentation</a></li>
+ * <li><a href="https://xxhash.com/doc/v0.8.4/index.html">Documentation</a></li>
  * <li><a href="https://github.com/Cyan4973/xxHash">Source Repository</a></li>
  * </ul>
  */

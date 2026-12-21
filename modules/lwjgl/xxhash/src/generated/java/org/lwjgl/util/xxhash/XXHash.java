@@ -157,7 +157,7 @@ public class XXHash {
     public static final int
         XXH_VERSION_MAJOR   = 0,
         XXH_VERSION_MINOR   = 8,
-        XXH_VERSION_RELEASE = 3;
+        XXH_VERSION_RELEASE = 4;
 
     public static final int XXH_VERSION_NUMBER = (XXH_VERSION_MAJOR *100*100 + XXH_VERSION_MINOR *100 + XXH_VERSION_RELEASE);
 
