@@ -16,6 +16,18 @@ val stb_image = "STBImage".nativeClass(Module.STB, prefix = "STBI_", binding = S
         "rgb_alpha"
     )
 
+    enum.values(
+        "type_unsupported",
+        "type_jpeg",
+        "type_png",
+        "type_gif",
+        "type_bmp",
+        "type_psd",
+        "type_pnm",
+        "type_hdr",
+        "type_tga"
+    )
+
     val load = stbi_uc.p(
         "load",
 
@@ -204,6 +216,26 @@ val stb_image = "STBImage".nativeClass(Module.STB, prefix = "STBI_", binding = S
         Check(1)..int.p("x"),
         Check(1)..int.p("y"),
         Check(1)..int.p("comp")
+    )
+
+    stbi_info_res(
+        "info2",
+
+        load["filename"]
+    )
+
+    stbi_info_res(
+        "info2_from_memory",
+
+        load_from_memory["buffer"],
+        load_from_memory["len"]
+    )
+
+    stbi_info_res(
+        "info2_from_callbacks",
+
+        load_from_callbacks["clbk"],
+        load_from_callbacks["user"]
     )
 
     intb(

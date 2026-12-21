@@ -32,7 +32,7 @@ public interface STBIROutputCallback extends Callback {
     /** Creates a {@code STBIROutputCallback} instance that delegates to the specified callback. */
     static STBIROutputCallback create(STBIROutputCallback instance) { return $.container(instance, instance.address()); }
 
-    /** {@code void (* stbir_output_callback *) (void const * output_ptr, int num_pixels, int y, void * context)} */
-    void invoke(@FFMPointer @NativeType("void const *") long output_ptr, int num_pixels, int y, @FFMPointer @NativeType("void *") long context);
+    /** {@code void (* stbir_output_callback *) (void const * output_ptr, int num_pixels, int x, int y, void * context)} */
+    void invoke(@FFMPointer @NativeType("void const *") long output_ptr, int num_pixels, int x, int y, @FFMPointer @NativeType("void *") long context);
 
 }

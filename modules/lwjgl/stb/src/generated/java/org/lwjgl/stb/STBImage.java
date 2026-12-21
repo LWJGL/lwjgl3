@@ -7,6 +7,7 @@ package org.lwjgl.stb;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.*;
@@ -46,6 +47,9 @@ public class STBImage {
         @FFMBooleanInt boolean info(@FFMPointer long filename, @FFMPointer long x, @FFMPointer long y, @FFMPointer long comp);
         @FFMBooleanInt boolean info_from_memory(@FFMPointer long buffer, int len, @FFMPointer long x, @FFMPointer long y, @FFMPointer long comp);
         @FFMBooleanInt boolean info_from_callbacks(@FFMPointer long clbk, @FFMNullable @FFMPointer long user, @FFMPointer long x, @FFMPointer long y, @FFMPointer long comp);
+        @FFMByValue STBIInfoRes.FFM info2(SegmentAllocator __allocator, @FFMPointer long filename);
+        @FFMByValue STBIInfoRes.FFM info2_from_memory(SegmentAllocator __allocator, @FFMPointer long buffer, int len);
+        @FFMByValue STBIInfoRes.FFM info2_from_callbacks(SegmentAllocator __allocator, @FFMPointer long clbk, @FFMNullable @FFMPointer long user);
         @FFMBooleanInt boolean is_16_bit(@FFMPointer long filename);
         @FFMBooleanInt boolean is_16_bit_from_memory(@FFMPointer long buffer, int len);
         @FFMBooleanInt boolean is_16_bit_from_callbacks(@FFMPointer long clbk, @FFMNullable @FFMPointer long user);
@@ -69,6 +73,17 @@ public class STBImage {
         STBI_grey_alpha = 2,
         STBI_rgb        = 3,
         STBI_rgb_alpha  = 4;
+
+    public static final int
+        STBI_type_unsupported = 0,
+        STBI_type_jpeg        = 1,
+        STBI_type_png         = 2,
+        STBI_type_gif         = 3,
+        STBI_type_bmp         = 4,
+        STBI_type_psd         = 5,
+        STBI_type_pnm         = 6,
+        STBI_type_hdr         = 7,
+        STBI_type_tga         = 8;
 
     protected STBImage() {
         throw new UnsupportedOperationException();
@@ -449,6 +464,65 @@ public class STBImage {
             check(comp, 1);
         }
         return nstbi_info_from_callbacks(clbk.address(), user, memAddress(x), memAddress(y), memAddress(comp)) != 0;
+    }
+
+    // --- [ stbi_info2 ] ---
+
+    /** {@code stbi_info_res stbi_info2(char const * filename)} */
+    public static void nstbi_info2(long filename, long __result) {
+        $.info2((__size, _) -> MemorySegment.ofAddress(__result).reinterpret(__size), filename);
+    }
+
+    /** {@code stbi_info_res stbi_info2(char const * filename)} */
+    public static @NativeType("stbi_info_res") STBIInfoRes stbi_info2(@NativeType("char const *") ByteBuffer filename, @NativeType("stbi_info_res") STBIInfoRes __result) {
+        if (CHECKS) {
+            checkNT1(filename);
+        }
+        nstbi_info2(memAddress(filename), __result.address());
+        return __result;
+    }
+
+    /** {@code stbi_info_res stbi_info2(char const * filename)} */
+    public static @NativeType("stbi_info_res") STBIInfoRes stbi_info2(@NativeType("char const *") CharSequence filename, @NativeType("stbi_info_res") STBIInfoRes __result) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
+        try {
+            stack.nUTF8(filename, true);
+            var filenameEncoded = stack.getPointerAddress();
+            nstbi_info2(filenameEncoded, __result.address());
+            return __result;
+        } finally {
+            stack.setPointer(stackPointer);
+        }
+    }
+
+    // --- [ stbi_info2_from_memory ] ---
+
+    /** {@code stbi_info_res stbi_info2_from_memory(stbi_uc const * buffer, int len)} */
+    public static void nstbi_info2_from_memory(long buffer, int len, long __result) {
+        $.info2_from_memory((__size, _) -> MemorySegment.ofAddress(__result).reinterpret(__size), buffer, len);
+    }
+
+    /** {@code stbi_info_res stbi_info2_from_memory(stbi_uc const * buffer, int len)} */
+    public static @NativeType("stbi_info_res") STBIInfoRes stbi_info2_from_memory(@NativeType("stbi_uc const *") ByteBuffer buffer, @NativeType("stbi_info_res") STBIInfoRes __result) {
+        nstbi_info2_from_memory(memAddress(buffer), buffer.remaining(), __result.address());
+        return __result;
+    }
+
+    // --- [ stbi_info2_from_callbacks ] ---
+
+    /** {@code stbi_info_res stbi_info2_from_callbacks(stbi_io_callbacks const * clbk, void * user)} */
+    public static void nstbi_info2_from_callbacks(long clbk, long user, long __result) {
+        if (CHECKS) {
+            STBIIOCallbacks.validate(clbk);
+        }
+        $.info2_from_callbacks((__size, _) -> MemorySegment.ofAddress(__result).reinterpret(__size), clbk, user);
+    }
+
+    /** {@code stbi_info_res stbi_info2_from_callbacks(stbi_io_callbacks const * clbk, void * user)} */
+    public static @NativeType("stbi_info_res") STBIInfoRes stbi_info2_from_callbacks(@NativeType("stbi_io_callbacks const *") STBIIOCallbacks clbk, @NativeType("void *") long user, @NativeType("stbi_info_res") STBIInfoRes __result) {
+        nstbi_info2_from_callbacks(clbk.address(), user, __result.address());
+        return __result;
     }
 
     // --- [ stbi_is_16_bit ] ---

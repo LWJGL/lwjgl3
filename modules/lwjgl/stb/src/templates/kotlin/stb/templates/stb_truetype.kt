@@ -196,6 +196,13 @@ val stb_truetype = "STBTruetype".nativeClass(Module.STB, prefix = "STBTT", prefi
     )
 
     float(
+        "ScaleForPixelWidth",
+
+        stbtt_fontinfo.const.p("info"),
+        float("pixels")
+    )
+
+    float(
         "ScaleForMappingEmToPixels",
 
         stbtt_fontinfo.const.p("info"),
@@ -209,6 +216,15 @@ val stb_truetype = "STBTruetype".nativeClass(Module.STB, prefix = "STBTT", prefi
         nullable..Check(1)..int.p("ascent"),
         nullable..Check(1)..int.p("descent"),
         nullable..Check(1)..int.p("lineGap")
+    )
+
+    void(
+        "GetFontHMetrics",
+
+        stbtt_fontinfo.const.p("info"),
+        nullable..Check(1)..int.p("vertTypoAscender"),
+        nullable..Check(1)..int.p("vertTypoDescender"),
+        nullable..Check(1)..int.p("vertTypoLineGap")
     )
 
     intb(
@@ -230,6 +246,14 @@ val stb_truetype = "STBTruetype".nativeClass(Module.STB, prefix = "STBTT", prefi
         Check(1)..int.p("y1")
     )
 
+    intb(
+        "GetFontUnderlineMetrics",
+
+        stbtt_fontinfo.const.p("info"),
+        Check(1)..int.p("position"),
+        Check(1)..int.p("thickness")
+    )
+
     void(
         "GetCodepointHMetrics",
 
@@ -237,6 +261,15 @@ val stb_truetype = "STBTruetype".nativeClass(Module.STB, prefix = "STBTT", prefi
         int("codepoint"),
         nullable..Check(1)..int.p("advanceWidth"),
         nullable..Check(1)..int.p("leftSideBearing")
+    )
+
+    void(
+        "GetCodepointVMetrics",
+
+        stbtt_fontinfo.const.p("info"),
+        int("codepoint"),
+        nullable..Check(1)..int.p("advanceHeight"),
+        nullable..Check(1)..int.p("topSideBearing")
     )
 
     int(
@@ -265,6 +298,15 @@ val stb_truetype = "STBTruetype".nativeClass(Module.STB, prefix = "STBTT", prefi
         int("glyph_index"),
         nullable..Check(1)..int.p("advanceWidth"),
         nullable..Check(1)..int.p("leftSideBearing")
+    )
+
+    void(
+        "GetGlyphVMetrics",
+
+        stbtt_fontinfo.const.p("info"),
+        int("glyph_index"),
+        nullable..Check(1)..int.p("advanceHeight"),
+        nullable..Check(1)..int.p("topSideBearing")
     )
 
     int(
@@ -733,5 +775,13 @@ val stb_truetype = "STBTruetype".nativeClass(Module.STB, prefix = "STBTT", prefi
         int("encodingID"),
         int("languageID"),
         int("nameID")
+    )
+
+    int(
+        "GetFontNameDefault",
+
+        stbtt_fontinfo.const.p("font"),
+        nullable..Check(1)..char.p("output_buffer"),
+        AutoSize("output_buffer")..size_t("output_buffer_len")
     )
 }

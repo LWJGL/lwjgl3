@@ -69,12 +69,24 @@ val stbi_io_callbacks = struct(Module.STB, "STBIIOCallbacks", nativeName = "stbi
     }("eof")
 }
 
-// stb_image_resize.h
+val stbi_info_res = struct(Module.STB, "STBIInfoRes", nativeName = "stbi_info_res", mutable = false) {
+    int("type")
+    int("x")
+    int("y")
+    int("comp")
+    intb("is_16_bit")
+    intb("is_hdr")
+    intb("is_iphone_png")
+}
+
+// stb_image_resize2.h
 
 val  stbir_uint8 = typedef( uint8_t, "stbir_uint8")
 val stbir_uint16 = typedef(uint16_t, "stbir_uint16")
 val stbir_uint32 = typedef(uint32_t, "stbir_uint32")
 val stbir_uint64 = typedef(uint64_t, "stbir_uint64")
+val stbir_int64 = typedef(int64_t, "stbir_int64")
+val stbir_real = typedef(double, "stbir_real")
 
 val stbir_datatype = "stbir_datatype".enum
 val stbir_edge = "stbir_edge".enum
@@ -102,6 +114,7 @@ val stbir_output_callback = Module.STB.callback {
 
         void.const.p("output_ptr"),
         int("num_pixels"),
+        int("x"),
         int("y"),
         nullable..opaque_p("context"),
 
@@ -119,7 +132,6 @@ val stbir__kernel_callback = Module.STB.callback {
 
         nativeType = "stbir__kernel_callback *"
     ) {}
-
 }
 
 val stbir__support_callback = Module.STB.callback {
@@ -133,16 +145,58 @@ val stbir__support_callback = Module.STB.callback {
     ) {}
 }
 
+val stbir__kernel_callback_new = Module.STB.callback {
+    stbir_real(
+        "STBIRKernelCallbackNew",
+
+        stbir_real("x"),
+        stbir_real("scale"),
+        nullable..opaque_p("user_data"),
+
+        nativeType = "stbir__kernel_callback_new *"
+    ) {}
+}
+
+val stbir__support_callback_new = Module.STB.callback {
+    stbir_real(
+        "STBIRSupportCallbackNew",
+
+        stbir_real("scale"),
+        nullable..opaque_p("user_data"),
+
+        nativeType = "stbir__support_callback_new *"
+    ) {}
+}
+
+val stbir__radius_callback_new = Module.STB.callback {
+    stbir_real(
+        "STBIRRadiusCallbackNew",
+
+        stbir_real("scale"),
+        stbir_real("inv_scale"),
+        intb("is_upsample"),
+        nullable..opaque_p("user_data"),
+
+        nativeType = "stbir__radius_callback_new *"
+    ) {}
+}
+
 val STBIR_RESIZE = struct(Module.STB, "STBIR_RESIZE") {
     nullable..opaque_p("user_data")
     void.const.p("input_pixels")
     int("input_w")
     int("input_h")
-    double("input_s0")
-    double("input_t0")
-    double("input_s1")
-    double("input_t1")
-    nullable..stbir_input_callback.p("input_cb")
+    stbir_real("input_s0")
+    stbir_real("input_t0")
+    stbir_real("input_s1")
+    stbir_real("input_t1")
+    int("input_s_n0")
+    int("input_s_n1")
+    int("input_s_d")
+    int("input_t_n0")
+    int("input_t_n1")
+    int("input_t_d")
+    nullable..stbir_input_callback("input_cb")
     nullable..void.p("output_pixels")
     int("output_w")
     int("output_h")
@@ -150,9 +204,9 @@ val STBIR_RESIZE = struct(Module.STB, "STBIR_RESIZE") {
     int("output_suby")
     int("output_subw")
     int("output_subh")
-    nullable..stbir_output_callback.p("output_cb")
-    int("input_stride_in_bytes")
-    int("output_stride_in_bytes")
+    nullable..stbir_output_callback("output_cb")
+    stbir_int64("input_stride_in_bytes")
+    stbir_int64("output_stride_in_bytes")
     int("splits")
     intb("fast_alpha")
     intb("needs_rebuild")
@@ -165,11 +219,17 @@ val STBIR_RESIZE = struct(Module.STB, "STBIR_RESIZE") {
     stbir_filter("vertical_filter")
     stbir_edge("horizontal_edge")
     stbir_edge("vertical_edge")
-    nullable..stbir__kernel_callback.p("horizontal_filter_kernel")
-    nullable..stbir__support_callback.p("horizontal_filter_support")
-    nullable..stbir__kernel_callback.p("vertical_filter_kernel")
-    nullable..stbir__support_callback.p("vertical_filter_support")
-    "stbir__info".opaque.p("samplers")
+    nullable..stbir__kernel_callback("horizontal_filter_kernel")
+    nullable..stbir__support_callback("horizontal_filter_support")
+    nullable..stbir__kernel_callback("vertical_filter_kernel")
+    nullable..stbir__support_callback("vertical_filter_support")
+    nullable..stbir__kernel_callback_new("horizontal_filter_kernel_new")
+    nullable..stbir__support_callback_new("horizontal_filter_support_new")
+    nullable..stbir__radius_callback_new("horizontal_filter_radius")
+    nullable..stbir__kernel_callback_new("vertical_filter_kernel_new")
+    nullable..stbir__support_callback_new("vertical_filter_support_new")
+    nullable..stbir__radius_callback_new("vertical_filter_radius")
+    nullable.."stbir__info".opaque.p("samplers")
 }
 
 // stb_image_write.h
@@ -282,7 +342,7 @@ val stbtt_packedchar = struct(Module.STB, "STBTTPackedchar", nativeName = "stbtt
 val stbtt_pack_range = struct(Module.STB, "STBTTPackRange", nativeName = "stbtt_pack_range") {
     float("font_size")
     int("first_unicode_codepoint_in_range")
-    nullable..int.p("array_of_unicode_codepoints")
+    nullable..int.const.p("array_of_unicode_codepoints")
     AutoSize("array_of_unicode_codepoints", "chardata_for_range")..int("num_chars")
     Unsafe..stbtt_packedchar.p("chardata_for_range")
     unsigned_char("h_oversample")
@@ -306,6 +366,8 @@ val stbtt_fontinfo = struct(Module.STB, "STBTTFontinfo", nativeName = "stbtt_fon
     int("glyf").private()
     int("hhea").private()
     int("hmtx").private()
+    int("vhea").private()
+    int("vmtx").private()
     int("kern").private()
     int("gpos").private()
     int("svg").private()
@@ -347,6 +409,7 @@ val stbtt__bitmap = struct(Module.STB, "STBTTBitmap", nativeName = "stbtt__bitma
 // stb_vorbis.c
 
 val stb_vorbis = "stb_vorbis".opaque
+val stb_vorbis_int64 = typedef(int64_t, "stb_vorbis_int64")
 
 val stb_vorbis_alloc = struct(Module.STB, "STBVorbisAlloc", nativeName = "stb_vorbis_alloc") {
     char.p("alloc_buffer")

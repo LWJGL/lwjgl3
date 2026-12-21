@@ -32,6 +32,21 @@ val stb_perlin = "STBPerlin".nativeClass(Module.STB, prefix = "STB", prefixMetho
     )
 
     float(
+        "perlin_noise3_derivatives",
+
+        float("x"),
+        float("y"),
+        float("z"),
+        int("x_wrap"),
+        int("y_wrap"),
+        int("z_wrap"),
+        int("seed"),
+        nullable..Check(1)..float.p("dx"),
+        nullable..Check(1)..float.p("dy"),
+        nullable..Check(1)..float.p("dz")
+    )
+
+    float(
         "perlin_ridge_noise3",
 
         float("x"),

@@ -15,8 +15,8 @@ val stb_image_write = "STBImageWrite".nativeClass(Module.STB, prefix = "STBI", p
         int("w"),
         int("h"),
         int("comp"),
-        Check("(stride_in_bytes != 0 ? stride_in_bytes : w * comp) * h")..void.const.p("data"),
-        int("stride_in_bytes")
+        Check("STB.requiredElements(data, w, h, comp, stride_in_bytes, 1)")..void.const.p("data"),
+        ptrdiff_t("stride_in_bytes")
     )
 
     macro..Address..int.p(
@@ -137,6 +137,40 @@ val stb_image_write = "STBImageWrite".nativeClass(Module.STB, prefix = "STBI", p
         Check("w * h * comp")..void.const.p("data"),
         write_jpg["quality"]
     )
+
+    for (format in listOf("bmp", "tga", "hdr", "jpg")) {
+        val data = if (format == "hdr") {
+            Check("STB.requiredElements(data, w, h, comp, stride_in_bytes, Float.BYTES)")..float.const.p("data")
+        } else {
+            write["data"]
+        }
+        val quality = if (format == "jpg") arrayOf(write_jpg["quality"]) else emptyArray()
+
+        intb(
+            "write_${format}_strided",
+
+            write["filename"],
+            write["w"],
+            write["h"],
+            write["comp"],
+            data,
+            write["stride_in_bytes"],
+            *quality
+        )
+
+        intb(
+            "write_${format}_strided_to_func",
+
+            write_to_func["func"],
+            write_to_func["context"],
+            write["w"],
+            write["h"],
+            write["comp"],
+            data,
+            write["stride_in_bytes"],
+            *quality
+        )
+    }
 
     void(
         "flip_vertically_on_write",

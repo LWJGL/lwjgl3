@@ -39,16 +39,12 @@ val stb_image_resize = "STBImageResize".nativeClass(Module.STB, prefix = "STBIR"
         3, 1, 2, 3, 4,
         4, 4, 4, 4, 2, 2,
         4, 4, 4, 4, 2, 2,
-    };
-
-    private static int calculateBufferSize(int width, int height, int stride_in_bytes, int pixel_type, int type_size) {
-        return height * (stride_in_bytes == 0 ? width * stbir_pixel_layout_channels[pixel_type] * type_size : stride_in_bytes);
-    }""")
+    };""")
 
     // Simple-complexity API
 
     Code(javaInit = statement(
-        code = "int length = calculateBufferSize(output_w, output_h, output_stride_in_bytes, pixel_type, 1);",
+        code = "int length = STB.requiredElements(output_pixels, output_w, output_h, stbir_pixel_layout_channels[pixel_type], output_stride_in_bytes, 1);",
         applyTo = ApplyTo.NORMAL
     ))..
     MapPointer("length")..
@@ -58,16 +54,16 @@ val stb_image_resize = "STBImageResize".nativeClass(Module.STB, prefix = "STBIR"
         Unsafe..unsigned_char.const.p("input_pixels"),
         int("input_w"),
         int("input_h"),
-        int("input_stride_in_bytes"),
+        stbir_int64("input_stride_in_bytes"),
         Check("length")..nullable..unsigned_char.p("output_pixels"),
         int("output_w"),
         int("output_h"),
-        int("output_stride_in_bytes"),
+        stbir_int64("output_stride_in_bytes"),
         stbir_pixel_layout("pixel_type")
     )
 
     Code(javaInit = statement(
-        code = "int length = calculateBufferSize(output_w, output_h, output_stride_in_bytes, pixel_type, 1);",
+        code = "int length = STB.requiredElements(output_pixels, output_w, output_h, stbir_pixel_layout_channels[pixel_type], output_stride_in_bytes, 1);",
         applyTo = ApplyTo.NORMAL
     ))..
     MapPointer("length")..
@@ -77,16 +73,16 @@ val stb_image_resize = "STBImageResize".nativeClass(Module.STB, prefix = "STBIR"
         Unsafe..unsigned_char.const.p("input_pixels"),
         int("input_w"),
         int("input_h"),
-        int("input_stride_in_bytes"),
+        stbir_int64("input_stride_in_bytes"),
         Check("length")..nullable..unsigned_char.p("output_pixels"),
         int("output_w"),
         int("output_h"),
-        int("output_stride_in_bytes"),
+        stbir_int64("output_stride_in_bytes"),
         stbir_pixel_layout("pixel_type")
     )
 
     Code(javaInit = statement(
-        code = "int length = calculateBufferSize(output_w, output_h, output_stride_in_bytes, pixel_type, 4);",
+        code = "int length = STB.requiredElements(output_pixels, output_w, output_h, stbir_pixel_layout_channels[pixel_type], output_stride_in_bytes, Float.BYTES);",
         applyTo = ApplyTo.NORMAL
     ))..
     MapPointer("length")..
@@ -96,11 +92,11 @@ val stb_image_resize = "STBImageResize".nativeClass(Module.STB, prefix = "STBIR"
         Unsafe..float.const.p("input_pixels"),
         int("input_w"),
         int("input_h"),
-        int("input_stride_in_bytes"),
+        stbir_int64("input_stride_in_bytes"),
         Check("length")..nullable..float.p("output_pixels"),
         int("output_w"),
         int("output_h"),
-        int("output_stride_in_bytes"),
+        stbir_int64("output_stride_in_bytes"),
         stbir_pixel_layout("pixel_type")
     )
 
@@ -121,6 +117,13 @@ val stb_image_resize = "STBImageResize".nativeClass(Module.STB, prefix = "STBIR"
         "FILTER_CATMULLROM",
         "FILTER_MITCHELL",
         "FILTER_POINT_SAMPLE",
+        "FILTER_MITCHELL_QUARTER",
+        "FILTER_MITCHELL_SIXTH",
+        "FILTER_MITCHELL_NEG_SIXTH",
+        "FILTER_MITCHELL_NEG_THIRD",
+        "FILTER_LANCZOS4",
+        "FILTER_LANCZOS5",
+        "FILTER_MURATORI6",
         "FILTER_OTHER"
     )
 
@@ -139,7 +142,7 @@ val stb_image_resize = "STBImageResize".nativeClass(Module.STB, prefix = "STBIR"
     };""")
 
     Code(javaInit = statement(
-        code = "int length = calculateBufferSize(output_w, output_h, output_stride_in_bytes, pixel_layout, stbir_type_size[data_type]);",
+        code = "int length = STB.requiredElements(output_pixels, output_w, output_h, stbir_pixel_layout_channels[pixel_layout] * stbir_type_size[data_type], output_stride_in_bytes, 1);",
         applyTo = ApplyTo.NORMAL
     ))..
     MapPointer("length")..
@@ -149,11 +152,11 @@ val stb_image_resize = "STBImageResize".nativeClass(Module.STB, prefix = "STBIR"
         Unsafe..void.const.p("input_pixels"),
         int("input_w"),
         int("input_h"),
-        int("input_stride_in_bytes"),
+        stbir_int64("input_stride_in_bytes"),
         Check("length")..nullable..void.p("output_pixels"),
         int("output_w"),
         int("output_h"),
-        int("output_stride_in_bytes"),
+        stbir_int64("output_stride_in_bytes"),
         stbir_pixel_layout("pixel_layout"),
         stbir_datatype("data_type"),
         stbir_edge("edge"),
@@ -169,11 +172,11 @@ val stb_image_resize = "STBImageResize".nativeClass(Module.STB, prefix = "STBIR"
         Unsafe..void.const.p("input_pixels"),
         int("input_w"),
         int("input_h"),
-        int("input_stride_in_bytes"),
-        Check("calculateBufferSize(output_w, output_h, output_stride_in_bytes, pixel_layout, stbir_type_size[data_type])")..nullable..void.p("output_pixels"),
+        stbir_int64("input_stride_in_bytes"),
+        Check("output_pixels == null ? 0 : STB.requiredElements(output_pixels, output_w, output_h, stbir_pixel_layout_channels[pixel_layout] * stbir_type_size[data_type], output_stride_in_bytes, 1)")..nullable..void.p("output_pixels"),
         int("output_w"),
         int("output_h"),
-        int("output_stride_in_bytes"),
+        stbir_int64("output_stride_in_bytes"),
         stbir_pixel_layout("pixel_layout"),
         stbir_datatype("data_type")
     )
@@ -207,9 +210,9 @@ val stb_image_resize = "STBImageResize".nativeClass(Module.STB, prefix = "STBIR"
 
         STBIR_RESIZE.p("resize"),
         Unsafe..void.const.p("input_pixels"),
-        int("input_stride_in_bytes"),
+        stbir_int64("input_stride_in_bytes"),
         Unsafe..nullable..void.p("output_pixels"),
-        int("output_stride_in_bytes")
+        stbir_int64("output_stride_in_bytes")
     )
 
     int(
@@ -237,6 +240,18 @@ val stb_image_resize = "STBImageResize".nativeClass(Module.STB, prefix = "STBIR"
     )
 
     int(
+        "set_filter_callbacks_new",
+
+        STBIR_RESIZE.p("resize"),
+        nullable..stbir__kernel_callback_new("horizontal_filter"),
+        nullable..stbir__support_callback_new("horizontal_support"),
+        nullable..stbir__radius_callback_new("horizontal_radius"),
+        nullable..stbir__kernel_callback_new("vertical_filter"),
+        nullable..stbir__support_callback_new("vertical_support"),
+        nullable..stbir__radius_callback_new("vertical_radius")
+    )
+
+    int(
         "set_filter_callbacks",
 
         STBIR_RESIZE.p("resize"),
@@ -260,10 +275,10 @@ val stb_image_resize = "STBImageResize".nativeClass(Module.STB, prefix = "STBIR"
         "set_input_subrect",
 
         STBIR_RESIZE.p("resize"),
-        double("s0"),
-        double("t0"),
-        double("s1"),
-        double("t1")
+        stbir_real("s0"),
+        stbir_real("t0"),
+        stbir_real("s1"),
+        stbir_real("t1")
     )
 
     int(

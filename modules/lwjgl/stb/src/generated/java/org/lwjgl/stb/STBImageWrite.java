@@ -22,16 +22,24 @@ public class STBImageWrite {
 
     @FFMPrefix("stbi_")
     public interface Binding {
-        @FFMBooleanInt boolean write_png(@FFMPointer long filename, int w, int h, int comp, @FFMPointer long data, int stride_in_bytes);
+        @FFMBooleanInt boolean write_png(@FFMPointer long filename, int w, int h, int comp, @FFMPointer long data, long stride_in_bytes);
         @FFMBooleanInt boolean write_bmp(@FFMPointer long filename, int w, int h, int comp, @FFMPointer long data);
         @FFMBooleanInt boolean write_tga(@FFMPointer long filename, int w, int h, int comp, @FFMPointer long data);
         @FFMBooleanInt boolean write_hdr(@FFMPointer long filename, int w, int h, int comp, @FFMPointer long data);
         @FFMBooleanInt boolean write_jpg(@FFMPointer long filename, int w, int h, int comp, @FFMPointer long data, int quality);
-        @FFMBooleanInt boolean write_png_to_func(@FFMPointer long func, @FFMNullable @FFMPointer long context, int w, int h, int comp, @FFMPointer long data, int stride_in_bytes);
+        @FFMBooleanInt boolean write_png_to_func(@FFMPointer long func, @FFMNullable @FFMPointer long context, int w, int h, int comp, @FFMPointer long data, long stride_in_bytes);
         @FFMBooleanInt boolean write_bmp_to_func(@FFMPointer long func, @FFMNullable @FFMPointer long context, int w, int h, int comp, @FFMPointer long data);
         @FFMBooleanInt boolean write_tga_to_func(@FFMPointer long func, @FFMNullable @FFMPointer long context, int w, int h, int comp, @FFMPointer long data);
         @FFMBooleanInt boolean write_hdr_to_func(@FFMPointer long func, @FFMNullable @FFMPointer long context, int w, int h, int comp, @FFMPointer long data);
         int write_jpg_to_func(@FFMPointer long func, @FFMNullable @FFMPointer long context, int w, int h, int comp, @FFMPointer long data, int quality);
+        @FFMBooleanInt boolean write_bmp_strided(@FFMPointer long filename, int w, int h, int comp, @FFMPointer long data, long stride_in_bytes);
+        @FFMBooleanInt boolean write_bmp_strided_to_func(@FFMPointer long func, @FFMNullable @FFMPointer long context, int w, int h, int comp, @FFMPointer long data, long stride_in_bytes);
+        @FFMBooleanInt boolean write_tga_strided(@FFMPointer long filename, int w, int h, int comp, @FFMPointer long data, long stride_in_bytes);
+        @FFMBooleanInt boolean write_tga_strided_to_func(@FFMPointer long func, @FFMNullable @FFMPointer long context, int w, int h, int comp, @FFMPointer long data, long stride_in_bytes);
+        @FFMBooleanInt boolean write_hdr_strided(@FFMPointer long filename, int w, int h, int comp, @FFMPointer long data, long stride_in_bytes);
+        @FFMBooleanInt boolean write_hdr_strided_to_func(@FFMPointer long func, @FFMNullable @FFMPointer long context, int w, int h, int comp, @FFMPointer long data, long stride_in_bytes);
+        @FFMBooleanInt boolean write_jpg_strided(@FFMPointer long filename, int w, int h, int comp, @FFMPointer long data, long stride_in_bytes, int quality);
+        @FFMBooleanInt boolean write_jpg_strided_to_func(@FFMPointer long func, @FFMNullable @FFMPointer long context, int w, int h, int comp, @FFMPointer long data, long stride_in_bytes, int quality);
         void flip_vertically_on_write(@FFMBooleanInt boolean flip_boolean);
     }
 
@@ -41,19 +49,19 @@ public class STBImageWrite {
 
     // --- [ stbi_write_png ] ---
 
-    /** {@code int stbi_write_png(char const * filename, int w, int h, int comp, void const * data, int stride_in_bytes)} */
-    public static @NativeType("int") boolean stbi_write_png(@NativeType("char const *") ByteBuffer filename, int w, int h, int comp, @NativeType("void const *") ByteBuffer data, int stride_in_bytes) {
+    /** {@code int stbi_write_png(char const * filename, int w, int h, int comp, void const * data, ptrdiff_t stride_in_bytes)} */
+    public static @NativeType("int") boolean stbi_write_png(@NativeType("char const *") ByteBuffer filename, int w, int h, int comp, @NativeType("void const *") ByteBuffer data, @NativeType("ptrdiff_t") long stride_in_bytes) {
         if (CHECKS) {
             checkNT1(filename);
-            check(data, (stride_in_bytes != 0 ? stride_in_bytes : w * comp) * h);
+            check(data, STB.requiredElements(data, w, h, comp, stride_in_bytes, 1));
         }
         return $.write_png(memAddress(filename), w, h, comp, memAddress(data), stride_in_bytes);
     }
 
-    /** {@code int stbi_write_png(char const * filename, int w, int h, int comp, void const * data, int stride_in_bytes)} */
-    public static @NativeType("int") boolean stbi_write_png(@NativeType("char const *") CharSequence filename, int w, int h, int comp, @NativeType("void const *") ByteBuffer data, int stride_in_bytes) {
+    /** {@code int stbi_write_png(char const * filename, int w, int h, int comp, void const * data, ptrdiff_t stride_in_bytes)} */
+    public static @NativeType("int") boolean stbi_write_png(@NativeType("char const *") CharSequence filename, int w, int h, int comp, @NativeType("void const *") ByteBuffer data, @NativeType("ptrdiff_t") long stride_in_bytes) {
         if (CHECKS) {
-            check(data, (stride_in_bytes != 0 ? stride_in_bytes : w * comp) * h);
+            check(data, STB.requiredElements(data, w, h, comp, stride_in_bytes, 1));
         }
         var stack = stackGet();
         var stackPointer = stack.getPointer();
@@ -212,10 +220,10 @@ public class STBImageWrite {
 
     // --- [ stbi_write_png_to_func ] ---
 
-    /** {@code int stbi_write_png_to_func(stbi_write_func * func, void * context, int w, int h, int comp, void const * data, int stride_in_bytes)} */
-    public static @NativeType("int") boolean stbi_write_png_to_func(@NativeType("stbi_write_func *") STBIWriteCallback func, @NativeType("void *") long context, int w, int h, int comp, @NativeType("void const *") ByteBuffer data, int stride_in_bytes) {
+    /** {@code int stbi_write_png_to_func(stbi_write_func * func, void * context, int w, int h, int comp, void const * data, ptrdiff_t stride_in_bytes)} */
+    public static @NativeType("int") boolean stbi_write_png_to_func(@NativeType("stbi_write_func *") STBIWriteCallback func, @NativeType("void *") long context, int w, int h, int comp, @NativeType("void const *") ByteBuffer data, @NativeType("ptrdiff_t") long stride_in_bytes) {
         if (CHECKS) {
-            check(data, (stride_in_bytes != 0 ? stride_in_bytes : w * comp) * h);
+            check(data, STB.requiredElements(data, w, h, comp, stride_in_bytes, 1));
         }
         return $.write_png_to_func(func.address(), context, w, h, comp, memAddress(data), stride_in_bytes);
     }
@@ -258,6 +266,154 @@ public class STBImageWrite {
             check(data, w * h * comp);
         }
         return $.write_jpg_to_func(func.address(), context, w, h, comp, memAddress(data), quality);
+    }
+
+    // --- [ stbi_write_bmp_strided ] ---
+
+    /** {@code int stbi_write_bmp_strided(char const * filename, int w, int h, int comp, void const * data, ptrdiff_t stride_in_bytes)} */
+    public static @NativeType("int") boolean stbi_write_bmp_strided(@NativeType("char const *") ByteBuffer filename, int w, int h, int comp, @NativeType("void const *") ByteBuffer data, @NativeType("ptrdiff_t") long stride_in_bytes) {
+        if (CHECKS) {
+            checkNT1(filename);
+            check(data, STB.requiredElements(data, w, h, comp, stride_in_bytes, 1));
+        }
+        return $.write_bmp_strided(memAddress(filename), w, h, comp, memAddress(data), stride_in_bytes);
+    }
+
+    /** {@code int stbi_write_bmp_strided(char const * filename, int w, int h, int comp, void const * data, ptrdiff_t stride_in_bytes)} */
+    public static @NativeType("int") boolean stbi_write_bmp_strided(@NativeType("char const *") CharSequence filename, int w, int h, int comp, @NativeType("void const *") ByteBuffer data, @NativeType("ptrdiff_t") long stride_in_bytes) {
+        if (CHECKS) {
+            check(data, STB.requiredElements(data, w, h, comp, stride_in_bytes, 1));
+        }
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
+        try {
+            stack.nUTF8(filename, true);
+            var filenameEncoded = stack.getPointerAddress();
+            return $.write_bmp_strided(filenameEncoded, w, h, comp, memAddress(data), stride_in_bytes);
+        } finally {
+            stack.setPointer(stackPointer);
+        }
+    }
+
+    // --- [ stbi_write_bmp_strided_to_func ] ---
+
+    /** {@code int stbi_write_bmp_strided_to_func(stbi_write_func * func, void * context, int w, int h, int comp, void const * data, ptrdiff_t stride_in_bytes)} */
+    public static @NativeType("int") boolean stbi_write_bmp_strided_to_func(@NativeType("stbi_write_func *") STBIWriteCallback func, @NativeType("void *") long context, int w, int h, int comp, @NativeType("void const *") ByteBuffer data, @NativeType("ptrdiff_t") long stride_in_bytes) {
+        if (CHECKS) {
+            check(data, STB.requiredElements(data, w, h, comp, stride_in_bytes, 1));
+        }
+        return $.write_bmp_strided_to_func(func.address(), context, w, h, comp, memAddress(data), stride_in_bytes);
+    }
+
+    // --- [ stbi_write_tga_strided ] ---
+
+    /** {@code int stbi_write_tga_strided(char const * filename, int w, int h, int comp, void const * data, ptrdiff_t stride_in_bytes)} */
+    public static @NativeType("int") boolean stbi_write_tga_strided(@NativeType("char const *") ByteBuffer filename, int w, int h, int comp, @NativeType("void const *") ByteBuffer data, @NativeType("ptrdiff_t") long stride_in_bytes) {
+        if (CHECKS) {
+            checkNT1(filename);
+            check(data, STB.requiredElements(data, w, h, comp, stride_in_bytes, 1));
+        }
+        return $.write_tga_strided(memAddress(filename), w, h, comp, memAddress(data), stride_in_bytes);
+    }
+
+    /** {@code int stbi_write_tga_strided(char const * filename, int w, int h, int comp, void const * data, ptrdiff_t stride_in_bytes)} */
+    public static @NativeType("int") boolean stbi_write_tga_strided(@NativeType("char const *") CharSequence filename, int w, int h, int comp, @NativeType("void const *") ByteBuffer data, @NativeType("ptrdiff_t") long stride_in_bytes) {
+        if (CHECKS) {
+            check(data, STB.requiredElements(data, w, h, comp, stride_in_bytes, 1));
+        }
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
+        try {
+            stack.nUTF8(filename, true);
+            var filenameEncoded = stack.getPointerAddress();
+            return $.write_tga_strided(filenameEncoded, w, h, comp, memAddress(data), stride_in_bytes);
+        } finally {
+            stack.setPointer(stackPointer);
+        }
+    }
+
+    // --- [ stbi_write_tga_strided_to_func ] ---
+
+    /** {@code int stbi_write_tga_strided_to_func(stbi_write_func * func, void * context, int w, int h, int comp, void const * data, ptrdiff_t stride_in_bytes)} */
+    public static @NativeType("int") boolean stbi_write_tga_strided_to_func(@NativeType("stbi_write_func *") STBIWriteCallback func, @NativeType("void *") long context, int w, int h, int comp, @NativeType("void const *") ByteBuffer data, @NativeType("ptrdiff_t") long stride_in_bytes) {
+        if (CHECKS) {
+            check(data, STB.requiredElements(data, w, h, comp, stride_in_bytes, 1));
+        }
+        return $.write_tga_strided_to_func(func.address(), context, w, h, comp, memAddress(data), stride_in_bytes);
+    }
+
+    // --- [ stbi_write_hdr_strided ] ---
+
+    /** {@code int stbi_write_hdr_strided(char const * filename, int w, int h, int comp, float const * data, ptrdiff_t stride_in_bytes)} */
+    public static @NativeType("int") boolean stbi_write_hdr_strided(@NativeType("char const *") ByteBuffer filename, int w, int h, int comp, @NativeType("float const *") FloatBuffer data, @NativeType("ptrdiff_t") long stride_in_bytes) {
+        if (CHECKS) {
+            checkNT1(filename);
+            check(data, STB.requiredElements(data, w, h, comp, stride_in_bytes, Float.BYTES));
+        }
+        return $.write_hdr_strided(memAddress(filename), w, h, comp, memAddress(data), stride_in_bytes);
+    }
+
+    /** {@code int stbi_write_hdr_strided(char const * filename, int w, int h, int comp, float const * data, ptrdiff_t stride_in_bytes)} */
+    public static @NativeType("int") boolean stbi_write_hdr_strided(@NativeType("char const *") CharSequence filename, int w, int h, int comp, @NativeType("float const *") FloatBuffer data, @NativeType("ptrdiff_t") long stride_in_bytes) {
+        if (CHECKS) {
+            check(data, STB.requiredElements(data, w, h, comp, stride_in_bytes, Float.BYTES));
+        }
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
+        try {
+            stack.nUTF8(filename, true);
+            var filenameEncoded = stack.getPointerAddress();
+            return $.write_hdr_strided(filenameEncoded, w, h, comp, memAddress(data), stride_in_bytes);
+        } finally {
+            stack.setPointer(stackPointer);
+        }
+    }
+
+    // --- [ stbi_write_hdr_strided_to_func ] ---
+
+    /** {@code int stbi_write_hdr_strided_to_func(stbi_write_func * func, void * context, int w, int h, int comp, float const * data, ptrdiff_t stride_in_bytes)} */
+    public static @NativeType("int") boolean stbi_write_hdr_strided_to_func(@NativeType("stbi_write_func *") STBIWriteCallback func, @NativeType("void *") long context, int w, int h, int comp, @NativeType("float const *") FloatBuffer data, @NativeType("ptrdiff_t") long stride_in_bytes) {
+        if (CHECKS) {
+            check(data, STB.requiredElements(data, w, h, comp, stride_in_bytes, Float.BYTES));
+        }
+        return $.write_hdr_strided_to_func(func.address(), context, w, h, comp, memAddress(data), stride_in_bytes);
+    }
+
+    // --- [ stbi_write_jpg_strided ] ---
+
+    /** {@code int stbi_write_jpg_strided(char const * filename, int w, int h, int comp, void const * data, ptrdiff_t stride_in_bytes, int quality)} */
+    public static @NativeType("int") boolean stbi_write_jpg_strided(@NativeType("char const *") ByteBuffer filename, int w, int h, int comp, @NativeType("void const *") ByteBuffer data, @NativeType("ptrdiff_t") long stride_in_bytes, int quality) {
+        if (CHECKS) {
+            checkNT1(filename);
+            check(data, STB.requiredElements(data, w, h, comp, stride_in_bytes, 1));
+        }
+        return $.write_jpg_strided(memAddress(filename), w, h, comp, memAddress(data), stride_in_bytes, quality);
+    }
+
+    /** {@code int stbi_write_jpg_strided(char const * filename, int w, int h, int comp, void const * data, ptrdiff_t stride_in_bytes, int quality)} */
+    public static @NativeType("int") boolean stbi_write_jpg_strided(@NativeType("char const *") CharSequence filename, int w, int h, int comp, @NativeType("void const *") ByteBuffer data, @NativeType("ptrdiff_t") long stride_in_bytes, int quality) {
+        if (CHECKS) {
+            check(data, STB.requiredElements(data, w, h, comp, stride_in_bytes, 1));
+        }
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
+        try {
+            stack.nUTF8(filename, true);
+            var filenameEncoded = stack.getPointerAddress();
+            return $.write_jpg_strided(filenameEncoded, w, h, comp, memAddress(data), stride_in_bytes, quality);
+        } finally {
+            stack.setPointer(stackPointer);
+        }
+    }
+
+    // --- [ stbi_write_jpg_strided_to_func ] ---
+
+    /** {@code int stbi_write_jpg_strided_to_func(stbi_write_func * func, void * context, int w, int h, int comp, void const * data, ptrdiff_t stride_in_bytes, int quality)} */
+    public static @NativeType("int") boolean stbi_write_jpg_strided_to_func(@NativeType("stbi_write_func *") STBIWriteCallback func, @NativeType("void *") long context, int w, int h, int comp, @NativeType("void const *") ByteBuffer data, @NativeType("ptrdiff_t") long stride_in_bytes, int quality) {
+        if (CHECKS) {
+            check(data, STB.requiredElements(data, w, h, comp, stride_in_bytes, 1));
+        }
+        return $.write_jpg_strided_to_func(func.address(), context, w, h, comp, memAddress(data), stride_in_bytes, quality);
     }
 
     // --- [ stbi_flip_vertically_on_write ] ---

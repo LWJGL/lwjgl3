@@ -20,7 +20,7 @@ import static org.lwjgl.system.MemoryUtil.*;
  * struct stbtt_pack_range {
  *     float font_size;
  *     int first_unicode_codepoint_in_range;
- *     int * array_of_unicode_codepoints;
+ *     int const * array_of_unicode_codepoints;
  *     int num_chars;
  *     {@link STBTTPackedchar stbtt_packedchar} * chardata_for_range;
  *     unsigned char h_oversample;
@@ -97,7 +97,7 @@ public class STBTTPackRange extends Struct<STBTTPackRange> implements NativeReso
     /** @return the value of the {@code first_unicode_codepoint_in_range} field. */
     public int first_unicode_codepoint_in_range() { return nfirst_unicode_codepoint_in_range(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code array_of_unicode_codepoints} field. */
-    public @Nullable @NativeType("int *") IntBuffer array_of_unicode_codepoints() { return narray_of_unicode_codepoints(address()); }
+    public @Nullable @NativeType("int const *") IntBuffer array_of_unicode_codepoints() { return narray_of_unicode_codepoints(address()); }
     /** @return the value of the {@code num_chars} field. */
     public int num_chars() { return nnum_chars(address()); }
     /** @return a {@link STBTTPackedchar.Buffer} view of the struct array pointed to by the {@code chardata_for_range} field. */
@@ -112,7 +112,7 @@ public class STBTTPackRange extends Struct<STBTTPackRange> implements NativeReso
     /** Sets the specified value to the {@code first_unicode_codepoint_in_range} field. */
     public STBTTPackRange first_unicode_codepoint_in_range(int value) { nfirst_unicode_codepoint_in_range(address(), value); return this; }
     /** Sets the address of the specified {@link IntBuffer} to the {@code array_of_unicode_codepoints} field. */
-    public STBTTPackRange array_of_unicode_codepoints(@Nullable @NativeType("int *") IntBuffer value) { narray_of_unicode_codepoints(address(), value); return this; }
+    public STBTTPackRange array_of_unicode_codepoints(@Nullable @NativeType("int const *") IntBuffer value) { narray_of_unicode_codepoints(address(), value); return this; }
     /** Sets the specified value to the {@code num_chars} field. */
     public STBTTPackRange num_chars(int value) { nnum_chars(address(), value); return this; }
     /** Sets the address of the specified {@link STBTTPackedchar.Buffer} to the {@code chardata_for_range} field. */
@@ -352,7 +352,7 @@ public class STBTTPackRange extends Struct<STBTTPackRange> implements NativeReso
         /** @return the value of the {@code first_unicode_codepoint_in_range} field. */
         public int first_unicode_codepoint_in_range() { return STBTTPackRange.nfirst_unicode_codepoint_in_range(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code array_of_unicode_codepoints} field. */
-        public @Nullable @NativeType("int *") IntBuffer array_of_unicode_codepoints() { return STBTTPackRange.narray_of_unicode_codepoints(address()); }
+        public @Nullable @NativeType("int const *") IntBuffer array_of_unicode_codepoints() { return STBTTPackRange.narray_of_unicode_codepoints(address()); }
         /** @return the value of the {@code num_chars} field. */
         public int num_chars() { return STBTTPackRange.nnum_chars(address()); }
         /** @return a {@link STBTTPackedchar.Buffer} view of the struct array pointed to by the {@code chardata_for_range} field. */
@@ -367,7 +367,7 @@ public class STBTTPackRange extends Struct<STBTTPackRange> implements NativeReso
         /** Sets the specified value to the {@code first_unicode_codepoint_in_range} field. */
         public STBTTPackRange.Buffer first_unicode_codepoint_in_range(int value) { STBTTPackRange.nfirst_unicode_codepoint_in_range(address(), value); return this; }
         /** Sets the address of the specified {@link IntBuffer} to the {@code array_of_unicode_codepoints} field. */
-        public STBTTPackRange.Buffer array_of_unicode_codepoints(@Nullable @NativeType("int *") IntBuffer value) { STBTTPackRange.narray_of_unicode_codepoints(address(), value); return this; }
+        public STBTTPackRange.Buffer array_of_unicode_codepoints(@Nullable @NativeType("int const *") IntBuffer value) { STBTTPackRange.narray_of_unicode_codepoints(address(), value); return this; }
         /** Sets the specified value to the {@code num_chars} field. */
         public STBTTPackRange.Buffer num_chars(int value) { STBTTPackRange.nnum_chars(address(), value); return this; }
         /** Sets the address of the specified {@link STBTTPackedchar.Buffer} to the {@code chardata_for_range} field. */

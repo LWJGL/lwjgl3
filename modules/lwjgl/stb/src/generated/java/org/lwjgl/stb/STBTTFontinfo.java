@@ -26,6 +26,8 @@ import static org.lwjgl.system.MemoryUtil.*;
  *     int glyf;
  *     int hhea;
  *     int hmtx;
+ *     int vhea;
+ *     int vmtx;
  *     int kern;
  *     int gpos;
  *     int svg;
@@ -59,6 +61,8 @@ public class STBTTFontinfo extends Struct<STBTTFontinfo> implements NativeResour
         GLYF,
         HHEA,
         HMTX,
+        VHEA,
+        VMTX,
         KERN,
         GPOS,
         SVG,
@@ -77,6 +81,8 @@ public class STBTTFontinfo extends Struct<STBTTFontinfo> implements NativeResour
         var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
+            __member(4),
+            __member(4),
             __member(4),
             __member(4),
             __member(4),
@@ -109,17 +115,19 @@ public class STBTTFontinfo extends Struct<STBTTFontinfo> implements NativeResour
         GLYF = layout.offsetof(6);
         HHEA = layout.offsetof(7);
         HMTX = layout.offsetof(8);
-        KERN = layout.offsetof(9);
-        GPOS = layout.offsetof(10);
-        SVG = layout.offsetof(11);
-        INDEX_MAP = layout.offsetof(12);
-        INDEXTOLOCFORMAT = layout.offsetof(13);
-        CFF = layout.offsetof(14);
-        CHARSTRINGS = layout.offsetof(15);
-        GSUBRS = layout.offsetof(16);
-        SUBRS = layout.offsetof(17);
-        FONTDICTS = layout.offsetof(18);
-        FDSELECT = layout.offsetof(19);
+        VHEA = layout.offsetof(9);
+        VMTX = layout.offsetof(10);
+        KERN = layout.offsetof(11);
+        GPOS = layout.offsetof(12);
+        SVG = layout.offsetof(13);
+        INDEX_MAP = layout.offsetof(14);
+        INDEXTOLOCFORMAT = layout.offsetof(15);
+        CFF = layout.offsetof(16);
+        CHARSTRINGS = layout.offsetof(17);
+        GSUBRS = layout.offsetof(18);
+        SUBRS = layout.offsetof(19);
+        FONTDICTS = layout.offsetof(20);
+        FDSELECT = layout.offsetof(21);
     }
 
     protected STBTTFontinfo(long address, @Nullable ByteBuffer container) {
@@ -265,6 +273,8 @@ public class STBTTFontinfo extends Struct<STBTTFontinfo> implements NativeResour
     static int nglyf(long struct) { return memGetInt(struct + STBTTFontinfo.GLYF); }
     static int nhhea(long struct) { return memGetInt(struct + STBTTFontinfo.HHEA); }
     static int nhmtx(long struct) { return memGetInt(struct + STBTTFontinfo.HMTX); }
+    static int nvhea(long struct) { return memGetInt(struct + STBTTFontinfo.VHEA); }
+    static int nvmtx(long struct) { return memGetInt(struct + STBTTFontinfo.VMTX); }
     static int nkern(long struct) { return memGetInt(struct + STBTTFontinfo.KERN); }
     static int ngpos(long struct) { return memGetInt(struct + STBTTFontinfo.GPOS); }
     static int nsvg(long struct) { return memGetInt(struct + STBTTFontinfo.SVG); }

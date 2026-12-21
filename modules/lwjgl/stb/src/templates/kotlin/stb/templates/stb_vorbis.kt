@@ -40,7 +40,8 @@ val _stb_vorbis = "STBVorbis".nativeClass(Module.STB, prefixMethod = "stb_vorbis
         "bad_packet_type",
         "cant_find_last_page",
         "seek_failed",
-        "ogg_skeleton_not_supported"
+        "ogg_skeleton_not_supported",
+        "invalid_granule_pos"
     )
 
     // FUNCTIONS USEABLE WITH ALL INPUT MODES
@@ -73,6 +74,24 @@ val _stb_vorbis = "STBVorbis".nativeClass(Module.STB, prefixMethod = "stb_vorbis
 
     int(
         "get_sample_offset",
+
+        DECODER
+    )
+
+    stb_vorbis_int64(
+        "get_sample_offset64",
+
+        DECODER
+    )
+
+    int(
+        "get_playback_sample_offset",
+
+        DECODER
+    )
+
+    stb_vorbis_int64(
+        "get_playback_sample_offset64",
 
         DECODER
     )
@@ -158,10 +177,24 @@ val _stb_vorbis = "STBVorbis".nativeClass(Module.STB, prefixMethod = "stb_vorbis
     )
 
     intb(
+        "seek_frame64",
+
+        DECODER,
+        stb_vorbis_int64("sample_number")
+    )
+
+    intb(
         "seek",
 
         DECODER,
         unsigned_int("sample_number")
+    )
+
+    intb(
+        "seek64",
+
+        DECODER,
+        stb_vorbis_int64("sample_number")
     )
 
     intb(
@@ -172,6 +205,12 @@ val _stb_vorbis = "STBVorbis".nativeClass(Module.STB, prefixMethod = "stb_vorbis
 
     unsigned_int(
         "stream_length_in_samples",
+
+        DECODER
+    )
+
+    stb_vorbis_int64(
+        "stream_length_in_samples64",
 
         DECODER
     )

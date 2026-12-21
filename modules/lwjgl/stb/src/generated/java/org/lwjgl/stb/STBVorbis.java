@@ -30,6 +30,9 @@ public class STBVorbis {
         int get_error(@FFMPointer long f);
         void close(@FFMPointer long f);
         int get_sample_offset(@FFMPointer long f);
+        long get_sample_offset64(@FFMPointer long f);
+        int get_playback_sample_offset(@FFMPointer long f);
+        long get_playback_sample_offset64(@FFMPointer long f);
         int get_file_offset(@FFMPointer long f);
         @FFMPointer long open_pushdata(@FFMPointer long datablock, int datablock_length_in_bytes, @FFMPointer long datablock_memory_consumed_in_bytes, @FFMPointer long error, @FFMNullable @FFMPointer long alloc_buffer);
         int decode_frame_pushdata(@FFMPointer long f, @FFMPointer long datablock, int datablock_length_in_bytes, @FFMNullable @FFMPointer long channels, @FFMPointer long output, @FFMPointer long samples);
@@ -39,9 +42,12 @@ public class STBVorbis {
         @FFMPointer long open_memory(@FFMPointer long mem, int len, @FFMPointer long error, @FFMNullable @FFMPointer long alloc_buffer);
         @FFMPointer long open_filename(@FFMPointer long filename, @FFMPointer long error, @FFMNullable @FFMPointer long alloc_buffer);
         @FFMBooleanInt boolean seek_frame(@FFMPointer long f, @FFMUnsigned int sample_number);
+        @FFMBooleanInt boolean seek_frame64(@FFMPointer long f, long sample_number);
         @FFMBooleanInt boolean seek(@FFMPointer long f, @FFMUnsigned int sample_number);
+        @FFMBooleanInt boolean seek64(@FFMPointer long f, long sample_number);
         @FFMBooleanInt boolean seek_start(@FFMPointer long f);
         int stream_length_in_samples(@FFMPointer long f);
+        long stream_length_in_samples64(@FFMPointer long f);
         float stream_length_in_seconds(@FFMPointer long f);
         int get_frame_float(@FFMPointer long f, @FFMNullable @FFMPointer long channels, @FFMPointer long output);
         int get_frame_short(@FFMPointer long f, int num_c, @FFMPointer long buffer, int num_samples);
@@ -73,7 +79,8 @@ public class STBVorbis {
         VORBIS_bad_packet_type                  = 35,
         VORBIS_cant_find_last_page              = 36,
         VORBIS_seek_failed                      = 37,
-        VORBIS_ogg_skeleton_not_supported       = 38;
+        VORBIS_ogg_skeleton_not_supported       = 38,
+        VORBIS_invalid_granule_pos              = 39;
 
     protected STBVorbis() {
         throw new UnsupportedOperationException();
@@ -124,6 +131,27 @@ public class STBVorbis {
     /** {@code int stb_vorbis_get_sample_offset(stb_vorbis * f)} */
     public static int stb_vorbis_get_sample_offset(@NativeType("stb_vorbis *") long f) {
         return $.get_sample_offset(f);
+    }
+
+    // --- [ stb_vorbis_get_sample_offset64 ] ---
+
+    /** {@code stb_vorbis_int64 stb_vorbis_get_sample_offset64(stb_vorbis * f)} */
+    public static @NativeType("stb_vorbis_int64") long stb_vorbis_get_sample_offset64(@NativeType("stb_vorbis *") long f) {
+        return $.get_sample_offset64(f);
+    }
+
+    // --- [ stb_vorbis_get_playback_sample_offset ] ---
+
+    /** {@code int stb_vorbis_get_playback_sample_offset(stb_vorbis * f)} */
+    public static int stb_vorbis_get_playback_sample_offset(@NativeType("stb_vorbis *") long f) {
+        return $.get_playback_sample_offset(f);
+    }
+
+    // --- [ stb_vorbis_get_playback_sample_offset64 ] ---
+
+    /** {@code stb_vorbis_int64 stb_vorbis_get_playback_sample_offset64(stb_vorbis * f)} */
+    public static @NativeType("stb_vorbis_int64") long stb_vorbis_get_playback_sample_offset64(@NativeType("stb_vorbis *") long f) {
+        return $.get_playback_sample_offset64(f);
     }
 
     // --- [ stb_vorbis_get_file_offset ] ---
@@ -316,11 +344,25 @@ public class STBVorbis {
         return $.seek_frame(f, sample_number);
     }
 
+    // --- [ stb_vorbis_seek_frame64 ] ---
+
+    /** {@code int stb_vorbis_seek_frame64(stb_vorbis * f, stb_vorbis_int64 sample_number)} */
+    public static @NativeType("int") boolean stb_vorbis_seek_frame64(@NativeType("stb_vorbis *") long f, @NativeType("stb_vorbis_int64") long sample_number) {
+        return $.seek_frame64(f, sample_number);
+    }
+
     // --- [ stb_vorbis_seek ] ---
 
     /** {@code int stb_vorbis_seek(stb_vorbis * f, unsigned int sample_number)} */
     public static @NativeType("int") boolean stb_vorbis_seek(@NativeType("stb_vorbis *") long f, @NativeType("unsigned int") int sample_number) {
         return $.seek(f, sample_number);
+    }
+
+    // --- [ stb_vorbis_seek64 ] ---
+
+    /** {@code int stb_vorbis_seek64(stb_vorbis * f, stb_vorbis_int64 sample_number)} */
+    public static @NativeType("int") boolean stb_vorbis_seek64(@NativeType("stb_vorbis *") long f, @NativeType("stb_vorbis_int64") long sample_number) {
+        return $.seek64(f, sample_number);
     }
 
     // --- [ stb_vorbis_seek_start ] ---
@@ -335,6 +377,13 @@ public class STBVorbis {
     /** {@code unsigned int stb_vorbis_stream_length_in_samples(stb_vorbis * f)} */
     public static @NativeType("unsigned int") int stb_vorbis_stream_length_in_samples(@NativeType("stb_vorbis *") long f) {
         return $.stream_length_in_samples(f);
+    }
+
+    // --- [ stb_vorbis_stream_length_in_samples64 ] ---
+
+    /** {@code stb_vorbis_int64 stb_vorbis_stream_length_in_samples64(stb_vorbis * f)} */
+    public static @NativeType("stb_vorbis_int64") long stb_vorbis_stream_length_in_samples64(@NativeType("stb_vorbis *") long f) {
+        return $.stream_length_in_samples64(f);
     }
 
     // --- [ stb_vorbis_stream_length_in_seconds ] ---

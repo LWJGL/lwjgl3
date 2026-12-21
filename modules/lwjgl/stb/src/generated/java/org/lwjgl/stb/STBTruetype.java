@@ -43,14 +43,19 @@ public class STBTruetype {
         @FFMBooleanInt boolean InitFont(@FFMPointer long info, @FFMPointer long data, int offset);
         int FindGlyphIndex(@FFMPointer long info, int unicode_codepoint);
         float ScaleForPixelHeight(@FFMPointer long info, float pixels);
+        float ScaleForPixelWidth(@FFMPointer long info, float pixels);
         float ScaleForMappingEmToPixels(@FFMPointer long info, float pixels);
         void GetFontVMetrics(@FFMPointer long info, @FFMNullable @FFMPointer long ascent, @FFMNullable @FFMPointer long descent, @FFMNullable @FFMPointer long lineGap);
+        void GetFontHMetrics(@FFMPointer long info, @FFMNullable @FFMPointer long vertTypoAscender, @FFMNullable @FFMPointer long vertTypoDescender, @FFMNullable @FFMPointer long vertTypoLineGap);
         @FFMBooleanInt boolean GetFontVMetricsOS2(@FFMPointer long info, @FFMNullable @FFMPointer long typoAscent, @FFMNullable @FFMPointer long typoDescent, @FFMNullable @FFMPointer long typoLineGap);
         void GetFontBoundingBox(@FFMPointer long info, @FFMPointer long x0, @FFMPointer long y0, @FFMPointer long x1, @FFMPointer long y1);
+        @FFMBooleanInt boolean GetFontUnderlineMetrics(@FFMPointer long info, @FFMPointer long position, @FFMPointer long thickness);
         void GetCodepointHMetrics(@FFMPointer long info, int codepoint, @FFMNullable @FFMPointer long advanceWidth, @FFMNullable @FFMPointer long leftSideBearing);
+        void GetCodepointVMetrics(@FFMPointer long info, int codepoint, @FFMNullable @FFMPointer long advanceHeight, @FFMNullable @FFMPointer long topSideBearing);
         int GetCodepointKernAdvance(@FFMPointer long info, int ch1, int ch2);
         @FFMBooleanInt boolean GetCodepointBox(@FFMPointer long info, int codepoint, @FFMNullable @FFMPointer long x0, @FFMNullable @FFMPointer long y0, @FFMNullable @FFMPointer long x1, @FFMNullable @FFMPointer long y1);
         void GetGlyphHMetrics(@FFMPointer long info, int glyph_index, @FFMNullable @FFMPointer long advanceWidth, @FFMNullable @FFMPointer long leftSideBearing);
+        void GetGlyphVMetrics(@FFMPointer long info, int glyph_index, @FFMNullable @FFMPointer long advanceHeight, @FFMNullable @FFMPointer long topSideBearing);
         int GetGlyphKernAdvance(@FFMPointer long info, int glyph1, int glyph2);
         @FFMBooleanInt boolean GetGlyphBox(@FFMPointer long info, int glyph_index, @FFMNullable @FFMPointer long x0, @FFMNullable @FFMPointer long y0, @FFMNullable @FFMPointer long x1, @FFMNullable @FFMPointer long y1);
         int GetKerningTableLength(@FFMPointer long info);
@@ -84,6 +89,7 @@ public class STBTruetype {
         int FindMatchingFont(@FFMPointer long fontdata, @FFMPointer long name, int flags);
         @FFMBooleanInt boolean CompareUTF8toUTF16_bigendian(@FFMPointer long s1, int len1, @FFMPointer long s2, int len2);
         @FFMPointer long GetFontNameString(@FFMPointer long font, @FFMPointer long length, int platformID, int encodingID, int languageID, int nameID);
+        int GetFontNameDefault(@FFMPointer long font, @FFMNullable @FFMPointer long output_buffer, long output_buffer_len);
     }
 
     public static final byte
@@ -353,6 +359,13 @@ public class STBTruetype {
         return $.ScaleForPixelHeight(info.address(), pixels);
     }
 
+    // --- [ stbtt_ScaleForPixelWidth ] ---
+
+    /** {@code float stbtt_ScaleForPixelWidth(stbtt_fontinfo const * info, float pixels)} */
+    public static float stbtt_ScaleForPixelWidth(@NativeType("stbtt_fontinfo const *") STBTTFontinfo info, float pixels) {
+        return $.ScaleForPixelWidth(info.address(), pixels);
+    }
+
     // --- [ stbtt_ScaleForMappingEmToPixels ] ---
 
     /** {@code float stbtt_ScaleForMappingEmToPixels(stbtt_fontinfo const * info, float pixels)} */
@@ -370,6 +383,18 @@ public class STBTruetype {
             checkSafe(lineGap, 1);
         }
         $.GetFontVMetrics(info.address(), memAddressSafe(ascent), memAddressSafe(descent), memAddressSafe(lineGap));
+    }
+
+    // --- [ stbtt_GetFontHMetrics ] ---
+
+    /** {@code void stbtt_GetFontHMetrics(stbtt_fontinfo const * info, int * vertTypoAscender, int * vertTypoDescender, int * vertTypoLineGap)} */
+    public static void stbtt_GetFontHMetrics(@NativeType("stbtt_fontinfo const *") STBTTFontinfo info, @Nullable @NativeType("int *") IntBuffer vertTypoAscender, @Nullable @NativeType("int *") IntBuffer vertTypoDescender, @Nullable @NativeType("int *") IntBuffer vertTypoLineGap) {
+        if (CHECKS) {
+            checkSafe(vertTypoAscender, 1);
+            checkSafe(vertTypoDescender, 1);
+            checkSafe(vertTypoLineGap, 1);
+        }
+        $.GetFontHMetrics(info.address(), memAddressSafe(vertTypoAscender), memAddressSafe(vertTypoDescender), memAddressSafe(vertTypoLineGap));
     }
 
     // --- [ stbtt_GetFontVMetricsOS2 ] ---
@@ -397,6 +422,17 @@ public class STBTruetype {
         $.GetFontBoundingBox(info.address(), memAddress(x0), memAddress(y0), memAddress(x1), memAddress(y1));
     }
 
+    // --- [ stbtt_GetFontUnderlineMetrics ] ---
+
+    /** {@code int stbtt_GetFontUnderlineMetrics(stbtt_fontinfo const * info, int * position, int * thickness)} */
+    public static @NativeType("int") boolean stbtt_GetFontUnderlineMetrics(@NativeType("stbtt_fontinfo const *") STBTTFontinfo info, @NativeType("int *") IntBuffer position, @NativeType("int *") IntBuffer thickness) {
+        if (CHECKS) {
+            check(position, 1);
+            check(thickness, 1);
+        }
+        return $.GetFontUnderlineMetrics(info.address(), memAddress(position), memAddress(thickness));
+    }
+
     // --- [ stbtt_GetCodepointHMetrics ] ---
 
     /** {@code void stbtt_GetCodepointHMetrics(stbtt_fontinfo const * info, int codepoint, int * advanceWidth, int * leftSideBearing)} */
@@ -406,6 +442,17 @@ public class STBTruetype {
             checkSafe(leftSideBearing, 1);
         }
         $.GetCodepointHMetrics(info.address(), codepoint, memAddressSafe(advanceWidth), memAddressSafe(leftSideBearing));
+    }
+
+    // --- [ stbtt_GetCodepointVMetrics ] ---
+
+    /** {@code void stbtt_GetCodepointVMetrics(stbtt_fontinfo const * info, int codepoint, int * advanceHeight, int * topSideBearing)} */
+    public static void stbtt_GetCodepointVMetrics(@NativeType("stbtt_fontinfo const *") STBTTFontinfo info, int codepoint, @Nullable @NativeType("int *") IntBuffer advanceHeight, @Nullable @NativeType("int *") IntBuffer topSideBearing) {
+        if (CHECKS) {
+            checkSafe(advanceHeight, 1);
+            checkSafe(topSideBearing, 1);
+        }
+        $.GetCodepointVMetrics(info.address(), codepoint, memAddressSafe(advanceHeight), memAddressSafe(topSideBearing));
     }
 
     // --- [ stbtt_GetCodepointKernAdvance ] ---
@@ -437,6 +484,17 @@ public class STBTruetype {
             checkSafe(leftSideBearing, 1);
         }
         $.GetGlyphHMetrics(info.address(), glyph_index, memAddressSafe(advanceWidth), memAddressSafe(leftSideBearing));
+    }
+
+    // --- [ stbtt_GetGlyphVMetrics ] ---
+
+    /** {@code void stbtt_GetGlyphVMetrics(stbtt_fontinfo const * info, int glyph_index, int * advanceHeight, int * topSideBearing)} */
+    public static void stbtt_GetGlyphVMetrics(@NativeType("stbtt_fontinfo const *") STBTTFontinfo info, int glyph_index, @Nullable @NativeType("int *") IntBuffer advanceHeight, @Nullable @NativeType("int *") IntBuffer topSideBearing) {
+        if (CHECKS) {
+            checkSafe(advanceHeight, 1);
+            checkSafe(topSideBearing, 1);
+        }
+        $.GetGlyphVMetrics(info.address(), glyph_index, memAddressSafe(advanceHeight), memAddressSafe(topSideBearing));
     }
 
     // --- [ stbtt_GetGlyphKernAdvance ] ---
@@ -837,6 +895,16 @@ public class STBTruetype {
         } finally {
             stack.setPointer(stackPointer);
         }
+    }
+
+    // --- [ stbtt_GetFontNameDefault ] ---
+
+    /** {@code int stbtt_GetFontNameDefault(stbtt_fontinfo const * font, char * output_buffer, size_t output_buffer_len)} */
+    public static int stbtt_GetFontNameDefault(@NativeType("stbtt_fontinfo const *") STBTTFontinfo font, @Nullable @NativeType("char *") ByteBuffer output_buffer) {
+        if (CHECKS) {
+            checkSafe(output_buffer, 1);
+        }
+        return $.GetFontNameDefault(font.address(), memAddressSafe(output_buffer), (long)remainingSafe(output_buffer));
     }
 
 }

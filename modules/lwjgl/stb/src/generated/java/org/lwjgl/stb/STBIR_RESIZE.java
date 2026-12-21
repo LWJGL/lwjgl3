@@ -22,11 +22,17 @@ import static org.lwjgl.system.MemoryUtil.*;
  *     void const * input_pixels;
  *     int input_w;
  *     int input_h;
- *     double input_s0;
- *     double input_t0;
- *     double input_s1;
- *     double input_t1;
- *     {@link STBIRInputCallback stbir_input_callback *}* input_cb;
+ *     stbir_real input_s0;
+ *     stbir_real input_t0;
+ *     stbir_real input_s1;
+ *     stbir_real input_t1;
+ *     int input_s_n0;
+ *     int input_s_n1;
+ *     int input_s_d;
+ *     int input_t_n0;
+ *     int input_t_n1;
+ *     int input_t_d;
+ *     {@link STBIRInputCallback stbir_input_callback *} input_cb;
  *     void * output_pixels;
  *     int output_w;
  *     int output_h;
@@ -34,9 +40,9 @@ import static org.lwjgl.system.MemoryUtil.*;
  *     int output_suby;
  *     int output_subw;
  *     int output_subh;
- *     {@link STBIROutputCallback stbir_output_callback *}* output_cb;
- *     int input_stride_in_bytes;
- *     int output_stride_in_bytes;
+ *     {@link STBIROutputCallback stbir_output_callback *} output_cb;
+ *     stbir_int64 input_stride_in_bytes;
+ *     stbir_int64 output_stride_in_bytes;
  *     int splits;
  *     int fast_alpha;
  *     int needs_rebuild;
@@ -49,10 +55,16 @@ import static org.lwjgl.system.MemoryUtil.*;
  *     stbir_filter vertical_filter;
  *     stbir_edge horizontal_edge;
  *     stbir_edge vertical_edge;
- *     {@link STBIRKernelCallback stbir__kernel_callback *}* horizontal_filter_kernel;
- *     {@link STBIRSupportCallback stbir__support_callback *}* horizontal_filter_support;
- *     {@link STBIRKernelCallback stbir__kernel_callback *}* vertical_filter_kernel;
- *     {@link STBIRSupportCallback stbir__support_callback *}* vertical_filter_support;
+ *     {@link STBIRKernelCallback stbir__kernel_callback *} horizontal_filter_kernel;
+ *     {@link STBIRSupportCallback stbir__support_callback *} horizontal_filter_support;
+ *     {@link STBIRKernelCallback stbir__kernel_callback *} vertical_filter_kernel;
+ *     {@link STBIRSupportCallback stbir__support_callback *} vertical_filter_support;
+ *     {@link STBIRKernelCallbackNew stbir__kernel_callback_new *} horizontal_filter_kernel_new;
+ *     {@link STBIRSupportCallbackNew stbir__support_callback_new *} horizontal_filter_support_new;
+ *     {@link STBIRRadiusCallbackNew stbir__radius_callback_new *} horizontal_filter_radius;
+ *     {@link STBIRKernelCallbackNew stbir__kernel_callback_new *} vertical_filter_kernel_new;
+ *     {@link STBIRSupportCallbackNew stbir__support_callback_new *} vertical_filter_support_new;
+ *     {@link STBIRRadiusCallbackNew stbir__radius_callback_new *} vertical_filter_radius;
  *     stbir__info * samplers;
  * }</code></pre>
  */
@@ -74,6 +86,12 @@ public class STBIR_RESIZE extends Struct<STBIR_RESIZE> implements NativeResource
         INPUT_T0,
         INPUT_S1,
         INPUT_T1,
+        INPUT_S_N0,
+        INPUT_S_N1,
+        INPUT_S_D,
+        INPUT_T_N0,
+        INPUT_T_N1,
+        INPUT_T_D,
         INPUT_CB,
         OUTPUT_PIXELS,
         OUTPUT_W,
@@ -101,9 +119,23 @@ public class STBIR_RESIZE extends Struct<STBIR_RESIZE> implements NativeResource
         HORIZONTAL_FILTER_SUPPORT,
         VERTICAL_FILTER_KERNEL,
         VERTICAL_FILTER_SUPPORT,
+        HORIZONTAL_FILTER_KERNEL_NEW,
+        HORIZONTAL_FILTER_SUPPORT_NEW,
+        HORIZONTAL_FILTER_RADIUS,
+        VERTICAL_FILTER_KERNEL_NEW,
+        VERTICAL_FILTER_SUPPORT_NEW,
+        VERTICAL_FILTER_RADIUS,
         SAMPLERS;
 
     static {
+        java.util.Objects.requireNonNull(STBIRInputCallback.$);
+        java.util.Objects.requireNonNull(STBIROutputCallback.$);
+        java.util.Objects.requireNonNull(STBIRKernelCallback.$);
+        java.util.Objects.requireNonNull(STBIRSupportCallback.$);
+        java.util.Objects.requireNonNull(STBIRKernelCallbackNew.$);
+        java.util.Objects.requireNonNull(STBIRSupportCallbackNew.$);
+        java.util.Objects.requireNonNull(STBIRRadiusCallbackNew.$);
+
         var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -113,8 +145,6 @@ public class STBIR_RESIZE extends Struct<STBIR_RESIZE> implements NativeResource
             __member(8),
             __member(8),
             __member(8),
-            __member(POINTER_SIZE),
-            __member(POINTER_SIZE),
             __member(4),
             __member(4),
             __member(4),
@@ -122,6 +152,16 @@ public class STBIR_RESIZE extends Struct<STBIR_RESIZE> implements NativeResource
             __member(4),
             __member(4),
             __member(POINTER_SIZE),
+            __member(POINTER_SIZE),
+            __member(4),
+            __member(4),
+            __member(4),
+            __member(4),
+            __member(4),
+            __member(4),
+            __member(POINTER_SIZE),
+            __member(8),
+            __member(8),
             __member(4),
             __member(4),
             __member(4),
@@ -134,8 +174,12 @@ public class STBIR_RESIZE extends Struct<STBIR_RESIZE> implements NativeResource
             __member(4),
             __member(4),
             __member(4),
-            __member(4),
-            __member(4),
+            __member(POINTER_SIZE),
+            __member(POINTER_SIZE),
+            __member(POINTER_SIZE),
+            __member(POINTER_SIZE),
+            __member(POINTER_SIZE),
+            __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -154,34 +198,46 @@ public class STBIR_RESIZE extends Struct<STBIR_RESIZE> implements NativeResource
         INPUT_T0 = layout.offsetof(5);
         INPUT_S1 = layout.offsetof(6);
         INPUT_T1 = layout.offsetof(7);
-        INPUT_CB = layout.offsetof(8);
-        OUTPUT_PIXELS = layout.offsetof(9);
-        OUTPUT_W = layout.offsetof(10);
-        OUTPUT_H = layout.offsetof(11);
-        OUTPUT_SUBX = layout.offsetof(12);
-        OUTPUT_SUBY = layout.offsetof(13);
-        OUTPUT_SUBW = layout.offsetof(14);
-        OUTPUT_SUBH = layout.offsetof(15);
-        OUTPUT_CB = layout.offsetof(16);
-        INPUT_STRIDE_IN_BYTES = layout.offsetof(17);
-        OUTPUT_STRIDE_IN_BYTES = layout.offsetof(18);
-        SPLITS = layout.offsetof(19);
-        FAST_ALPHA = layout.offsetof(20);
-        NEEDS_REBUILD = layout.offsetof(21);
-        CALLED_ALLOC = layout.offsetof(22);
-        INPUT_PIXEL_LAYOUT_PUBLIC = layout.offsetof(23);
-        OUTPUT_PIXEL_LAYOUT_PUBLIC = layout.offsetof(24);
-        INPUT_DATA_TYPE = layout.offsetof(25);
-        OUTPUT_DATA_TYPE = layout.offsetof(26);
-        HORIZONTAL_FILTER = layout.offsetof(27);
-        VERTICAL_FILTER = layout.offsetof(28);
-        HORIZONTAL_EDGE = layout.offsetof(29);
-        VERTICAL_EDGE = layout.offsetof(30);
-        HORIZONTAL_FILTER_KERNEL = layout.offsetof(31);
-        HORIZONTAL_FILTER_SUPPORT = layout.offsetof(32);
-        VERTICAL_FILTER_KERNEL = layout.offsetof(33);
-        VERTICAL_FILTER_SUPPORT = layout.offsetof(34);
-        SAMPLERS = layout.offsetof(35);
+        INPUT_S_N0 = layout.offsetof(8);
+        INPUT_S_N1 = layout.offsetof(9);
+        INPUT_S_D = layout.offsetof(10);
+        INPUT_T_N0 = layout.offsetof(11);
+        INPUT_T_N1 = layout.offsetof(12);
+        INPUT_T_D = layout.offsetof(13);
+        INPUT_CB = layout.offsetof(14);
+        OUTPUT_PIXELS = layout.offsetof(15);
+        OUTPUT_W = layout.offsetof(16);
+        OUTPUT_H = layout.offsetof(17);
+        OUTPUT_SUBX = layout.offsetof(18);
+        OUTPUT_SUBY = layout.offsetof(19);
+        OUTPUT_SUBW = layout.offsetof(20);
+        OUTPUT_SUBH = layout.offsetof(21);
+        OUTPUT_CB = layout.offsetof(22);
+        INPUT_STRIDE_IN_BYTES = layout.offsetof(23);
+        OUTPUT_STRIDE_IN_BYTES = layout.offsetof(24);
+        SPLITS = layout.offsetof(25);
+        FAST_ALPHA = layout.offsetof(26);
+        NEEDS_REBUILD = layout.offsetof(27);
+        CALLED_ALLOC = layout.offsetof(28);
+        INPUT_PIXEL_LAYOUT_PUBLIC = layout.offsetof(29);
+        OUTPUT_PIXEL_LAYOUT_PUBLIC = layout.offsetof(30);
+        INPUT_DATA_TYPE = layout.offsetof(31);
+        OUTPUT_DATA_TYPE = layout.offsetof(32);
+        HORIZONTAL_FILTER = layout.offsetof(33);
+        VERTICAL_FILTER = layout.offsetof(34);
+        HORIZONTAL_EDGE = layout.offsetof(35);
+        VERTICAL_EDGE = layout.offsetof(36);
+        HORIZONTAL_FILTER_KERNEL = layout.offsetof(37);
+        HORIZONTAL_FILTER_SUPPORT = layout.offsetof(38);
+        VERTICAL_FILTER_KERNEL = layout.offsetof(39);
+        VERTICAL_FILTER_SUPPORT = layout.offsetof(40);
+        HORIZONTAL_FILTER_KERNEL_NEW = layout.offsetof(41);
+        HORIZONTAL_FILTER_SUPPORT_NEW = layout.offsetof(42);
+        HORIZONTAL_FILTER_RADIUS = layout.offsetof(43);
+        VERTICAL_FILTER_KERNEL_NEW = layout.offsetof(44);
+        VERTICAL_FILTER_SUPPORT_NEW = layout.offsetof(45);
+        VERTICAL_FILTER_RADIUS = layout.offsetof(46);
+        SAMPLERS = layout.offsetof(47);
     }
 
     protected STBIR_RESIZE(long address, @Nullable ByteBuffer container) {
@@ -216,15 +272,27 @@ public class STBIR_RESIZE extends Struct<STBIR_RESIZE> implements NativeResource
     /** @return the value of the {@code input_h} field. */
     public int input_h() { return ninput_h(address()); }
     /** @return the value of the {@code input_s0} field. */
-    public double input_s0() { return ninput_s0(address()); }
+    public @NativeType("stbir_real") double input_s0() { return ninput_s0(address()); }
     /** @return the value of the {@code input_t0} field. */
-    public double input_t0() { return ninput_t0(address()); }
+    public @NativeType("stbir_real") double input_t0() { return ninput_t0(address()); }
     /** @return the value of the {@code input_s1} field. */
-    public double input_s1() { return ninput_s1(address()); }
+    public @NativeType("stbir_real") double input_s1() { return ninput_s1(address()); }
     /** @return the value of the {@code input_t1} field. */
-    public double input_t1() { return ninput_t1(address()); }
-    /** @return a {@link PointerBuffer} view of the data pointed to by the {@code input_cb} field. */
-    public @Nullable @NativeType("stbir_input_callback **") PointerBuffer input_cb(int capacity) { return ninput_cb(address(), capacity); }
+    public @NativeType("stbir_real") double input_t1() { return ninput_t1(address()); }
+    /** @return the value of the {@code input_s_n0} field. */
+    public int input_s_n0() { return ninput_s_n0(address()); }
+    /** @return the value of the {@code input_s_n1} field. */
+    public int input_s_n1() { return ninput_s_n1(address()); }
+    /** @return the value of the {@code input_s_d} field. */
+    public int input_s_d() { return ninput_s_d(address()); }
+    /** @return the value of the {@code input_t_n0} field. */
+    public int input_t_n0() { return ninput_t_n0(address()); }
+    /** @return the value of the {@code input_t_n1} field. */
+    public int input_t_n1() { return ninput_t_n1(address()); }
+    /** @return the value of the {@code input_t_d} field. */
+    public int input_t_d() { return ninput_t_d(address()); }
+    /** @return the value of the {@code input_cb} field. */
+    public @Nullable @NativeType("stbir_input_callback *") STBIRInputCallback input_cb() { return ninput_cb(address()); }
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code output_pixels} field. */
     public @Nullable @NativeType("void *") ByteBuffer output_pixels(int capacity) { return noutput_pixels(address(), capacity); }
     /** @return the value of the {@code output_w} field. */
@@ -239,12 +307,12 @@ public class STBIR_RESIZE extends Struct<STBIR_RESIZE> implements NativeResource
     public int output_subw() { return noutput_subw(address()); }
     /** @return the value of the {@code output_subh} field. */
     public int output_subh() { return noutput_subh(address()); }
-    /** @return a {@link PointerBuffer} view of the data pointed to by the {@code output_cb} field. */
-    public @Nullable @NativeType("stbir_output_callback **") PointerBuffer output_cb(int capacity) { return noutput_cb(address(), capacity); }
+    /** @return the value of the {@code output_cb} field. */
+    public @Nullable @NativeType("stbir_output_callback *") STBIROutputCallback output_cb() { return noutput_cb(address()); }
     /** @return the value of the {@code input_stride_in_bytes} field. */
-    public int input_stride_in_bytes() { return ninput_stride_in_bytes(address()); }
+    public @NativeType("stbir_int64") long input_stride_in_bytes() { return ninput_stride_in_bytes(address()); }
     /** @return the value of the {@code output_stride_in_bytes} field. */
-    public int output_stride_in_bytes() { return noutput_stride_in_bytes(address()); }
+    public @NativeType("stbir_int64") long output_stride_in_bytes() { return noutput_stride_in_bytes(address()); }
     /** @return the value of the {@code splits} field. */
     public int splits() { return nsplits(address()); }
     /** @return the value of the {@code fast_alpha} field. */
@@ -269,14 +337,26 @@ public class STBIR_RESIZE extends Struct<STBIR_RESIZE> implements NativeResource
     public @NativeType("stbir_edge") int horizontal_edge() { return nhorizontal_edge(address()); }
     /** @return the value of the {@code vertical_edge} field. */
     public @NativeType("stbir_edge") int vertical_edge() { return nvertical_edge(address()); }
-    /** @return a {@link PointerBuffer} view of the data pointed to by the {@code horizontal_filter_kernel} field. */
-    public @Nullable @NativeType("stbir__kernel_callback **") PointerBuffer horizontal_filter_kernel(int capacity) { return nhorizontal_filter_kernel(address(), capacity); }
-    /** @return a {@link PointerBuffer} view of the data pointed to by the {@code horizontal_filter_support} field. */
-    public @Nullable @NativeType("stbir__support_callback **") PointerBuffer horizontal_filter_support(int capacity) { return nhorizontal_filter_support(address(), capacity); }
-    /** @return a {@link PointerBuffer} view of the data pointed to by the {@code vertical_filter_kernel} field. */
-    public @Nullable @NativeType("stbir__kernel_callback **") PointerBuffer vertical_filter_kernel(int capacity) { return nvertical_filter_kernel(address(), capacity); }
-    /** @return a {@link PointerBuffer} view of the data pointed to by the {@code vertical_filter_support} field. */
-    public @Nullable @NativeType("stbir__support_callback **") PointerBuffer vertical_filter_support(int capacity) { return nvertical_filter_support(address(), capacity); }
+    /** @return the value of the {@code horizontal_filter_kernel} field. */
+    public @Nullable @NativeType("stbir__kernel_callback *") STBIRKernelCallback horizontal_filter_kernel() { return nhorizontal_filter_kernel(address()); }
+    /** @return the value of the {@code horizontal_filter_support} field. */
+    public @Nullable @NativeType("stbir__support_callback *") STBIRSupportCallback horizontal_filter_support() { return nhorizontal_filter_support(address()); }
+    /** @return the value of the {@code vertical_filter_kernel} field. */
+    public @Nullable @NativeType("stbir__kernel_callback *") STBIRKernelCallback vertical_filter_kernel() { return nvertical_filter_kernel(address()); }
+    /** @return the value of the {@code vertical_filter_support} field. */
+    public @Nullable @NativeType("stbir__support_callback *") STBIRSupportCallback vertical_filter_support() { return nvertical_filter_support(address()); }
+    /** @return the value of the {@code horizontal_filter_kernel_new} field. */
+    public @Nullable @NativeType("stbir__kernel_callback_new *") STBIRKernelCallbackNew horizontal_filter_kernel_new() { return nhorizontal_filter_kernel_new(address()); }
+    /** @return the value of the {@code horizontal_filter_support_new} field. */
+    public @Nullable @NativeType("stbir__support_callback_new *") STBIRSupportCallbackNew horizontal_filter_support_new() { return nhorizontal_filter_support_new(address()); }
+    /** @return the value of the {@code horizontal_filter_radius} field. */
+    public @Nullable @NativeType("stbir__radius_callback_new *") STBIRRadiusCallbackNew horizontal_filter_radius() { return nhorizontal_filter_radius(address()); }
+    /** @return the value of the {@code vertical_filter_kernel_new} field. */
+    public @Nullable @NativeType("stbir__kernel_callback_new *") STBIRKernelCallbackNew vertical_filter_kernel_new() { return nvertical_filter_kernel_new(address()); }
+    /** @return the value of the {@code vertical_filter_support_new} field. */
+    public @Nullable @NativeType("stbir__support_callback_new *") STBIRSupportCallbackNew vertical_filter_support_new() { return nvertical_filter_support_new(address()); }
+    /** @return the value of the {@code vertical_filter_radius} field. */
+    public @Nullable @NativeType("stbir__radius_callback_new *") STBIRRadiusCallbackNew vertical_filter_radius() { return nvertical_filter_radius(address()); }
     /** @return the value of the {@code samplers} field. */
     public @NativeType("stbir__info *") long samplers() { return nsamplers(address()); }
 
@@ -289,15 +369,27 @@ public class STBIR_RESIZE extends Struct<STBIR_RESIZE> implements NativeResource
     /** Sets the specified value to the {@code input_h} field. */
     public STBIR_RESIZE input_h(int value) { ninput_h(address(), value); return this; }
     /** Sets the specified value to the {@code input_s0} field. */
-    public STBIR_RESIZE input_s0(double value) { ninput_s0(address(), value); return this; }
+    public STBIR_RESIZE input_s0(@NativeType("stbir_real") double value) { ninput_s0(address(), value); return this; }
     /** Sets the specified value to the {@code input_t0} field. */
-    public STBIR_RESIZE input_t0(double value) { ninput_t0(address(), value); return this; }
+    public STBIR_RESIZE input_t0(@NativeType("stbir_real") double value) { ninput_t0(address(), value); return this; }
     /** Sets the specified value to the {@code input_s1} field. */
-    public STBIR_RESIZE input_s1(double value) { ninput_s1(address(), value); return this; }
+    public STBIR_RESIZE input_s1(@NativeType("stbir_real") double value) { ninput_s1(address(), value); return this; }
     /** Sets the specified value to the {@code input_t1} field. */
-    public STBIR_RESIZE input_t1(double value) { ninput_t1(address(), value); return this; }
-    /** Sets the address of the specified {@link PointerBuffer} to the {@code input_cb} field. */
-    public STBIR_RESIZE input_cb(@Nullable @NativeType("stbir_input_callback **") PointerBuffer value) { ninput_cb(address(), value); return this; }
+    public STBIR_RESIZE input_t1(@NativeType("stbir_real") double value) { ninput_t1(address(), value); return this; }
+    /** Sets the specified value to the {@code input_s_n0} field. */
+    public STBIR_RESIZE input_s_n0(int value) { ninput_s_n0(address(), value); return this; }
+    /** Sets the specified value to the {@code input_s_n1} field. */
+    public STBIR_RESIZE input_s_n1(int value) { ninput_s_n1(address(), value); return this; }
+    /** Sets the specified value to the {@code input_s_d} field. */
+    public STBIR_RESIZE input_s_d(int value) { ninput_s_d(address(), value); return this; }
+    /** Sets the specified value to the {@code input_t_n0} field. */
+    public STBIR_RESIZE input_t_n0(int value) { ninput_t_n0(address(), value); return this; }
+    /** Sets the specified value to the {@code input_t_n1} field. */
+    public STBIR_RESIZE input_t_n1(int value) { ninput_t_n1(address(), value); return this; }
+    /** Sets the specified value to the {@code input_t_d} field. */
+    public STBIR_RESIZE input_t_d(int value) { ninput_t_d(address(), value); return this; }
+    /** Sets the specified value to the {@code input_cb} field. */
+    public STBIR_RESIZE input_cb(@Nullable @NativeType("stbir_input_callback *") STBIRInputCallback value) { ninput_cb(address(), value); return this; }
     /** Sets the address of the specified {@link ByteBuffer} to the {@code output_pixels} field. */
     public STBIR_RESIZE output_pixels(@Nullable @NativeType("void *") ByteBuffer value) { noutput_pixels(address(), value); return this; }
     /** Sets the specified value to the {@code output_w} field. */
@@ -312,12 +404,12 @@ public class STBIR_RESIZE extends Struct<STBIR_RESIZE> implements NativeResource
     public STBIR_RESIZE output_subw(int value) { noutput_subw(address(), value); return this; }
     /** Sets the specified value to the {@code output_subh} field. */
     public STBIR_RESIZE output_subh(int value) { noutput_subh(address(), value); return this; }
-    /** Sets the address of the specified {@link PointerBuffer} to the {@code output_cb} field. */
-    public STBIR_RESIZE output_cb(@Nullable @NativeType("stbir_output_callback **") PointerBuffer value) { noutput_cb(address(), value); return this; }
+    /** Sets the specified value to the {@code output_cb} field. */
+    public STBIR_RESIZE output_cb(@Nullable @NativeType("stbir_output_callback *") STBIROutputCallback value) { noutput_cb(address(), value); return this; }
     /** Sets the specified value to the {@code input_stride_in_bytes} field. */
-    public STBIR_RESIZE input_stride_in_bytes(int value) { ninput_stride_in_bytes(address(), value); return this; }
+    public STBIR_RESIZE input_stride_in_bytes(@NativeType("stbir_int64") long value) { ninput_stride_in_bytes(address(), value); return this; }
     /** Sets the specified value to the {@code output_stride_in_bytes} field. */
-    public STBIR_RESIZE output_stride_in_bytes(int value) { noutput_stride_in_bytes(address(), value); return this; }
+    public STBIR_RESIZE output_stride_in_bytes(@NativeType("stbir_int64") long value) { noutput_stride_in_bytes(address(), value); return this; }
     /** Sets the specified value to the {@code splits} field. */
     public STBIR_RESIZE splits(int value) { nsplits(address(), value); return this; }
     /** Sets the specified value to the {@code fast_alpha} field. */
@@ -342,14 +434,26 @@ public class STBIR_RESIZE extends Struct<STBIR_RESIZE> implements NativeResource
     public STBIR_RESIZE horizontal_edge(@NativeType("stbir_edge") int value) { nhorizontal_edge(address(), value); return this; }
     /** Sets the specified value to the {@code vertical_edge} field. */
     public STBIR_RESIZE vertical_edge(@NativeType("stbir_edge") int value) { nvertical_edge(address(), value); return this; }
-    /** Sets the address of the specified {@link PointerBuffer} to the {@code horizontal_filter_kernel} field. */
-    public STBIR_RESIZE horizontal_filter_kernel(@Nullable @NativeType("stbir__kernel_callback **") PointerBuffer value) { nhorizontal_filter_kernel(address(), value); return this; }
-    /** Sets the address of the specified {@link PointerBuffer} to the {@code horizontal_filter_support} field. */
-    public STBIR_RESIZE horizontal_filter_support(@Nullable @NativeType("stbir__support_callback **") PointerBuffer value) { nhorizontal_filter_support(address(), value); return this; }
-    /** Sets the address of the specified {@link PointerBuffer} to the {@code vertical_filter_kernel} field. */
-    public STBIR_RESIZE vertical_filter_kernel(@Nullable @NativeType("stbir__kernel_callback **") PointerBuffer value) { nvertical_filter_kernel(address(), value); return this; }
-    /** Sets the address of the specified {@link PointerBuffer} to the {@code vertical_filter_support} field. */
-    public STBIR_RESIZE vertical_filter_support(@Nullable @NativeType("stbir__support_callback **") PointerBuffer value) { nvertical_filter_support(address(), value); return this; }
+    /** Sets the specified value to the {@code horizontal_filter_kernel} field. */
+    public STBIR_RESIZE horizontal_filter_kernel(@Nullable @NativeType("stbir__kernel_callback *") STBIRKernelCallback value) { nhorizontal_filter_kernel(address(), value); return this; }
+    /** Sets the specified value to the {@code horizontal_filter_support} field. */
+    public STBIR_RESIZE horizontal_filter_support(@Nullable @NativeType("stbir__support_callback *") STBIRSupportCallback value) { nhorizontal_filter_support(address(), value); return this; }
+    /** Sets the specified value to the {@code vertical_filter_kernel} field. */
+    public STBIR_RESIZE vertical_filter_kernel(@Nullable @NativeType("stbir__kernel_callback *") STBIRKernelCallback value) { nvertical_filter_kernel(address(), value); return this; }
+    /** Sets the specified value to the {@code vertical_filter_support} field. */
+    public STBIR_RESIZE vertical_filter_support(@Nullable @NativeType("stbir__support_callback *") STBIRSupportCallback value) { nvertical_filter_support(address(), value); return this; }
+    /** Sets the specified value to the {@code horizontal_filter_kernel_new} field. */
+    public STBIR_RESIZE horizontal_filter_kernel_new(@Nullable @NativeType("stbir__kernel_callback_new *") STBIRKernelCallbackNew value) { nhorizontal_filter_kernel_new(address(), value); return this; }
+    /** Sets the specified value to the {@code horizontal_filter_support_new} field. */
+    public STBIR_RESIZE horizontal_filter_support_new(@Nullable @NativeType("stbir__support_callback_new *") STBIRSupportCallbackNew value) { nhorizontal_filter_support_new(address(), value); return this; }
+    /** Sets the specified value to the {@code horizontal_filter_radius} field. */
+    public STBIR_RESIZE horizontal_filter_radius(@Nullable @NativeType("stbir__radius_callback_new *") STBIRRadiusCallbackNew value) { nhorizontal_filter_radius(address(), value); return this; }
+    /** Sets the specified value to the {@code vertical_filter_kernel_new} field. */
+    public STBIR_RESIZE vertical_filter_kernel_new(@Nullable @NativeType("stbir__kernel_callback_new *") STBIRKernelCallbackNew value) { nvertical_filter_kernel_new(address(), value); return this; }
+    /** Sets the specified value to the {@code vertical_filter_support_new} field. */
+    public STBIR_RESIZE vertical_filter_support_new(@Nullable @NativeType("stbir__support_callback_new *") STBIRSupportCallbackNew value) { nvertical_filter_support_new(address(), value); return this; }
+    /** Sets the specified value to the {@code vertical_filter_radius} field. */
+    public STBIR_RESIZE vertical_filter_radius(@Nullable @NativeType("stbir__radius_callback_new *") STBIRRadiusCallbackNew value) { nvertical_filter_radius(address(), value); return this; }
     /** Sets the specified value to the {@code samplers} field. */
     public STBIR_RESIZE samplers(@NativeType("stbir__info *") long value) { nsamplers(address(), value); return this; }
 
@@ -363,7 +467,13 @@ public class STBIR_RESIZE extends Struct<STBIR_RESIZE> implements NativeResource
         double input_t0,
         double input_s1,
         double input_t1,
-        @Nullable PointerBuffer input_cb,
+        int input_s_n0,
+        int input_s_n1,
+        int input_s_d,
+        int input_t_n0,
+        int input_t_n1,
+        int input_t_d,
+        @Nullable STBIRInputCallback input_cb,
         @Nullable ByteBuffer output_pixels,
         int output_w,
         int output_h,
@@ -371,9 +481,9 @@ public class STBIR_RESIZE extends Struct<STBIR_RESIZE> implements NativeResource
         int output_suby,
         int output_subw,
         int output_subh,
-        @Nullable PointerBuffer output_cb,
-        int input_stride_in_bytes,
-        int output_stride_in_bytes,
+        @Nullable STBIROutputCallback output_cb,
+        long input_stride_in_bytes,
+        long output_stride_in_bytes,
         int splits,
         boolean fast_alpha,
         boolean needs_rebuild,
@@ -386,10 +496,16 @@ public class STBIR_RESIZE extends Struct<STBIR_RESIZE> implements NativeResource
         int vertical_filter,
         int horizontal_edge,
         int vertical_edge,
-        @Nullable PointerBuffer horizontal_filter_kernel,
-        @Nullable PointerBuffer horizontal_filter_support,
-        @Nullable PointerBuffer vertical_filter_kernel,
-        @Nullable PointerBuffer vertical_filter_support,
+        @Nullable STBIRKernelCallback horizontal_filter_kernel,
+        @Nullable STBIRSupportCallback horizontal_filter_support,
+        @Nullable STBIRKernelCallback vertical_filter_kernel,
+        @Nullable STBIRSupportCallback vertical_filter_support,
+        @Nullable STBIRKernelCallbackNew horizontal_filter_kernel_new,
+        @Nullable STBIRSupportCallbackNew horizontal_filter_support_new,
+        @Nullable STBIRRadiusCallbackNew horizontal_filter_radius,
+        @Nullable STBIRKernelCallbackNew vertical_filter_kernel_new,
+        @Nullable STBIRSupportCallbackNew vertical_filter_support_new,
+        @Nullable STBIRRadiusCallbackNew vertical_filter_radius,
         long samplers
     ) {
         user_data(user_data);
@@ -400,6 +516,12 @@ public class STBIR_RESIZE extends Struct<STBIR_RESIZE> implements NativeResource
         input_t0(input_t0);
         input_s1(input_s1);
         input_t1(input_t1);
+        input_s_n0(input_s_n0);
+        input_s_n1(input_s_n1);
+        input_s_d(input_s_d);
+        input_t_n0(input_t_n0);
+        input_t_n1(input_t_n1);
+        input_t_d(input_t_d);
         input_cb(input_cb);
         output_pixels(output_pixels);
         output_w(output_w);
@@ -427,6 +549,12 @@ public class STBIR_RESIZE extends Struct<STBIR_RESIZE> implements NativeResource
         horizontal_filter_support(horizontal_filter_support);
         vertical_filter_kernel(vertical_filter_kernel);
         vertical_filter_support(vertical_filter_support);
+        horizontal_filter_kernel_new(horizontal_filter_kernel_new);
+        horizontal_filter_support_new(horizontal_filter_support_new);
+        horizontal_filter_radius(horizontal_filter_radius);
+        vertical_filter_kernel_new(vertical_filter_kernel_new);
+        vertical_filter_support_new(vertical_filter_support_new);
+        vertical_filter_radius(vertical_filter_radius);
         samplers(samplers);
         return this;
     }
@@ -570,8 +698,20 @@ public class STBIR_RESIZE extends Struct<STBIR_RESIZE> implements NativeResource
     public static double ninput_s1(long struct) { return memGetDouble(struct + STBIR_RESIZE.INPUT_S1); }
     /** Unsafe version of {@link #input_t1() input_t1}. */
     public static double ninput_t1(long struct) { return memGetDouble(struct + STBIR_RESIZE.INPUT_T1); }
-    /** Unsafe version of {@link #input_cb(int) input_cb}. */
-    public static @Nullable PointerBuffer ninput_cb(long struct, int capacity) { return memPointerBufferSafe(memGetAddress(struct + STBIR_RESIZE.INPUT_CB), capacity); }
+    /** Unsafe version of {@link #input_s_n0() input_s_n0}. */
+    public static int ninput_s_n0(long struct) { return memGetInt(struct + STBIR_RESIZE.INPUT_S_N0); }
+    /** Unsafe version of {@link #input_s_n1() input_s_n1}. */
+    public static int ninput_s_n1(long struct) { return memGetInt(struct + STBIR_RESIZE.INPUT_S_N1); }
+    /** Unsafe version of {@link #input_s_d() input_s_d}. */
+    public static int ninput_s_d(long struct) { return memGetInt(struct + STBIR_RESIZE.INPUT_S_D); }
+    /** Unsafe version of {@link #input_t_n0() input_t_n0}. */
+    public static int ninput_t_n0(long struct) { return memGetInt(struct + STBIR_RESIZE.INPUT_T_N0); }
+    /** Unsafe version of {@link #input_t_n1() input_t_n1}. */
+    public static int ninput_t_n1(long struct) { return memGetInt(struct + STBIR_RESIZE.INPUT_T_N1); }
+    /** Unsafe version of {@link #input_t_d() input_t_d}. */
+    public static int ninput_t_d(long struct) { return memGetInt(struct + STBIR_RESIZE.INPUT_T_D); }
+    /** Unsafe version of {@link #input_cb() input_cb}. */
+    public static @Nullable STBIRInputCallback ninput_cb(long struct) { return STBIRInputCallback.createSafe(memGetAddress(struct + STBIR_RESIZE.INPUT_CB)); }
     /** Unsafe version of {@link #output_pixels(int) output_pixels}. */
     public static @Nullable ByteBuffer noutput_pixels(long struct, int capacity) { return memByteBufferSafe(memGetAddress(struct + STBIR_RESIZE.OUTPUT_PIXELS), capacity); }
     /** Unsafe version of {@link #output_w() output_w}. */
@@ -586,12 +726,12 @@ public class STBIR_RESIZE extends Struct<STBIR_RESIZE> implements NativeResource
     public static int noutput_subw(long struct) { return memGetInt(struct + STBIR_RESIZE.OUTPUT_SUBW); }
     /** Unsafe version of {@link #output_subh() output_subh}. */
     public static int noutput_subh(long struct) { return memGetInt(struct + STBIR_RESIZE.OUTPUT_SUBH); }
-    /** Unsafe version of {@link #output_cb(int) output_cb}. */
-    public static @Nullable PointerBuffer noutput_cb(long struct, int capacity) { return memPointerBufferSafe(memGetAddress(struct + STBIR_RESIZE.OUTPUT_CB), capacity); }
+    /** Unsafe version of {@link #output_cb() output_cb}. */
+    public static @Nullable STBIROutputCallback noutput_cb(long struct) { return STBIROutputCallback.createSafe(memGetAddress(struct + STBIR_RESIZE.OUTPUT_CB)); }
     /** Unsafe version of {@link #input_stride_in_bytes() input_stride_in_bytes}. */
-    public static int ninput_stride_in_bytes(long struct) { return memGetInt(struct + STBIR_RESIZE.INPUT_STRIDE_IN_BYTES); }
+    public static long ninput_stride_in_bytes(long struct) { return memGetLong(struct + STBIR_RESIZE.INPUT_STRIDE_IN_BYTES); }
     /** Unsafe version of {@link #output_stride_in_bytes() output_stride_in_bytes}. */
-    public static int noutput_stride_in_bytes(long struct) { return memGetInt(struct + STBIR_RESIZE.OUTPUT_STRIDE_IN_BYTES); }
+    public static long noutput_stride_in_bytes(long struct) { return memGetLong(struct + STBIR_RESIZE.OUTPUT_STRIDE_IN_BYTES); }
     /** Unsafe version of {@link #splits() splits}. */
     public static int nsplits(long struct) { return memGetInt(struct + STBIR_RESIZE.SPLITS); }
     /** Unsafe version of {@link #fast_alpha() fast_alpha}. */
@@ -616,14 +756,26 @@ public class STBIR_RESIZE extends Struct<STBIR_RESIZE> implements NativeResource
     public static int nhorizontal_edge(long struct) { return memGetInt(struct + STBIR_RESIZE.HORIZONTAL_EDGE); }
     /** Unsafe version of {@link #vertical_edge() vertical_edge}. */
     public static int nvertical_edge(long struct) { return memGetInt(struct + STBIR_RESIZE.VERTICAL_EDGE); }
-    /** Unsafe version of {@link #horizontal_filter_kernel(int) horizontal_filter_kernel}. */
-    public static @Nullable PointerBuffer nhorizontal_filter_kernel(long struct, int capacity) { return memPointerBufferSafe(memGetAddress(struct + STBIR_RESIZE.HORIZONTAL_FILTER_KERNEL), capacity); }
-    /** Unsafe version of {@link #horizontal_filter_support(int) horizontal_filter_support}. */
-    public static @Nullable PointerBuffer nhorizontal_filter_support(long struct, int capacity) { return memPointerBufferSafe(memGetAddress(struct + STBIR_RESIZE.HORIZONTAL_FILTER_SUPPORT), capacity); }
-    /** Unsafe version of {@link #vertical_filter_kernel(int) vertical_filter_kernel}. */
-    public static @Nullable PointerBuffer nvertical_filter_kernel(long struct, int capacity) { return memPointerBufferSafe(memGetAddress(struct + STBIR_RESIZE.VERTICAL_FILTER_KERNEL), capacity); }
-    /** Unsafe version of {@link #vertical_filter_support(int) vertical_filter_support}. */
-    public static @Nullable PointerBuffer nvertical_filter_support(long struct, int capacity) { return memPointerBufferSafe(memGetAddress(struct + STBIR_RESIZE.VERTICAL_FILTER_SUPPORT), capacity); }
+    /** Unsafe version of {@link #horizontal_filter_kernel() horizontal_filter_kernel}. */
+    public static @Nullable STBIRKernelCallback nhorizontal_filter_kernel(long struct) { return STBIRKernelCallback.createSafe(memGetAddress(struct + STBIR_RESIZE.HORIZONTAL_FILTER_KERNEL)); }
+    /** Unsafe version of {@link #horizontal_filter_support() horizontal_filter_support}. */
+    public static @Nullable STBIRSupportCallback nhorizontal_filter_support(long struct) { return STBIRSupportCallback.createSafe(memGetAddress(struct + STBIR_RESIZE.HORIZONTAL_FILTER_SUPPORT)); }
+    /** Unsafe version of {@link #vertical_filter_kernel() vertical_filter_kernel}. */
+    public static @Nullable STBIRKernelCallback nvertical_filter_kernel(long struct) { return STBIRKernelCallback.createSafe(memGetAddress(struct + STBIR_RESIZE.VERTICAL_FILTER_KERNEL)); }
+    /** Unsafe version of {@link #vertical_filter_support() vertical_filter_support}. */
+    public static @Nullable STBIRSupportCallback nvertical_filter_support(long struct) { return STBIRSupportCallback.createSafe(memGetAddress(struct + STBIR_RESIZE.VERTICAL_FILTER_SUPPORT)); }
+    /** Unsafe version of {@link #horizontal_filter_kernel_new() horizontal_filter_kernel_new}. */
+    public static @Nullable STBIRKernelCallbackNew nhorizontal_filter_kernel_new(long struct) { return STBIRKernelCallbackNew.createSafe(memGetAddress(struct + STBIR_RESIZE.HORIZONTAL_FILTER_KERNEL_NEW)); }
+    /** Unsafe version of {@link #horizontal_filter_support_new() horizontal_filter_support_new}. */
+    public static @Nullable STBIRSupportCallbackNew nhorizontal_filter_support_new(long struct) { return STBIRSupportCallbackNew.createSafe(memGetAddress(struct + STBIR_RESIZE.HORIZONTAL_FILTER_SUPPORT_NEW)); }
+    /** Unsafe version of {@link #horizontal_filter_radius() horizontal_filter_radius}. */
+    public static @Nullable STBIRRadiusCallbackNew nhorizontal_filter_radius(long struct) { return STBIRRadiusCallbackNew.createSafe(memGetAddress(struct + STBIR_RESIZE.HORIZONTAL_FILTER_RADIUS)); }
+    /** Unsafe version of {@link #vertical_filter_kernel_new() vertical_filter_kernel_new}. */
+    public static @Nullable STBIRKernelCallbackNew nvertical_filter_kernel_new(long struct) { return STBIRKernelCallbackNew.createSafe(memGetAddress(struct + STBIR_RESIZE.VERTICAL_FILTER_KERNEL_NEW)); }
+    /** Unsafe version of {@link #vertical_filter_support_new() vertical_filter_support_new}. */
+    public static @Nullable STBIRSupportCallbackNew nvertical_filter_support_new(long struct) { return STBIRSupportCallbackNew.createSafe(memGetAddress(struct + STBIR_RESIZE.VERTICAL_FILTER_SUPPORT_NEW)); }
+    /** Unsafe version of {@link #vertical_filter_radius() vertical_filter_radius}. */
+    public static @Nullable STBIRRadiusCallbackNew nvertical_filter_radius(long struct) { return STBIRRadiusCallbackNew.createSafe(memGetAddress(struct + STBIR_RESIZE.VERTICAL_FILTER_RADIUS)); }
     /** Unsafe version of {@link #samplers() samplers}. */
     public static long nsamplers(long struct) { return memGetAddress(struct + STBIR_RESIZE.SAMPLERS); }
 
@@ -643,8 +795,20 @@ public class STBIR_RESIZE extends Struct<STBIR_RESIZE> implements NativeResource
     public static void ninput_s1(long struct, double value) { memPutDouble(struct + STBIR_RESIZE.INPUT_S1, value); }
     /** Unsafe version of {@link #input_t1(double) input_t1}. */
     public static void ninput_t1(long struct, double value) { memPutDouble(struct + STBIR_RESIZE.INPUT_T1, value); }
-    /** Unsafe version of {@link #input_cb(PointerBuffer) input_cb}. */
-    public static void ninput_cb(long struct, @Nullable PointerBuffer value) { memPutAddress(struct + STBIR_RESIZE.INPUT_CB, memAddressSafe(value)); }
+    /** Unsafe version of {@link #input_s_n0(int) input_s_n0}. */
+    public static void ninput_s_n0(long struct, int value) { memPutInt(struct + STBIR_RESIZE.INPUT_S_N0, value); }
+    /** Unsafe version of {@link #input_s_n1(int) input_s_n1}. */
+    public static void ninput_s_n1(long struct, int value) { memPutInt(struct + STBIR_RESIZE.INPUT_S_N1, value); }
+    /** Unsafe version of {@link #input_s_d(int) input_s_d}. */
+    public static void ninput_s_d(long struct, int value) { memPutInt(struct + STBIR_RESIZE.INPUT_S_D, value); }
+    /** Unsafe version of {@link #input_t_n0(int) input_t_n0}. */
+    public static void ninput_t_n0(long struct, int value) { memPutInt(struct + STBIR_RESIZE.INPUT_T_N0, value); }
+    /** Unsafe version of {@link #input_t_n1(int) input_t_n1}. */
+    public static void ninput_t_n1(long struct, int value) { memPutInt(struct + STBIR_RESIZE.INPUT_T_N1, value); }
+    /** Unsafe version of {@link #input_t_d(int) input_t_d}. */
+    public static void ninput_t_d(long struct, int value) { memPutInt(struct + STBIR_RESIZE.INPUT_T_D, value); }
+    /** Unsafe version of {@link #input_cb(STBIRInputCallback) input_cb}. */
+    public static void ninput_cb(long struct, @Nullable STBIRInputCallback value) { memPutAddress(struct + STBIR_RESIZE.INPUT_CB, memAddressSafe(value)); }
     /** Unsafe version of {@link #output_pixels(ByteBuffer) output_pixels}. */
     public static void noutput_pixels(long struct, @Nullable ByteBuffer value) { memPutAddress(struct + STBIR_RESIZE.OUTPUT_PIXELS, memAddressSafe(value)); }
     /** Unsafe version of {@link #output_w(int) output_w}. */
@@ -659,12 +823,12 @@ public class STBIR_RESIZE extends Struct<STBIR_RESIZE> implements NativeResource
     public static void noutput_subw(long struct, int value) { memPutInt(struct + STBIR_RESIZE.OUTPUT_SUBW, value); }
     /** Unsafe version of {@link #output_subh(int) output_subh}. */
     public static void noutput_subh(long struct, int value) { memPutInt(struct + STBIR_RESIZE.OUTPUT_SUBH, value); }
-    /** Unsafe version of {@link #output_cb(PointerBuffer) output_cb}. */
-    public static void noutput_cb(long struct, @Nullable PointerBuffer value) { memPutAddress(struct + STBIR_RESIZE.OUTPUT_CB, memAddressSafe(value)); }
-    /** Unsafe version of {@link #input_stride_in_bytes(int) input_stride_in_bytes}. */
-    public static void ninput_stride_in_bytes(long struct, int value) { memPutInt(struct + STBIR_RESIZE.INPUT_STRIDE_IN_BYTES, value); }
-    /** Unsafe version of {@link #output_stride_in_bytes(int) output_stride_in_bytes}. */
-    public static void noutput_stride_in_bytes(long struct, int value) { memPutInt(struct + STBIR_RESIZE.OUTPUT_STRIDE_IN_BYTES, value); }
+    /** Unsafe version of {@link #output_cb(STBIROutputCallback) output_cb}. */
+    public static void noutput_cb(long struct, @Nullable STBIROutputCallback value) { memPutAddress(struct + STBIR_RESIZE.OUTPUT_CB, memAddressSafe(value)); }
+    /** Unsafe version of {@link #input_stride_in_bytes(long) input_stride_in_bytes}. */
+    public static void ninput_stride_in_bytes(long struct, long value) { memPutLong(struct + STBIR_RESIZE.INPUT_STRIDE_IN_BYTES, value); }
+    /** Unsafe version of {@link #output_stride_in_bytes(long) output_stride_in_bytes}. */
+    public static void noutput_stride_in_bytes(long struct, long value) { memPutLong(struct + STBIR_RESIZE.OUTPUT_STRIDE_IN_BYTES, value); }
     /** Unsafe version of {@link #splits(int) splits}. */
     public static void nsplits(long struct, int value) { memPutInt(struct + STBIR_RESIZE.SPLITS, value); }
     /** Unsafe version of {@link #fast_alpha(boolean) fast_alpha}. */
@@ -689,16 +853,28 @@ public class STBIR_RESIZE extends Struct<STBIR_RESIZE> implements NativeResource
     public static void nhorizontal_edge(long struct, int value) { memPutInt(struct + STBIR_RESIZE.HORIZONTAL_EDGE, value); }
     /** Unsafe version of {@link #vertical_edge(int) vertical_edge}. */
     public static void nvertical_edge(long struct, int value) { memPutInt(struct + STBIR_RESIZE.VERTICAL_EDGE, value); }
-    /** Unsafe version of {@link #horizontal_filter_kernel(PointerBuffer) horizontal_filter_kernel}. */
-    public static void nhorizontal_filter_kernel(long struct, @Nullable PointerBuffer value) { memPutAddress(struct + STBIR_RESIZE.HORIZONTAL_FILTER_KERNEL, memAddressSafe(value)); }
-    /** Unsafe version of {@link #horizontal_filter_support(PointerBuffer) horizontal_filter_support}. */
-    public static void nhorizontal_filter_support(long struct, @Nullable PointerBuffer value) { memPutAddress(struct + STBIR_RESIZE.HORIZONTAL_FILTER_SUPPORT, memAddressSafe(value)); }
-    /** Unsafe version of {@link #vertical_filter_kernel(PointerBuffer) vertical_filter_kernel}. */
-    public static void nvertical_filter_kernel(long struct, @Nullable PointerBuffer value) { memPutAddress(struct + STBIR_RESIZE.VERTICAL_FILTER_KERNEL, memAddressSafe(value)); }
-    /** Unsafe version of {@link #vertical_filter_support(PointerBuffer) vertical_filter_support}. */
-    public static void nvertical_filter_support(long struct, @Nullable PointerBuffer value) { memPutAddress(struct + STBIR_RESIZE.VERTICAL_FILTER_SUPPORT, memAddressSafe(value)); }
+    /** Unsafe version of {@link #horizontal_filter_kernel(STBIRKernelCallback) horizontal_filter_kernel}. */
+    public static void nhorizontal_filter_kernel(long struct, @Nullable STBIRKernelCallback value) { memPutAddress(struct + STBIR_RESIZE.HORIZONTAL_FILTER_KERNEL, memAddressSafe(value)); }
+    /** Unsafe version of {@link #horizontal_filter_support(STBIRSupportCallback) horizontal_filter_support}. */
+    public static void nhorizontal_filter_support(long struct, @Nullable STBIRSupportCallback value) { memPutAddress(struct + STBIR_RESIZE.HORIZONTAL_FILTER_SUPPORT, memAddressSafe(value)); }
+    /** Unsafe version of {@link #vertical_filter_kernel(STBIRKernelCallback) vertical_filter_kernel}. */
+    public static void nvertical_filter_kernel(long struct, @Nullable STBIRKernelCallback value) { memPutAddress(struct + STBIR_RESIZE.VERTICAL_FILTER_KERNEL, memAddressSafe(value)); }
+    /** Unsafe version of {@link #vertical_filter_support(STBIRSupportCallback) vertical_filter_support}. */
+    public static void nvertical_filter_support(long struct, @Nullable STBIRSupportCallback value) { memPutAddress(struct + STBIR_RESIZE.VERTICAL_FILTER_SUPPORT, memAddressSafe(value)); }
+    /** Unsafe version of {@link #horizontal_filter_kernel_new(STBIRKernelCallbackNew) horizontal_filter_kernel_new}. */
+    public static void nhorizontal_filter_kernel_new(long struct, @Nullable STBIRKernelCallbackNew value) { memPutAddress(struct + STBIR_RESIZE.HORIZONTAL_FILTER_KERNEL_NEW, memAddressSafe(value)); }
+    /** Unsafe version of {@link #horizontal_filter_support_new(STBIRSupportCallbackNew) horizontal_filter_support_new}. */
+    public static void nhorizontal_filter_support_new(long struct, @Nullable STBIRSupportCallbackNew value) { memPutAddress(struct + STBIR_RESIZE.HORIZONTAL_FILTER_SUPPORT_NEW, memAddressSafe(value)); }
+    /** Unsafe version of {@link #horizontal_filter_radius(STBIRRadiusCallbackNew) horizontal_filter_radius}. */
+    public static void nhorizontal_filter_radius(long struct, @Nullable STBIRRadiusCallbackNew value) { memPutAddress(struct + STBIR_RESIZE.HORIZONTAL_FILTER_RADIUS, memAddressSafe(value)); }
+    /** Unsafe version of {@link #vertical_filter_kernel_new(STBIRKernelCallbackNew) vertical_filter_kernel_new}. */
+    public static void nvertical_filter_kernel_new(long struct, @Nullable STBIRKernelCallbackNew value) { memPutAddress(struct + STBIR_RESIZE.VERTICAL_FILTER_KERNEL_NEW, memAddressSafe(value)); }
+    /** Unsafe version of {@link #vertical_filter_support_new(STBIRSupportCallbackNew) vertical_filter_support_new}. */
+    public static void nvertical_filter_support_new(long struct, @Nullable STBIRSupportCallbackNew value) { memPutAddress(struct + STBIR_RESIZE.VERTICAL_FILTER_SUPPORT_NEW, memAddressSafe(value)); }
+    /** Unsafe version of {@link #vertical_filter_radius(STBIRRadiusCallbackNew) vertical_filter_radius}. */
+    public static void nvertical_filter_radius(long struct, @Nullable STBIRRadiusCallbackNew value) { memPutAddress(struct + STBIR_RESIZE.VERTICAL_FILTER_RADIUS, memAddressSafe(value)); }
     /** Unsafe version of {@link #samplers(long) samplers}. */
-    public static void nsamplers(long struct, long value) { memPutAddress(struct + STBIR_RESIZE.SAMPLERS, check(value)); }
+    public static void nsamplers(long struct, long value) { memPutAddress(struct + STBIR_RESIZE.SAMPLERS, value); }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -707,7 +883,6 @@ public class STBIR_RESIZE extends Struct<STBIR_RESIZE> implements NativeResource
      */
     public static void validate(long struct) {
         check(memGetAddress(struct + STBIR_RESIZE.INPUT_PIXELS));
-        check(memGetAddress(struct + STBIR_RESIZE.SAMPLERS));
     }
 
     // -----------------------------------
@@ -762,15 +937,27 @@ public class STBIR_RESIZE extends Struct<STBIR_RESIZE> implements NativeResource
         /** @return the value of the {@code input_h} field. */
         public int input_h() { return STBIR_RESIZE.ninput_h(address()); }
         /** @return the value of the {@code input_s0} field. */
-        public double input_s0() { return STBIR_RESIZE.ninput_s0(address()); }
+        public @NativeType("stbir_real") double input_s0() { return STBIR_RESIZE.ninput_s0(address()); }
         /** @return the value of the {@code input_t0} field. */
-        public double input_t0() { return STBIR_RESIZE.ninput_t0(address()); }
+        public @NativeType("stbir_real") double input_t0() { return STBIR_RESIZE.ninput_t0(address()); }
         /** @return the value of the {@code input_s1} field. */
-        public double input_s1() { return STBIR_RESIZE.ninput_s1(address()); }
+        public @NativeType("stbir_real") double input_s1() { return STBIR_RESIZE.ninput_s1(address()); }
         /** @return the value of the {@code input_t1} field. */
-        public double input_t1() { return STBIR_RESIZE.ninput_t1(address()); }
-        /** @return a {@link PointerBuffer} view of the data pointed to by the {@code input_cb} field. */
-        public @Nullable @NativeType("stbir_input_callback **") PointerBuffer input_cb(int capacity) { return STBIR_RESIZE.ninput_cb(address(), capacity); }
+        public @NativeType("stbir_real") double input_t1() { return STBIR_RESIZE.ninput_t1(address()); }
+        /** @return the value of the {@code input_s_n0} field. */
+        public int input_s_n0() { return STBIR_RESIZE.ninput_s_n0(address()); }
+        /** @return the value of the {@code input_s_n1} field. */
+        public int input_s_n1() { return STBIR_RESIZE.ninput_s_n1(address()); }
+        /** @return the value of the {@code input_s_d} field. */
+        public int input_s_d() { return STBIR_RESIZE.ninput_s_d(address()); }
+        /** @return the value of the {@code input_t_n0} field. */
+        public int input_t_n0() { return STBIR_RESIZE.ninput_t_n0(address()); }
+        /** @return the value of the {@code input_t_n1} field. */
+        public int input_t_n1() { return STBIR_RESIZE.ninput_t_n1(address()); }
+        /** @return the value of the {@code input_t_d} field. */
+        public int input_t_d() { return STBIR_RESIZE.ninput_t_d(address()); }
+        /** @return the value of the {@code input_cb} field. */
+        public @Nullable @NativeType("stbir_input_callback *") STBIRInputCallback input_cb() { return STBIR_RESIZE.ninput_cb(address()); }
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code output_pixels} field. */
         public @Nullable @NativeType("void *") ByteBuffer output_pixels(int capacity) { return STBIR_RESIZE.noutput_pixels(address(), capacity); }
         /** @return the value of the {@code output_w} field. */
@@ -785,12 +972,12 @@ public class STBIR_RESIZE extends Struct<STBIR_RESIZE> implements NativeResource
         public int output_subw() { return STBIR_RESIZE.noutput_subw(address()); }
         /** @return the value of the {@code output_subh} field. */
         public int output_subh() { return STBIR_RESIZE.noutput_subh(address()); }
-        /** @return a {@link PointerBuffer} view of the data pointed to by the {@code output_cb} field. */
-        public @Nullable @NativeType("stbir_output_callback **") PointerBuffer output_cb(int capacity) { return STBIR_RESIZE.noutput_cb(address(), capacity); }
+        /** @return the value of the {@code output_cb} field. */
+        public @Nullable @NativeType("stbir_output_callback *") STBIROutputCallback output_cb() { return STBIR_RESIZE.noutput_cb(address()); }
         /** @return the value of the {@code input_stride_in_bytes} field. */
-        public int input_stride_in_bytes() { return STBIR_RESIZE.ninput_stride_in_bytes(address()); }
+        public @NativeType("stbir_int64") long input_stride_in_bytes() { return STBIR_RESIZE.ninput_stride_in_bytes(address()); }
         /** @return the value of the {@code output_stride_in_bytes} field. */
-        public int output_stride_in_bytes() { return STBIR_RESIZE.noutput_stride_in_bytes(address()); }
+        public @NativeType("stbir_int64") long output_stride_in_bytes() { return STBIR_RESIZE.noutput_stride_in_bytes(address()); }
         /** @return the value of the {@code splits} field. */
         public int splits() { return STBIR_RESIZE.nsplits(address()); }
         /** @return the value of the {@code fast_alpha} field. */
@@ -815,14 +1002,26 @@ public class STBIR_RESIZE extends Struct<STBIR_RESIZE> implements NativeResource
         public @NativeType("stbir_edge") int horizontal_edge() { return STBIR_RESIZE.nhorizontal_edge(address()); }
         /** @return the value of the {@code vertical_edge} field. */
         public @NativeType("stbir_edge") int vertical_edge() { return STBIR_RESIZE.nvertical_edge(address()); }
-        /** @return a {@link PointerBuffer} view of the data pointed to by the {@code horizontal_filter_kernel} field. */
-        public @Nullable @NativeType("stbir__kernel_callback **") PointerBuffer horizontal_filter_kernel(int capacity) { return STBIR_RESIZE.nhorizontal_filter_kernel(address(), capacity); }
-        /** @return a {@link PointerBuffer} view of the data pointed to by the {@code horizontal_filter_support} field. */
-        public @Nullable @NativeType("stbir__support_callback **") PointerBuffer horizontal_filter_support(int capacity) { return STBIR_RESIZE.nhorizontal_filter_support(address(), capacity); }
-        /** @return a {@link PointerBuffer} view of the data pointed to by the {@code vertical_filter_kernel} field. */
-        public @Nullable @NativeType("stbir__kernel_callback **") PointerBuffer vertical_filter_kernel(int capacity) { return STBIR_RESIZE.nvertical_filter_kernel(address(), capacity); }
-        /** @return a {@link PointerBuffer} view of the data pointed to by the {@code vertical_filter_support} field. */
-        public @Nullable @NativeType("stbir__support_callback **") PointerBuffer vertical_filter_support(int capacity) { return STBIR_RESIZE.nvertical_filter_support(address(), capacity); }
+        /** @return the value of the {@code horizontal_filter_kernel} field. */
+        public @Nullable @NativeType("stbir__kernel_callback *") STBIRKernelCallback horizontal_filter_kernel() { return STBIR_RESIZE.nhorizontal_filter_kernel(address()); }
+        /** @return the value of the {@code horizontal_filter_support} field. */
+        public @Nullable @NativeType("stbir__support_callback *") STBIRSupportCallback horizontal_filter_support() { return STBIR_RESIZE.nhorizontal_filter_support(address()); }
+        /** @return the value of the {@code vertical_filter_kernel} field. */
+        public @Nullable @NativeType("stbir__kernel_callback *") STBIRKernelCallback vertical_filter_kernel() { return STBIR_RESIZE.nvertical_filter_kernel(address()); }
+        /** @return the value of the {@code vertical_filter_support} field. */
+        public @Nullable @NativeType("stbir__support_callback *") STBIRSupportCallback vertical_filter_support() { return STBIR_RESIZE.nvertical_filter_support(address()); }
+        /** @return the value of the {@code horizontal_filter_kernel_new} field. */
+        public @Nullable @NativeType("stbir__kernel_callback_new *") STBIRKernelCallbackNew horizontal_filter_kernel_new() { return STBIR_RESIZE.nhorizontal_filter_kernel_new(address()); }
+        /** @return the value of the {@code horizontal_filter_support_new} field. */
+        public @Nullable @NativeType("stbir__support_callback_new *") STBIRSupportCallbackNew horizontal_filter_support_new() { return STBIR_RESIZE.nhorizontal_filter_support_new(address()); }
+        /** @return the value of the {@code horizontal_filter_radius} field. */
+        public @Nullable @NativeType("stbir__radius_callback_new *") STBIRRadiusCallbackNew horizontal_filter_radius() { return STBIR_RESIZE.nhorizontal_filter_radius(address()); }
+        /** @return the value of the {@code vertical_filter_kernel_new} field. */
+        public @Nullable @NativeType("stbir__kernel_callback_new *") STBIRKernelCallbackNew vertical_filter_kernel_new() { return STBIR_RESIZE.nvertical_filter_kernel_new(address()); }
+        /** @return the value of the {@code vertical_filter_support_new} field. */
+        public @Nullable @NativeType("stbir__support_callback_new *") STBIRSupportCallbackNew vertical_filter_support_new() { return STBIR_RESIZE.nvertical_filter_support_new(address()); }
+        /** @return the value of the {@code vertical_filter_radius} field. */
+        public @Nullable @NativeType("stbir__radius_callback_new *") STBIRRadiusCallbackNew vertical_filter_radius() { return STBIR_RESIZE.nvertical_filter_radius(address()); }
         /** @return the value of the {@code samplers} field. */
         public @NativeType("stbir__info *") long samplers() { return STBIR_RESIZE.nsamplers(address()); }
 
@@ -835,15 +1034,27 @@ public class STBIR_RESIZE extends Struct<STBIR_RESIZE> implements NativeResource
         /** Sets the specified value to the {@code input_h} field. */
         public STBIR_RESIZE.Buffer input_h(int value) { STBIR_RESIZE.ninput_h(address(), value); return this; }
         /** Sets the specified value to the {@code input_s0} field. */
-        public STBIR_RESIZE.Buffer input_s0(double value) { STBIR_RESIZE.ninput_s0(address(), value); return this; }
+        public STBIR_RESIZE.Buffer input_s0(@NativeType("stbir_real") double value) { STBIR_RESIZE.ninput_s0(address(), value); return this; }
         /** Sets the specified value to the {@code input_t0} field. */
-        public STBIR_RESIZE.Buffer input_t0(double value) { STBIR_RESIZE.ninput_t0(address(), value); return this; }
+        public STBIR_RESIZE.Buffer input_t0(@NativeType("stbir_real") double value) { STBIR_RESIZE.ninput_t0(address(), value); return this; }
         /** Sets the specified value to the {@code input_s1} field. */
-        public STBIR_RESIZE.Buffer input_s1(double value) { STBIR_RESIZE.ninput_s1(address(), value); return this; }
+        public STBIR_RESIZE.Buffer input_s1(@NativeType("stbir_real") double value) { STBIR_RESIZE.ninput_s1(address(), value); return this; }
         /** Sets the specified value to the {@code input_t1} field. */
-        public STBIR_RESIZE.Buffer input_t1(double value) { STBIR_RESIZE.ninput_t1(address(), value); return this; }
-        /** Sets the address of the specified {@link PointerBuffer} to the {@code input_cb} field. */
-        public STBIR_RESIZE.Buffer input_cb(@Nullable @NativeType("stbir_input_callback **") PointerBuffer value) { STBIR_RESIZE.ninput_cb(address(), value); return this; }
+        public STBIR_RESIZE.Buffer input_t1(@NativeType("stbir_real") double value) { STBIR_RESIZE.ninput_t1(address(), value); return this; }
+        /** Sets the specified value to the {@code input_s_n0} field. */
+        public STBIR_RESIZE.Buffer input_s_n0(int value) { STBIR_RESIZE.ninput_s_n0(address(), value); return this; }
+        /** Sets the specified value to the {@code input_s_n1} field. */
+        public STBIR_RESIZE.Buffer input_s_n1(int value) { STBIR_RESIZE.ninput_s_n1(address(), value); return this; }
+        /** Sets the specified value to the {@code input_s_d} field. */
+        public STBIR_RESIZE.Buffer input_s_d(int value) { STBIR_RESIZE.ninput_s_d(address(), value); return this; }
+        /** Sets the specified value to the {@code input_t_n0} field. */
+        public STBIR_RESIZE.Buffer input_t_n0(int value) { STBIR_RESIZE.ninput_t_n0(address(), value); return this; }
+        /** Sets the specified value to the {@code input_t_n1} field. */
+        public STBIR_RESIZE.Buffer input_t_n1(int value) { STBIR_RESIZE.ninput_t_n1(address(), value); return this; }
+        /** Sets the specified value to the {@code input_t_d} field. */
+        public STBIR_RESIZE.Buffer input_t_d(int value) { STBIR_RESIZE.ninput_t_d(address(), value); return this; }
+        /** Sets the specified value to the {@code input_cb} field. */
+        public STBIR_RESIZE.Buffer input_cb(@Nullable @NativeType("stbir_input_callback *") STBIRInputCallback value) { STBIR_RESIZE.ninput_cb(address(), value); return this; }
         /** Sets the address of the specified {@link ByteBuffer} to the {@code output_pixels} field. */
         public STBIR_RESIZE.Buffer output_pixels(@Nullable @NativeType("void *") ByteBuffer value) { STBIR_RESIZE.noutput_pixels(address(), value); return this; }
         /** Sets the specified value to the {@code output_w} field. */
@@ -858,12 +1069,12 @@ public class STBIR_RESIZE extends Struct<STBIR_RESIZE> implements NativeResource
         public STBIR_RESIZE.Buffer output_subw(int value) { STBIR_RESIZE.noutput_subw(address(), value); return this; }
         /** Sets the specified value to the {@code output_subh} field. */
         public STBIR_RESIZE.Buffer output_subh(int value) { STBIR_RESIZE.noutput_subh(address(), value); return this; }
-        /** Sets the address of the specified {@link PointerBuffer} to the {@code output_cb} field. */
-        public STBIR_RESIZE.Buffer output_cb(@Nullable @NativeType("stbir_output_callback **") PointerBuffer value) { STBIR_RESIZE.noutput_cb(address(), value); return this; }
+        /** Sets the specified value to the {@code output_cb} field. */
+        public STBIR_RESIZE.Buffer output_cb(@Nullable @NativeType("stbir_output_callback *") STBIROutputCallback value) { STBIR_RESIZE.noutput_cb(address(), value); return this; }
         /** Sets the specified value to the {@code input_stride_in_bytes} field. */
-        public STBIR_RESIZE.Buffer input_stride_in_bytes(int value) { STBIR_RESIZE.ninput_stride_in_bytes(address(), value); return this; }
+        public STBIR_RESIZE.Buffer input_stride_in_bytes(@NativeType("stbir_int64") long value) { STBIR_RESIZE.ninput_stride_in_bytes(address(), value); return this; }
         /** Sets the specified value to the {@code output_stride_in_bytes} field. */
-        public STBIR_RESIZE.Buffer output_stride_in_bytes(int value) { STBIR_RESIZE.noutput_stride_in_bytes(address(), value); return this; }
+        public STBIR_RESIZE.Buffer output_stride_in_bytes(@NativeType("stbir_int64") long value) { STBIR_RESIZE.noutput_stride_in_bytes(address(), value); return this; }
         /** Sets the specified value to the {@code splits} field. */
         public STBIR_RESIZE.Buffer splits(int value) { STBIR_RESIZE.nsplits(address(), value); return this; }
         /** Sets the specified value to the {@code fast_alpha} field. */
@@ -888,14 +1099,26 @@ public class STBIR_RESIZE extends Struct<STBIR_RESIZE> implements NativeResource
         public STBIR_RESIZE.Buffer horizontal_edge(@NativeType("stbir_edge") int value) { STBIR_RESIZE.nhorizontal_edge(address(), value); return this; }
         /** Sets the specified value to the {@code vertical_edge} field. */
         public STBIR_RESIZE.Buffer vertical_edge(@NativeType("stbir_edge") int value) { STBIR_RESIZE.nvertical_edge(address(), value); return this; }
-        /** Sets the address of the specified {@link PointerBuffer} to the {@code horizontal_filter_kernel} field. */
-        public STBIR_RESIZE.Buffer horizontal_filter_kernel(@Nullable @NativeType("stbir__kernel_callback **") PointerBuffer value) { STBIR_RESIZE.nhorizontal_filter_kernel(address(), value); return this; }
-        /** Sets the address of the specified {@link PointerBuffer} to the {@code horizontal_filter_support} field. */
-        public STBIR_RESIZE.Buffer horizontal_filter_support(@Nullable @NativeType("stbir__support_callback **") PointerBuffer value) { STBIR_RESIZE.nhorizontal_filter_support(address(), value); return this; }
-        /** Sets the address of the specified {@link PointerBuffer} to the {@code vertical_filter_kernel} field. */
-        public STBIR_RESIZE.Buffer vertical_filter_kernel(@Nullable @NativeType("stbir__kernel_callback **") PointerBuffer value) { STBIR_RESIZE.nvertical_filter_kernel(address(), value); return this; }
-        /** Sets the address of the specified {@link PointerBuffer} to the {@code vertical_filter_support} field. */
-        public STBIR_RESIZE.Buffer vertical_filter_support(@Nullable @NativeType("stbir__support_callback **") PointerBuffer value) { STBIR_RESIZE.nvertical_filter_support(address(), value); return this; }
+        /** Sets the specified value to the {@code horizontal_filter_kernel} field. */
+        public STBIR_RESIZE.Buffer horizontal_filter_kernel(@Nullable @NativeType("stbir__kernel_callback *") STBIRKernelCallback value) { STBIR_RESIZE.nhorizontal_filter_kernel(address(), value); return this; }
+        /** Sets the specified value to the {@code horizontal_filter_support} field. */
+        public STBIR_RESIZE.Buffer horizontal_filter_support(@Nullable @NativeType("stbir__support_callback *") STBIRSupportCallback value) { STBIR_RESIZE.nhorizontal_filter_support(address(), value); return this; }
+        /** Sets the specified value to the {@code vertical_filter_kernel} field. */
+        public STBIR_RESIZE.Buffer vertical_filter_kernel(@Nullable @NativeType("stbir__kernel_callback *") STBIRKernelCallback value) { STBIR_RESIZE.nvertical_filter_kernel(address(), value); return this; }
+        /** Sets the specified value to the {@code vertical_filter_support} field. */
+        public STBIR_RESIZE.Buffer vertical_filter_support(@Nullable @NativeType("stbir__support_callback *") STBIRSupportCallback value) { STBIR_RESIZE.nvertical_filter_support(address(), value); return this; }
+        /** Sets the specified value to the {@code horizontal_filter_kernel_new} field. */
+        public STBIR_RESIZE.Buffer horizontal_filter_kernel_new(@Nullable @NativeType("stbir__kernel_callback_new *") STBIRKernelCallbackNew value) { STBIR_RESIZE.nhorizontal_filter_kernel_new(address(), value); return this; }
+        /** Sets the specified value to the {@code horizontal_filter_support_new} field. */
+        public STBIR_RESIZE.Buffer horizontal_filter_support_new(@Nullable @NativeType("stbir__support_callback_new *") STBIRSupportCallbackNew value) { STBIR_RESIZE.nhorizontal_filter_support_new(address(), value); return this; }
+        /** Sets the specified value to the {@code horizontal_filter_radius} field. */
+        public STBIR_RESIZE.Buffer horizontal_filter_radius(@Nullable @NativeType("stbir__radius_callback_new *") STBIRRadiusCallbackNew value) { STBIR_RESIZE.nhorizontal_filter_radius(address(), value); return this; }
+        /** Sets the specified value to the {@code vertical_filter_kernel_new} field. */
+        public STBIR_RESIZE.Buffer vertical_filter_kernel_new(@Nullable @NativeType("stbir__kernel_callback_new *") STBIRKernelCallbackNew value) { STBIR_RESIZE.nvertical_filter_kernel_new(address(), value); return this; }
+        /** Sets the specified value to the {@code vertical_filter_support_new} field. */
+        public STBIR_RESIZE.Buffer vertical_filter_support_new(@Nullable @NativeType("stbir__support_callback_new *") STBIRSupportCallbackNew value) { STBIR_RESIZE.nvertical_filter_support_new(address(), value); return this; }
+        /** Sets the specified value to the {@code vertical_filter_radius} field. */
+        public STBIR_RESIZE.Buffer vertical_filter_radius(@Nullable @NativeType("stbir__radius_callback_new *") STBIRRadiusCallbackNew value) { STBIR_RESIZE.nvertical_filter_radius(address(), value); return this; }
         /** Sets the specified value to the {@code samplers} field. */
         public STBIR_RESIZE.Buffer samplers(@NativeType("stbir__info *") long value) { STBIR_RESIZE.nsamplers(address(), value); return this; }
 
