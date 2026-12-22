@@ -79,7 +79,7 @@ public class CheckNative extends Task {
                     String cpu = arch.equals("x64") ? "x86_64" : "arm64";
                     for (var path : libraries) {
                         output("lipo", path.toString(), "-verify_arch", cpu);
-                        checkMacOS(path, output("otool", "-arch", cpu, "-l", path.toString()));
+                        checkMacOS(path, arch, output("otool", "-arch", cpu, "-l", path.toString()));
                     }
                 }
                 default -> {
@@ -189,7 +189,7 @@ public class CheckNative extends Task {
         }
     }
 
-    static void checkMacOS(Path path, String commands) {
+    static void checkMacOS(Path path, String arch, String commands) {
         var versions = new ArrayList<String>();
         String field = null;
         for (var line : commands.lines().toList()) {
@@ -210,8 +210,11 @@ public class CheckNative extends Task {
         if (versions.size() != 1) {
             throw new BuildException(path + ": expected one deployment target, got " + versions);
         }
-        if (newer(versions.getFirst(), 12, 0, 0)) {
-            throw new BuildException(path + ": requires macOS " + versions.getFirst() + ", expected 12.0 or earlier");
+
+        // LWJGL selects KosmicKrisp only on macOS 26 or later. Older systems use MoltenVK.
+        int baseline = arch.equals("arm64") && path.getFileName().toString().equals("libvulkan_kosmickrisp.dylib") ? 26 : 12;
+        if (newer(versions.getFirst(), baseline, 0, 0)) {
+            throw new BuildException(path + ": requires macOS " + versions.getFirst() + ", expected " + baseline + ".0 or earlier");
         }
     }
 

@@ -74,11 +74,18 @@ public final class CheckNativeTest {
     private static void testMacOS() throws IOException {
         var legacy = "cmd LC_VERSION_MIN_MACOSX\n version 10.15\n sdk 14.0\n";
         var modern = "cmd LC_BUILD_VERSION\n minos 12.0\n sdk 15.0\ncmd LC_ID_DYLIB\n version 42\n";
-        checkMacOS(LIBRARY, legacy);
-        checkMacOS(LIBRARY, modern);
-        reject("expected one", () -> checkMacOS(LIBRARY, legacy + modern));
-        reject("expected one", () -> checkMacOS(LIBRARY, "cmd LC_ID_DYLIB\n version 12.0"));
-        reject("requires macOS", () -> checkMacOS(LIBRARY, modern.replace("12.0", "12.0.1")));
+        checkMacOS(LIBRARY, "x64", legacy);
+        checkMacOS(LIBRARY, "arm64", modern);
+        reject("expected one", () -> checkMacOS(LIBRARY, "arm64", legacy + modern));
+        reject("expected one", () -> checkMacOS(LIBRARY, "arm64", "cmd LC_ID_DYLIB\n version 12.0"));
+        reject("requires macOS", () -> checkMacOS(LIBRARY, "arm64", modern.replace("12.0", "12.0.1")));
+
+        var kosmicKrisp = Path.of("org/lwjgl/vulkan/libvulkan_kosmickrisp.dylib");
+        var macos26 = "cmd LC_BUILD_VERSION\n minos 26.0\n sdk 27.3\n";
+        checkMacOS(kosmicKrisp, "arm64", macos26);
+        reject("expected 26.0", () -> checkMacOS(kosmicKrisp, "arm64", macos26.replace("26.0", "26.0.1")));
+        reject("expected 12.0", () -> checkMacOS(kosmicKrisp, "x64", macos26));
+        reject("expected 12.0", () -> checkMacOS(Path.of("libMoltenVK.dylib"), "arm64", macos26));
     }
 
     private static void testWindows() throws IOException {

@@ -41,5 +41,7 @@ stop after these checks.
 * **Other Linux targets** follow the oldest non-deprecated Ubuntu runner on
   GitHub Actions. They have no separate glibc version limit.
 * **macOS** generally follows the oldest deployment target supported by Xcode.
+  The bundled KosmicKrisp Vulkan driver requires macOS 26.0 on ARM64.
+  LWJGL uses the bundled MoltenVK driver on earlier systems and on Intel Macs.
 * **Windows 10** will remain supported through at least 2029. Earlier Windows
   versions may work but are unsupported.
