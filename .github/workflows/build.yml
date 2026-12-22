@@ -72,6 +72,8 @@ jobs:
         shell: bash
         run: | # zizmor: ignore[github-env] Forward the installed GCC toolset's library path before checkout.
           dnf -y install git epel-release dnf-plugins-core
+          # The host runner owns the workspace. Ant needs Git access after checkout.
+          git config --global --add safe.directory "$PWD"
           dnf config-manager --set-enabled powertools
           dnf -y install gcc-toolset-15-gcc gcc-toolset-15-gcc-c++ ant curl zstd make \
             libX11-devel libXt-devel gtk3-devel dbus-devel wayland-devel glibc-devel zlib-devel libstdc++-static
