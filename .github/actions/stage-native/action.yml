@@ -1,0 +1,31 @@
+name: Stage LWJGL native libraries
+description: Save the checked LWJGL binaries and their source revision as a workflow artifact.
+inputs:
+  target:
+    description: Platform and architecture of the native build.
+    required: true
+  source-revision:
+    description: Git revision recorded in the native marker.
+    default: HEAD
+runs:
+  using: composite
+  steps:
+    - name: Stage native libraries
+      shell: bash
+      env:
+        TARGET: ${{ inputs.target }}
+        SOURCE_REVISION: ${{ inputs.source-revision }}
+      run: |
+        # The FreeBSD VM has synced its build back to the Ubuntu host.
+        args=("-Drevision=$SOURCE_REVISION")
+        if [[ "$TARGET" == freebsd-x64 ]]; then
+          args+=(-Dplatform=freebsd)
+        fi
+        ant -emacs "${args[@]}" stage-native
+    - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: natives-${{ inputs.target }}
+        path: bin/staging
+        if-no-files-found: error
+        overwrite: true
+        retention-days: 30

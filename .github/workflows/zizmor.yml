@@ -20,7 +20,7 @@ concurrency:
 jobs:
   zizmor:
     name: zizmor
-    if: github.event.repository.fork == false
+    if: github.event.repository.fork == false || github.repository == 'LWJGL-CI/lwjgl3'
     runs-on: ubuntu-latest
     permissions:
       contents: read         # checkout the repository

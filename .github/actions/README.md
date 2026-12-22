@@ -4,6 +4,25 @@
 and decides which checks run. The [compatibility policy](../../doc/COMPATIBILITY.md)
 sets the compiler and runtime baselines.
 
+## Running the build
+
+[checks.yml](../workflows/checks.yml) calls the build on pushes to `master`.
+Set the repository variable `LWJGL_BUILD_ON_PUSH` to `false` to disable that
+caller. LWJGL-CI already runs the build from its publication workflow.
+Dispatching `build.yml` manually always runs the checks without staging.
+
+Reusable workflow callers can set `stage-natives: true` to save the checked
+libraries as `natives-<target>` artifacts. The [staging action](stage-native/action.yml)
+runs `ant stage-native` after the target's checks. It copies the existing
+binaries and their Git marker into `bin/staging/<platform>/<arch>` without
+rebuilding them or requiring AWS credentials. The `kotlin-artifact` output
+identifies the compiled generator and templates from the same run.
+
+The marker defaults to `HEAD`. If the checkout includes an extra configuration
+commit, pass `source-revision: HEAD~1` to the workflow and use the same
+`-Drevision=HEAD~1` with `cache-kotlinc` and `hydrate-kotlinc`. The revision
+must be available in the checkout.
+
 ## Build order
 
 1. `compile-templates` uses [setup](setup/action.yml) to check out the revision

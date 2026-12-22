@@ -1,0 +1,15 @@
+name: LWJGL Checks
+
+on:
+  push:
+    branches:
+      - master
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    # The publication workflow in LWJGL-CI already calls the same build on push.
+    if: github.repository != 'LWJGL-CI/lwjgl3' && vars.LWJGL_BUILD_ON_PUSH != 'false'
+    uses: $/.github/workflows/build.yml

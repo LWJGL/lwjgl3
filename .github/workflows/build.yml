@@ -1,11 +1,22 @@
-# Build and test LWJGL. Release artifacts are produced by LWJGL-CI/lwjgl3.
+# Run the same checks for manual builds, pushes and callers that need native artifacts.
 name: LWJGL Build
 
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - master
+  workflow_call:
+    inputs:
+      stage-natives:
+        description: Upload the checked libraries as one artifact per target.
+        type: boolean
+        default: false
+      source-revision:
+        description: Git revision recorded in the staged libraries.
+        type: string
+        default: HEAD
+    outputs:
+      kotlin-artifact:
+        description: Artifact ID of the compiled generator and templates.
+        value: ${{ jobs.compile-templates.outputs.artifact-id }}
 
 permissions:
   contents: read
@@ -77,6 +88,11 @@ jobs:
         with:
           include-jdk26: 'true'
       - uses: $/.github/actions/graalvm
+      - uses: $/.github/actions/stage-native
+        if: inputs.stage-natives
+        with:
+          target: linux-x64
+          source-revision: ${{ inputs.source-revision }}
       - uses: $/.github/actions/diagnostics
         if: failure()
         with:
@@ -100,6 +116,11 @@ jobs:
           arch: arm64
           kotlin-artifact: ${{ needs.compile-templates.outputs.artifact-id }}
       - uses: $/.github/actions/test
+      - uses: $/.github/actions/stage-native
+        if: inputs.stage-natives
+        with:
+          target: linux-arm64
+          source-revision: ${{ inputs.source-revision }}
       - uses: $/.github/actions/diagnostics
         if: failure()
         with:
@@ -155,6 +176,11 @@ jobs:
         with:
           arch: ${{ matrix.arch }}
           kotlin-artifact: ${{ needs.compile-templates.outputs.artifact-id }}
+      - uses: $/.github/actions/stage-native
+        if: inputs.stage-natives
+        with:
+          target: linux-${{ matrix.arch }}
+          source-revision: ${{ inputs.source-revision }}
       - uses: $/.github/actions/diagnostics
         if: failure()
         with:
@@ -170,6 +196,11 @@ jobs:
         with:
           version: '14.4'
           kotlin-artifact: ${{ needs.compile-templates.outputs.artifact-id }}
+      - uses: $/.github/actions/stage-native
+        if: inputs.stage-natives
+        with:
+          target: freebsd-x64
+          source-revision: ${{ inputs.source-revision }}
       - uses: $/.github/actions/diagnostics
         if: failure()
         with:
@@ -197,6 +228,11 @@ jobs:
       # GraalVM 25.6 is only available for Apple Silicon on macOS.
       - uses: $/.github/actions/graalvm
         if: matrix.arch == 'arm64'
+      - uses: $/.github/actions/stage-native
+        if: inputs.stage-natives
+        with:
+          target: macos-${{ matrix.arch }}
+          source-revision: ${{ inputs.source-revision }}
       - uses: $/.github/actions/diagnostics
         if: failure()
         with:
@@ -227,6 +263,11 @@ jobs:
           jdk28-distribution: temurin
       - uses: $/.github/actions/graalvm
         if: matrix.arch == 'x64'
+      - uses: $/.github/actions/stage-native
+        if: inputs.stage-natives
+        with:
+          target: windows-${{ matrix.arch }}
+          source-revision: ${{ inputs.source-revision }}
       - uses: $/.github/actions/diagnostics
         if: failure()
         with:
