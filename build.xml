@@ -260,7 +260,7 @@
         </fail>
     </target>
 
-    <target name="cache-kotlinc" description="Uploads the compiled Kotlin templates to build.lwjgl.org" depends="init,-resolve-source-revision">
+    <target name="cache-kotlinc" description="Packages the compiled Kotlin templates for caching" depends="init,-resolve-source-revision">
         <antcall target="clean-kotlin" unless:set="quick"/>
         <antcall target="compile-templates" unless:set="quick"/>
 
@@ -276,18 +276,6 @@
                 <exclude name="**/*.txt"/>
             </fileset>
         </jar>
-
-        <apply executable="aws" failonerror="true" relative="true" taskname="S3 upload">
-            <arg value="s3"/>
-            <arg value="mv"/>
-
-            <srcfile/>
-
-            <arg value="s3://lwjgl-build/ci/"/>
-            <arg line='--cache-control "public, must-revalidate, proxy-revalidate, max-age=0"'/>
-
-            <fileset file="templates.jar"/>
-        </apply>
     </target>
 
     <target name="hydrate-kotlinc" description="Downloads the compiled Kotlin templates from build.lwjgl.org" depends="init,-resolve-source-revision">
