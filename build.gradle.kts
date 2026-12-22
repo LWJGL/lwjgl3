@@ -51,6 +51,8 @@ val deployment = when {
 version = deployment.version
 println("${deployment.type.name} BUILD")
 
+val artifactsRoot = layout.projectDirectory.asFile
+
 enum class Platforms(val classifier: String) {
     FREEBSD("natives-freebsd"),
     LINUX("natives-linux"),
@@ -67,17 +69,11 @@ enum class Platforms(val classifier: String) {
     }
 }
 
-data class CustomArtifacts(
-    val classifiersForBOM: List<String>,
-    val publication: MavenPublication.() -> Unit
-)
-
 enum class Module(
     val artifact: String,
     val projectName: String,
     val projectDescription: String,
-    vararg val platforms: Platforms,
-    val custom: CustomArtifacts? = null
+    vararg val platforms: Platforms
 ) {
     CORE("lwjgl", "LWJGL", "The LWJGL core library.", *Platforms.ALL),
     ASSIMP(
@@ -292,23 +288,16 @@ enum class Module(
         "lwjgl-zstd", "LWJGL - Zstandard bindings",
         "A fast lossless compression algorithm, targeting real-time compression scenarios at zlib-level and better compression ratios.",
         *Platforms.ALL
-    );
-
-    private fun directory(buildDir: String) = "./$buildDir/$artifact"
-
-    private fun path() = "${directory("bin/MAVEN")}/$artifact"
-
-    val isActive get() = File(directory("bin/RELEASE")).exists()
-
-    fun hasArtifact(classifier: String) = File("${directory("bin/RELEASE")}/${artifact}-${classifier}.jar").exists()
-
-    fun artifact(classifier: String? = null) =
-        if (classifier === null)
-            File("${path()}.jar").absoluteFile
-        else
-            File("${path()}-$classifier.jar").absoluteFile
-
+    )
 }
+
+val Module.isActive get() = File(artifactsRoot, "bin/RELEASE/$artifact").isDirectory
+
+fun Module.hasArtifact(classifier: String) =
+    File(artifactsRoot, "bin/RELEASE/$artifact/$artifact-$classifier.jar").exists()
+
+fun Module.artifact(classifier: String? = null) =
+    File(artifactsRoot, "bin/MAVEN/$artifact/$artifact${classifier?.let { "-$it" } ?: ""}.jar")
 
 fun PublishingExtension.setupRepository() {
     repositories {
@@ -316,11 +305,8 @@ fun PublishingExtension.setupRepository() {
             url = deployment.repo
 
             if (deployment.type !== BuildType.LOCAL) {
-                credentials {
-                    // looked up here so that LOCAL builds do not require them
-                    username = project.property("sonatypeUsername") as String
-                    password = project.property("sonatypePassword") as String
-                }
+                name = "sonatype"
+                credentials(PasswordCredentials::class)
             }
         }
     }
@@ -373,9 +359,6 @@ Module.values().forEach { module ->
                     create<MavenPublication>("maven${module.name}") {
                         artifactId = module.artifact
                         artifact(module.artifact())
-                        if (module.custom != null) {
-                            module.custom.publication(this)
-                        }
                         if (deployment.type !== BuildType.LOCAL || module.hasArtifact("sources")) {
                             artifact(module.artifact("sources")) {
                                 classifier = "sources"
@@ -474,11 +457,7 @@ publishing {
                     asElement().getElementsByTagName("dependencyManagement").item(0).apply {
                         asElement().getElementsByTagName("dependencies").item(0).apply {
                             Module.values().forEach { module ->
-                                val classifiers =
-                                    (module.custom?.classifiersForBOM?.asSequence() ?: emptySequence()) +
-                                    module.platforms.map { it.classifier }
-
-                                classifiers.forEach {
+                                module.platforms.forEach { platform ->
                                     appendChild(
                                         ownerDocument
                                             .createElement("dependency")
@@ -501,7 +480,7 @@ publishing {
                                                 appendChild(
                                                     ownerDocument
                                                         .createElement("classifier")
-                                                        .apply { textContent = it }
+                                                        .apply { textContent = platform.classifier }
                                                 )
                                             })
                                 }
