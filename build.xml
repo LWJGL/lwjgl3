@@ -243,24 +243,32 @@
         <touch file="${bin.templates}/touch.txt"/>
     </target>
 
-    <target name="cache-kotlinc" description="Uploads the compiled Kotlin templates to build.lwjgl.org" depends="init">
-        <antcall target="clean-kotlin" unless:set="quick"/>
-        <antcall target="compile-templates" unless:set="quick"/>
-
-        <local name="commit"/>
-        <exec executable="git" failonerror="true" outputproperty="commit" taskname="Git revision">
+    <!-- A caller building an overlaid checkout can identify the source commit with -Drevision. -->
+    <target name="-resolve-source-revision">
+        <exec executable="git" failonerror="true" outputproperty="source.commit" taskname="Git revision">
             <arg value="log"/>
+            <arg value="-1"/>
             <arg value="--first-parent"/>
             <arg value="--pretty=format:%H"/>
+            <arg value="--end-of-options"/>
             <arg value="${revision}" if:set="revision"/>
-            <arg value="HEAD~1..HEAD" unless:set="revision"/>
+            <arg value="HEAD" unless:set="revision"/>
+            <arg value="--"/>
         </exec>
+        <fail message="No source commit found for the requested revision.">
+            <condition><not><matches string="${source.commit}" pattern="^[0-9a-f]{40}$"/></not></condition>
+        </fail>
+    </target>
+
+    <target name="cache-kotlinc" description="Uploads the compiled Kotlin templates to build.lwjgl.org" depends="init,-resolve-source-revision">
+        <antcall target="clean-kotlin" unless:set="quick"/>
+        <antcall target="compile-templates" unless:set="quick"/>
 
         <jar destfile="templates.jar" level="9" taskname="Building templates.jar">
             <manifest>
                 <attribute name="Specification-Title" value="LWJGL Kotlin Template Cache"/>
                 <attribute name="Specification-Vendor" value="lwjgl.org"/>
-                <attribute name="Implementation-Version" value="${commit}"/>
+                <attribute name="Implementation-Version" value="${source.commit}"/>
             </manifest>
             <fileset dir=".">
                 <include name="${bin.generator}/**"/>
@@ -282,7 +290,7 @@
         </apply>
     </target>
 
-    <target name="hydrate-kotlinc" description="Downloads the compiled Kotlin templates to build.lwjgl.org" depends="init">
+    <target name="hydrate-kotlinc" description="Downloads the compiled Kotlin templates from build.lwjgl.org" depends="init,-resolve-source-revision">
         <!-- Download cache -->
         <get taskname="Downloading templates.jar" src="https://build.lwjgl.org/ci/templates.jar" dest="."/>
 
@@ -297,32 +305,10 @@
             </filterchain>
         </loadproperties>
 
-        <local name="commit_message"/>
-        <exec executable="git" failonerror="true" outputproperty="commit_message" taskname="Git message">
-            <arg value="log"/>
-            <arg value="--first-parent"/>
-            <arg value="--pretty=format:%s"/>
-            <arg value="HEAD~1..HEAD"/>
-        </exec>
-
-        <local name="commit_CI"/>
-        <condition property="commit_CI" value="true" else="false">
-            <equals arg1="${commit_message}" arg2="CI configuration"/>
-        </condition>
-
-        <local name="commit"/>
-        <exec executable="git" failonerror="true" outputproperty="commit" taskname="Git revision">
-            <arg value="log"/>
-            <arg value="--first-parent"/>
-            <arg value="--pretty=format:%H"/>
-            <arg value="HEAD~2..HEAD~1" if:true="${commit_CI}"/>
-            <arg value="HEAD~1..HEAD" unless:true="${commit_CI}"/>
-        </exec>
-
         <local name="commit_mismatch"/>
         <local name="fail_on_mismatch"/>
         <condition property="commit_mismatch" value="true">
-            <not><equals arg1="${Implementation-Version}" arg2="${commit}"/></not>
+            <not><equals arg1="${Implementation-Version}" arg2="${source.commit}"/></not>
         </condition>
         <condition property="fail_on_mismatch" value="true">
             <and>
@@ -1059,22 +1045,34 @@ ${module.test.args}
         <get-quiet taskname="favicon" src="https://www.lwjgl.org/favicon.ico" dest="${bin.javadoc}"/>
     </target>
 
-    <target name="upload-native" description="Uploads native build artifacts to build.lwjgl.org" depends="compile-native,-check-AWS-credentials">
-        <local name="revision"/>
-        <property name="revision" value="liblwjgl.so.git" if:set="platform.freebsd"/>
-        <property name="revision" value="liblwjgl.so.git" if:set="platform.linux"/>
-        <property name="revision" value="liblwjgl.dylib.git" if:set="platform.macos"/>
-        <property name="revision" value="lwjgl.dll.git" if:set="platform.windows"/>
+    <target name="-prepare-native-upload" depends="-resolve-source-revision">
+        <local name="library"/>
+        <property name="library" value="lwjgl.dll" if:set="platform.windows"/>
+        <property name="library" value="liblwjgl.dylib" if:set="platform.macos"/>
+        <property name="library" value="liblwjgl.so"/>
+        <fail message="Missing native library: ${lib.native}/org/lwjgl/${library}">
+            <condition><not><available file="${lib.native}/org/lwjgl/${library}"/></not></condition>
+        </fail>
 
-        <exec executable="git" failonerror="true" taskname="Git revision">
-            <arg value="log"/>
-            <arg value="--first-parent"/>
-            <arg value="--pretty=format:%H"/>
-            <arg line="--skip 1 -n 1"/> <!-- Skip the CI commit -->
-            <redirector output="${lib.native}/org/lwjgl/${revision}" binaryOutput="true" logError="true"/>
-        </exec>
+        <echo file="${lib.native}/org/lwjgl/${library}.git" message="${source.commit}"/>
 
-        <apply executable="aws" failonerror="true" relative="true" taskname="S3 upload">
+        <fileset id="native.upload.files" dir="${lib.native}">
+            <include name="**/liblwjgl*.so"/>
+            <include name="**/liblwjgl*.dylib"/>
+            <include name="**/lwjgl*.dll"/>
+            <include name="org/lwjgl/${library}.git"/>
+        </fileset>
+    </target>
+
+    <!-- Stage the exact binaries that passed the platform checks, without recompiling them. -->
+    <target name="stage-native" description="Stages the checked native libraries and source revision" depends="-prepare-native-upload">
+        <copy todir="bin/staging/${platform.remote}/${build.arch}" flatten="true" overwrite="true">
+            <fileset refid="native.upload.files"/>
+        </copy>
+    </target>
+
+    <target name="upload-native" description="Uploads native build artifacts to build.lwjgl.org" depends="compile-native,-check-AWS-credentials,-prepare-native-upload">
+        <apply executable="aws" failonerror="true" relative="false" taskname="S3 upload">
             <arg value="s3"/>
             <arg value="cp"/>
 
@@ -1083,12 +1081,7 @@ ${module.test.args}
             <arg value="s3://lwjgl-build/${build.type}/${platform.remote}/${build.arch}/"/>
             <arg line='--cache-control "public, must-revalidate, proxy-revalidate, max-age=0"'/>
 
-            <fileset dir=".">
-                <and>
-                    <filename name="${lib.native}/**"/>
-                    <filename regex="\${file.separator}(?:lib)?lwjgl.*?\.(?:dll|dylib|so)(?:\.git)?$"/>
-                </and>
-            </fileset>
+            <fileset refid="native.upload.files"/>
         </apply>
     </target>
 
